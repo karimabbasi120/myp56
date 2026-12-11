@@ -15,6 +15,9 @@ import Mocks from './pages/Mocks'
 import More from './pages/More'
 import Onboarding from './pages/Onboarding'
 import Settings from './pages/Settings'
+import { initAnalytics } from './analytics'
+
+initAnalytics()
 
 // Hash-based routing works everywhere: static hosting, subpaths, and inside
 // the Capacitor native shell where the app loads from a local file scheme.
