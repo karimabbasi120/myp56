@@ -9,12 +9,14 @@
 // counts location.pathname only, which would log every screen as the home
 // page, so each route change is counted explicitly with the hash included.
 
-const SITE_HOST = 'karimabbasi120.github.io'
+// The github.io address now redirects to the custom domain, but it stays in
+// the list so nothing is lost if that redirect is ever removed.
+const SITE_HOSTS = ['myp56.org', 'www.myp56.org', 'karimabbasi120.github.io']
 const ENDPOINT = 'https://myp56.goatcounter.com/count'
 
 export function initAnalytics() {
   if (typeof window === 'undefined') return
-  if (window.location.hostname !== SITE_HOST) return
+  if (!SITE_HOSTS.includes(window.location.hostname)) return
 
   // Counting is done manually below, so disable the automatic page view.
   window.goatcounter = { no_onload: true }
