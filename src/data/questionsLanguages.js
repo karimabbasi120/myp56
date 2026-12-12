@@ -190,10 +190,10 @@ export const LANGUAGE_QUESTIONS = [
     id: 'frV-17', subject: 'french', criterion: 'V', topic: 'Register',
     prompt: 'When should you use "vous" rather than "tu"?',
     options: [
-      'With adults you do not know, or more than one person',
-      'Only with children',
-      'Only with close friends',
-      'Only in writing',
+      'With adults you do not know, or with more than one person',
+      'Only with children and people younger than you',
+      'Only with close friends and members of your family',
+      'Only in writing, never when speaking to someone',
     ],
     answer: 0,
     explanation:
@@ -291,9 +291,9 @@ export const LANGUAGE_QUESTIONS = [
     prompt: 'A text describing "le dépaysement" felt by a traveller is describing…',
     options: [
       'a sense of disorientation in unfamiliar surroundings',
-      'homesickness for one’s own country',
-      'the cost of travelling',
-      'the paperwork required to travel',
+      'homesickness for the country they have left behind',
+      'the excitement of planning a long trip abroad',
+      'the paperwork needed to travel to another country',
     ],
     answer: 0,
     explanation:
@@ -480,10 +480,10 @@ export const LANGUAGE_QUESTIONS = [
     id: 'spV-16', subject: 'spanish', criterion: 'V', topic: 'Register',
     prompt: 'Writing a formal letter, which opening is appropriate?',
     options: [
-      'Estimado señor / Estimada señora:',
-      '¡Hola!',
-      '¿Qué tal?',
-      'Oye,',
+      'Estimado señor:',
+      '¡Hola, qué tal!',
+      'Querido amigo:',
+      'Oye, ¿cómo estás?',
     ],
     answer: 0,
     explanation:
@@ -494,9 +494,9 @@ export const LANGUAGE_QUESTIONS = [
     prompt: 'When should you use "usted" rather than "tú"?',
     options: [
       'With adults you do not know, or to show respect',
-      'Only with children',
-      'Only with close friends',
-      'Only when writing to family',
+      'Only with children and people younger than you',
+      'Only with close friends and members of your family',
+      'Only in writing, never when speaking to someone',
     ],
     answer: 0,
     explanation:
@@ -594,9 +594,9 @@ export const LANGUAGE_QUESTIONS = [
     prompt: 'A text describing someone who is "bilingüe y bicultural" is describing a person who…',
     options: [
       'speaks two languages and belongs to two cultures',
-      'has lived in two countries briefly',
-      'is studying a second language',
-      'has two nationalities on paper only',
+      'has lived in two different countries for short periods',
+      'is studying a second language at school or university',
+      'has two passports but only speaks one language',
     ],
     answer: 0,
     explanation:

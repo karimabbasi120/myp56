@@ -222,7 +222,7 @@ function Milestones() {
       {!milestones || milestones.length === 0 ? (
         <EmptyState
           title="No milestones yet"
-          hint="Break the project into 6–10 checkpoints - research done, plan approved, first prototype…"
+          hint="Break the project into 6-10 checkpoints - research done, plan approved, first prototype…"
         />
       ) : (
         <div className="space-y-2">

@@ -14,7 +14,7 @@ export default function CriterionCheck() {
     <div>
       <PageHeader
         title="Criterion Self-Check"
-        subtitle="Pick your subject and criterion to see, in plain language, what separates a 3–4 from a 7–8."
+        subtitle="Pick your subject and criterion to see, in plain language, what separates a 3-4 from a 7-8."
       />
 
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">
@@ -56,7 +56,7 @@ export default function CriterionCheck() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border border-slate-200 p-4">
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-semibold text-slate-400">3–4</span>
+              <span className="text-2xl font-semibold text-slate-400">3-4</span>
               <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Adequate
               </span>
@@ -66,7 +66,7 @@ export default function CriterionCheck() {
           <div className="rounded-lg border border-emerald-200 bg-emerald-50/50 p-4">
             <div className="flex items-baseline gap-2">
               <span className="text-2xl font-semibold text-emerald-600">
-                7–8
+                7-8
               </span>
               <span className="text-xs font-semibold uppercase tracking-wide text-emerald-600">
                 Excellent
@@ -81,10 +81,10 @@ export default function CriterionCheck() {
             The gap, in one line
           </h3>
           <p className="mt-1 text-sm text-slate-600">
-            The jump from 3–4 to 7–8 is almost never about knowing more - it’s
+            The jump from 3-4 to 7-8 is almost never about knowing more - it’s
             about <strong>depth and deliberateness</strong>: explaining{' '}
             <em>why</em>, supporting every claim, and doing consistently what a
-            3–4 response does occasionally.
+            3-4 response does occasionally.
           </p>
         </div>
       </Card>

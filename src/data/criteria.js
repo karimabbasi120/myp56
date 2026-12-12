@@ -1,5 +1,5 @@
 // MYP assessment criteria per subject group, with plain-language
-// descriptions of what separates a 3–4 response from a 7–8 one.
+// descriptions of what separates a 3 to 4 response from a 7 to 8 one.
 
 export const CRITERIA = {
   langlit: [

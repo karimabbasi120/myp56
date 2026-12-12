@@ -14,9 +14,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'A single-celled organism relies on diffusion alone, but a mammal of the same shape scaled up 100 times could not. This is because…',
     options: [
       'volume increases faster than surface area, so the surface cannot supply the interior',
-      'diffusion stops working in larger organisms',
-      'larger organisms have thicker membranes',
-      'larger organisms respire anaerobically',
+      'diffusion stops working once an organism is larger than one cell',
+      'larger organisms have thicker membranes that slow diffusion down',
+      'larger organisms respire anaerobically, so they need less oxygen',
     ],
     answer: 0,
     explanation:
@@ -27,9 +27,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Potato cylinders are left in sucrose solutions. In the most concentrated solution the cylinders lose mass. This is because water moved…',
     options: [
       'out of the cells, since the solution had a lower water potential than the cell sap',
-      'into the cells, since sucrose attracts water',
-      'out of the cells by active transport',
-      'into the cells, causing them to become turgid',
+      'into the cells, since the sucrose molecules attracted water inwards',
+      'out of the cells by active transport, using energy from respiration',
+      'into the cells, which made them swell up and become fully turgid',
     ],
     answer: 0,
     explanation:
@@ -40,9 +40,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'After a sprint an athlete continues breathing heavily for several minutes. This oxygen debt is repaid in order to…',
     options: [
       'oxidise the lactic acid that built up during anaerobic respiration',
-      'refill the lungs with air',
-      'cool the body down',
-      'replace glucose used in the muscles',
+      'refill the alveoli with air after the lungs were emptied during the run',
+      'cool the body down by losing heat in the breath that is breathed out',
+      'replace the glucose that the muscles used up during the sprint',
     ],
     answer: 0,
     explanation:
@@ -53,9 +53,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'A greenhouse grower increases light intensity but the rate of photosynthesis does not rise. The most likely explanation is that…',
     options: [
       'another factor such as carbon dioxide or temperature has become limiting',
-      'light is not needed for photosynthesis',
-      'the plants have stopped respiring',
-      'chlorophyll has been used up',
+      'light is only needed at the start of photosynthesis, not throughout',
+      'the plants have stopped respiring because there is too much light',
+      'the chlorophyll in the leaves has been used up by the extra light',
     ],
     answer: 0,
     explanation:
@@ -91,10 +91,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'bioX-7', subject: 'biology', criterion: 'A', topic: 'Nervous system',
     prompt: 'A reflex action is faster than a voluntary response mainly because…',
     options: [
-      'the impulse passes through the spinal cord without waiting for conscious processing',
-      'reflex neurones are thicker',
-      'reflexes do not use synapses',
-      'the brain is not involved in any way at any point',
+      'the impulse goes through the spinal cord without waiting for the conscious brain',
+      'reflex neurones are thicker, so impulses travel along them much faster',
+      'reflexes do not use synapses, so there is no delay between neurones',
+      'reflexes use hormones in the blood, which travel faster than nerve impulses',
     ],
     answer: 0,
     explanation:
@@ -104,10 +104,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'bioX-8', subject: 'biology', criterion: 'A', topic: 'Immunity',
     prompt: 'A person exposed to a pathogen a second time usually shows no symptoms because the secondary response…',
     options: [
-      'produces antibodies faster and in greater quantity, thanks to memory cells',
-      'produces a completely different type of antibody',
-      'destroys the pathogen using stomach acid',
-      'relies on antibiotics already in the blood',
+      'produces antibodies faster and in larger amounts, thanks to memory cells',
+      'produces a different type of antibody that is stronger than the first',
+      'relies on antibiotics left in the blood from the first infection',
+      'kills the pathogen in the stomach before it reaches the blood',
     ],
     answer: 0,
     explanation:
@@ -118,9 +118,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'In an osmosis investigation using potato cylinders, which is the most important control variable?',
     options: [
       'The surface area and length of each cylinder',
-      'The colour of the beaker',
-      'The brand of potato',
-      'The time of day',
+      'The volume of sucrose solution in each beaker',
+      'The temperature of the room during the experiment',
+      'The type of balance used to weigh the cylinders',
     ],
     answer: 0,
     explanation:
@@ -131,9 +131,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Why should potato cylinders be blotted dry before being reweighed?',
     options: [
       'Surface liquid would add mass that is not due to osmosis',
-      'Wet cylinders are harder to handle',
-      'Blotting stops osmosis continuing',
-      'It keeps the balance clean',
+      'Wet cylinders slip and are hard to place on the balance',
+      'Blotting stops osmosis continuing while you weigh them',
+      'Water on the balance could damage its electronics',
     ],
     answer: 0,
     explanation:
@@ -144,9 +144,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'To estimate dandelion abundance in a field, quadrats should be placed…',
     options: [
       'at randomly generated coordinates across the whole field',
-      'where the most dandelions are visible',
-      'in a single line along one edge',
-      'wherever the ground is easiest to reach',
+      'where the most dandelions can be seen, to get a large sample',
+      'in a straight line along one edge, so none are counted twice',
+      'wherever the ground is flat, so the quadrat lies level',
     ],
     answer: 0,
     explanation:
@@ -156,10 +156,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'bioX-12', subject: 'biology', criterion: 'C', topic: 'Data analysis',
     prompt: 'A student concludes "the enzyme works best at 40 °C" after testing only 20 °C and 40 °C. The main weakness is that…',
     options: [
-      'the optimum could lie anywhere between or beyond those values, since only two were tested',
-      'the enzyme was the wrong type',
-      'they should have used a thermometer',
-      '40 °C is too high for enzymes',
+      'the optimum could be anywhere between or beyond the two values tested',
+      'the enzyme should have been tested at body temperature, 37 °C, as well',
+      'the temperatures should have been measured with a more precise thermometer',
+      '40 °C is too hot for any enzyme, so the result at 40 °C must be an error',
     ],
     answer: 0,
     explanation:
@@ -169,10 +169,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'bioX-13', subject: 'biology', criterion: 'C', topic: 'Evaluation',
     prompt: 'Counting oxygen bubbles from pondweed is a weak measure of photosynthesis rate mainly because…',
     options: [
-      'bubbles vary in size, so bubble count is not proportional to gas volume',
-      'oxygen is not produced in photosynthesis',
-      'bubbles are too fast to count at any light level',
-      'pondweed does not photosynthesise underwater',
+      'bubbles vary in size, so the count does not match gas volume',
+      'some bubbles contain carbon dioxide from respiration instead',
+      'bubbles form too quickly to count at high light intensities',
+      'the pondweed produces fewer bubbles when it is underwater',
     ],
     answer: 0,
     explanation:
@@ -182,10 +182,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'bioX-14', subject: 'biology', criterion: 'D', topic: 'Science and society',
     prompt: 'Which is the strongest argument that antibiotic resistance is a societal rather than individual problem?',
     options: [
-      'Resistant strains spread between people, so one person’s misuse affects everyone',
-      'Antibiotics are expensive to buy',
-      'Some people dislike taking tablets',
-      'Antibiotics have unpleasant side effects',
+      'Resistant strains spread between people, so one person’s misuse affects others',
+      'Antibiotics are expensive, so misuse wastes money that health services need',
+      'Some people dislike taking tablets, so they stop before finishing the course',
+      'Antibiotics have side effects, so overuse makes more people feel unwell',
     ],
     answer: 0,
     explanation:
@@ -197,10 +197,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-1', subject: 'chemistry', criterion: 'A', topic: 'Bonding',
     prompt: 'Sodium chloride conducts electricity when molten or dissolved but not when solid. This is because…',
     options: [
-      'the ions are held in fixed positions in the solid lattice and can only move when free',
-      'solid sodium chloride contains no ions',
-      'melting converts the ionic bonds into covalent bonds',
-      'electrons are released only on melting',
+      'the ions are fixed in the solid lattice and can only move when free',
+      'solid sodium chloride contains atoms, which only become ions on melting',
+      'melting turns the ionic bonds into covalent bonds that carry a current',
+      'electrons are only released from the ions when the solid is heated',
     ],
     answer: 0,
     explanation:
@@ -210,10 +210,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-2', subject: 'chemistry', criterion: 'A', topic: 'Structure',
     prompt: 'Why does carbon dioxide have a much lower boiling point than silicon dioxide, despite both containing covalent bonds?',
     options: [
-      'CO2 is a simple molecule with weak intermolecular forces; SiO2 is a giant covalent lattice',
-      'CO2 has weaker covalent bonds within the molecule',
-      'SiO2 is ionic',
-      'CO2 contains metallic bonding',
+      'CO2 is a simple molecule with weak forces between molecules, but SiO2 is a giant lattice',
+      'CO2 has weaker covalent bonds inside each molecule, so they break at a low temperature',
+      'SiO2 is an ionic compound, so it has strong electrostatic forces between its ions',
+      'CO2 molecules are much smaller than SiO2 molecules, so they are easier to separate',
     ],
     answer: 0,
     explanation:
@@ -223,10 +223,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-3', subject: 'chemistry', criterion: 'A', topic: 'Periodic trends',
     prompt: 'Chlorine displaces bromine from potassium bromide solution. This shows that…',
     options: [
-      'chlorine is more reactive and gains electrons more readily than bromine',
-      'bromine is more reactive than chlorine',
-      'chlorine has a larger atomic radius',
-      'the two halogens have equal reactivity',
+      'chlorine is more reactive and gains electrons more easily than bromine',
+      'bromine is more reactive, so it pushes chlorine out of the compound',
+      'chlorine has a larger atomic radius, so it attracts electrons more strongly',
+      'the two halogens are equally reactive, so they swap places in solution',
     ],
     answer: 0,
     explanation:
@@ -237,9 +237,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Magnesium is burned in an open crucible and the mass increases. This is because…',
     options: [
       'oxygen from the air has combined with the magnesium',
-      'mass has been created in the reaction',
-      'the crucible has absorbed heat',
-      'magnesium expands when heated',
+      'mass has been created as the magnesium was heated',
+      'the crucible has absorbed heat, making it heavier',
+      'magnesium expands when heated, so its mass goes up',
     ],
     answer: 0,
     explanation:
@@ -249,10 +249,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-5', subject: 'chemistry', criterion: 'A', topic: 'Rates',
     prompt: 'Raising temperature increases reaction rate more than increasing concentration by an equivalent factor. This is because temperature…',
     options: [
-      'increases both collision frequency and the proportion of collisions exceeding activation energy',
-      'only increases the number of particles present',
-      'lowers the activation energy of the reaction',
-      'changes the products formed',
+      'raises both collision frequency and the share of collisions with enough energy',
+      'only increases the number of particles present in each unit of volume',
+      'lowers the activation energy, so every collision now leads to a reaction',
+      'changes which products form, so a faster reaction pathway is followed',
     ],
     answer: 0,
     explanation:
@@ -275,10 +275,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-7', subject: 'chemistry', criterion: 'A', topic: 'Acids',
     prompt: 'A concentrated solution of a weak acid may have a higher pH than a dilute solution of a strong acid. This is because…',
     options: [
-      'strength describes the degree of dissociation, which is independent of concentration',
-      'weak acids contain no hydrogen ions at all',
-      'concentration and strength mean the same thing',
-      'dilute solutions always have a lower pH',
+      'strength describes how much an acid ionises, not how much is dissolved',
+      'weak acids contain no hydrogen ions at all until they are diluted',
+      'concentration and strength mean the same thing for most acids',
+      'dilute solutions always have a lower pH than concentrated ones',
     ],
     answer: 0,
     explanation:
@@ -301,10 +301,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-9', subject: 'chemistry', criterion: 'B', topic: 'Variables',
     prompt: 'Investigating how surface area affects the rate of the marble chip and acid reaction, the total mass of marble must be kept constant because otherwise…',
     options: [
-      'the amount of reactant would differ, changing the total gas produced as well as the rate',
-      'the acid would evaporate',
-      'the chips would dissolve at different temperatures',
-      'the balance would be inaccurate',
+      'the amount of reactant would differ, changing the total gas as well as the rate',
+      'the acid would evaporate faster from the beakers holding smaller chips',
+      'the chips would react at different temperatures, so the test is unfair',
+      'the balance would be less accurate when weighing very small marble chips',
     ],
     answer: 0,
     explanation:
@@ -327,10 +327,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-11', subject: 'chemistry', criterion: 'B', topic: 'Safety',
     prompt: 'Which is a properly expressed control measure in a risk assessment?',
     options: [
-      'Wear eye protection because dilute acid is an irritant and can splash',
-      'Be careful with the acid',
-      'Acid is dangerous',
-      'Do not have accidents',
+      'Wear eye protection, because dilute acid is an irritant and can splash',
+      'Be careful with the acid at all times and tell the teacher about any spills',
+      'Acid is dangerous, so work slowly and keep the bottle away from the edge',
+      'Do not have accidents with the acid, and wash your hands after the lesson',
     ],
     answer: 0,
     explanation:
@@ -340,10 +340,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-12', subject: 'chemistry', criterion: 'B', topic: 'Apparatus',
     prompt: 'A burette reading is recorded as 23.00 cm3 rather than 23 cm3 because…',
     options: [
-      'it communicates the precision of the instrument to two decimal places',
-      'it makes the number look more accurate',
-      'burettes always measure whole numbers',
-      'it is required for the mean to work',
+      'it shows the reading is precise to two decimal places',
+      'it makes the number look more accurate than it is',
+      'burettes can only be read to whole numbers',
+      'it is needed for the mean titre to be calculated',
     ],
     answer: 0,
     explanation:
@@ -354,9 +354,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'On a graph of gas volume against time for two concentrations, the more concentrated acid gives a steeper initial gradient but the same final volume. This shows that concentration affects…',
     options: [
       'the rate of reaction but not the total amount of product',
-      'both the rate and the total product',
-      'the total product but not the rate',
-      'neither rate nor product',
+      'both the rate and the total amount of product made',
+      'the total amount of product but not the rate',
+      'neither the rate nor the total amount of product',
     ],
     answer: 0,
     explanation:
@@ -379,10 +379,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-15', subject: 'chemistry', criterion: 'C', topic: 'Calculations',
     prompt: 'A titration gives titres of 24.10, 25.60 and 24.15 cm3. The mean titre should be…',
     options: [
-      '24.13 cm3, using only the two concordant results',
-      '24.62 cm3, using all three results',
-      '25.60 cm3, the largest result',
-      '24.10 cm3, the first result',
+      '24.13 cm3, using the two concordant results',
+      '24.62 cm3, using all three of the results',
+      '24.85 cm3, using the first and second results',
+      '24.10 cm3, using only the first result',
     ],
     answer: 0,
     explanation:
@@ -392,10 +392,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-16', subject: 'chemistry', criterion: 'C', topic: 'Conclusions',
     prompt: 'Which conclusion is best supported by data showing rate rising steadily with concentration?',
     options: [
-      'Rate increases as concentration increases, consistent with more frequent collisions',
-      'Concentration is the only factor affecting rate',
-      'Rate will keep increasing without limit',
-      'The reaction is exothermic',
+      'Rate increases with concentration, consistent with more frequent collisions',
+      'Concentration is the only factor that has any effect on the rate',
+      'Rate will keep increasing without limit as concentration goes up',
+      'The reaction gives out more heat as the concentration increases',
     ],
     answer: 0,
     explanation:
@@ -405,10 +405,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-17', subject: 'chemistry', criterion: 'D', topic: 'Sustainability',
     prompt: 'Which is the strongest environmental argument for recycling aluminium rather than extracting it?',
     options: [
-      'Recycling uses a small fraction of the electrical energy required for electrolysis',
-      'Recycled aluminium is a different metal',
-      'Aluminium ore is unlimited',
-      'Recycling requires no energy at all',
+      'Recycling uses only a small fraction of the electricity needed for electrolysis',
+      'Recycled aluminium is stronger than new aluminium, so cans can be made thinner',
+      'Aluminium ore is running out within the next few years, so there is no choice',
+      'Recycling needs no energy at all, because the metal is simply washed and reused',
     ],
     answer: 0,
     explanation:
@@ -418,10 +418,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'chemX-18', subject: 'chemistry', criterion: 'D', topic: 'Atmosphere',
     prompt: 'A student writes that "the greenhouse effect is damaging the planet". The most accurate correction is that…',
     options: [
-      'the natural greenhouse effect makes Earth habitable; the enhanced effect from extra emissions is the problem',
-      'the greenhouse effect does not exist',
-      'the greenhouse effect only occurs in greenhouses',
-      'carbon dioxide cools the atmosphere',
+      'the natural greenhouse effect keeps Earth warm enough; extra emissions are the problem',
+      'the greenhouse effect is caused by holes in the ozone layer letting in more sunlight',
+      'the greenhouse effect only happens in glass buildings used for growing plants',
+      'carbon dioxide cools the atmosphere, so the greenhouse effect is actually helpful',
     ],
     answer: 0,
     explanation:
@@ -432,9 +432,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'A claim about a fuel’s emissions comes from a study funded by that fuel’s producer. A chemist should…',
     options: [
       'treat the funding as a possible conflict of interest and compare with independent studies',
-      'reject the study without reading it',
-      'accept it because it is a scientific study',
-      'ignore the funding source entirely',
+      'reject the study without reading it, since funded research can never be trusted',
+      'accept the findings, since all published studies are checked by other scientists',
+      'ignore who paid for it, since only the method matters in scientific research',
     ],
     answer: 0,
     explanation:
@@ -446,10 +446,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-1', subject: 'physics', criterion: 'A', topic: 'Forces',
     prompt: 'A car travels at a constant 30 m/s along a straight road. The resultant force on it is…',
     options: [
-      'zero, because driving force balances friction and drag',
-      'forward, because it is moving forward',
-      'backward, because of friction',
-      'equal to its weight',
+      'zero, because the driving force balances friction and drag',
+      'forwards, because a force is needed to keep it moving',
+      'backwards, because friction always acts against motion',
+      'equal to its weight, because gravity acts on all objects',
     ],
     answer: 0,
     explanation:
@@ -473,9 +473,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'A car doubles its speed. Its braking distance, assuming the same braking force, becomes approximately…',
     options: [
       'four times as long, because kinetic energy depends on v squared',
-      'twice as long',
-      'the same',
-      'half as long',
+      'twice as long, because braking distance is proportional to speed',
+      'the same, because the braking force has not changed at all',
+      'eight times as long, because both mass and speed are involved',
     ],
     answer: 0,
     explanation:
@@ -524,10 +524,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-7', subject: 'physics', criterion: 'A', topic: 'Thermal physics',
     prompt: 'During melting, energy is supplied but the temperature stays constant because the energy is…',
     options: [
-      'breaking the forces between particles rather than increasing their kinetic energy',
-      'lost to the surroundings entirely',
-      'being converted into mass',
-      'increasing the kinetic energy of the particles',
+      'breaking the forces between particles instead of speeding them up',
+      'lost to the surroundings as fast as it is being supplied',
+      'converted into extra mass as the solid turns into a liquid',
+      'increasing the kinetic energy of the particles in the solid',
     ],
     answer: 0,
     explanation:
@@ -545,10 +545,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-9', subject: 'physics', criterion: 'A', topic: 'Momentum',
     prompt: 'Crumple zones reduce injury in a collision because they…',
     options: [
-      'increase the time over which momentum changes, reducing the average force',
-      'increase the change in momentum',
-      'make the car heavier',
-      'reduce the mass of the passengers',
+      'increase the time over which momentum changes, reducing the force',
+      'increase the change in momentum, so the car stops more quickly',
+      'make the car heavier, so it is pushed back less in a collision',
+      'absorb all of the momentum, so the passengers do not move at all',
     ],
     answer: 0,
     explanation:
@@ -558,10 +558,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-10', subject: 'physics', criterion: 'B', topic: 'Variables',
     prompt: 'Investigating how the length of a wire affects its resistance, why must the current be kept low and switched on only briefly?',
     options: [
-      'Heating changes the wire’s resistance, confounding the results',
-      'High current is expensive',
-      'Low current is easier to read',
-      'It makes the wire longer',
+      'Heating changes the wire’s resistance and affects the results',
+      'A high current would drain the battery too quickly',
+      'A low current is easier to read on the ammeter',
+      'A high current would make the wire stretch longer',
     ],
     answer: 0,
     explanation:
@@ -584,10 +584,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-12', subject: 'physics', criterion: 'B', topic: 'Hypothesis',
     prompt: 'Which hypothesis is best suited to Criterion B?',
     options: [
-      'Resistance will increase in proportion to length, because a longer wire means more collisions between electrons and ions',
-      'Length will change the resistance',
-      'I think resistance will go up',
-      'Resistance and length are related',
+      'Resistance will increase in proportion to length, because electrons collide with more ions in a longer wire.',
+      'Resistance will decrease as length increases, because a longer wire gives electrons more room to move.',
+      'Resistance will stay the same as length increases, because the wire is made of the same metal throughout.',
+      'Resistance will increase as length increases, because longer wires are heavier and harder to push current through.',
     ],
     answer: 0,
     explanation:
@@ -597,10 +597,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-13', subject: 'physics', criterion: 'B', topic: 'Apparatus',
     prompt: 'To measure the small extension of a spring accurately, the best approach is to…',
     options: [
-      'use a ruler with a fixed pointer at eye level to avoid parallax',
-      'estimate the extension by eye',
-      'measure once and multiply',
-      'use a metre rule held by hand',
+      'use a ruler with a fixed pointer, read at eye level',
+      'estimate the extension by eye against the bench',
+      'measure the total length once and halve it',
+      'hold a metre rule by hand next to the spring',
     ],
     answer: 0,
     explanation:
@@ -610,10 +610,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-14', subject: 'physics', criterion: 'C', topic: 'Graphs',
     prompt: 'A force-extension graph is linear then curves at higher force. Beyond the curve, the spring…',
     options: [
-      'has passed its limit of proportionality and no longer obeys Hooke’s law',
-      'has become stronger',
-      'is following Hooke’s law more closely',
-      'has zero extension',
+      'has passed its limit of proportionality',
+      'has become stiffer and harder to stretch',
+      'is obeying Hooke’s law more closely',
+      'has returned to its original length',
     ],
     answer: 0,
     explanation:
@@ -623,10 +623,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-15', subject: 'physics', criterion: 'C', topic: 'Uncertainty',
     prompt: 'A length is measured five times as 12.1, 12.2, 12.1, 12.3 and 12.1 cm. The results are best described as…',
     options: [
-      'precise, since the values are closely grouped, though accuracy cannot be judged without a true value',
-      'accurate but not precise',
-      'both accurate and precise',
-      'neither accurate nor precise',
+      'precise, but accuracy cannot be judged without a true value',
+      'accurate but not precise, as the values vary slightly',
+      'both accurate and precise, as they are all close to 12 cm',
+      'neither accurate nor precise, as no two are identical',
     ],
     answer: 0,
     explanation:
@@ -649,10 +649,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-17', subject: 'physics', criterion: 'C', topic: 'Evaluation',
     prompt: 'Which statement is a genuine evaluation rather than a description?',
     options: [
-      'Heat loss to the surroundings was not controlled, so the measured energy transfer was lower than the true value',
-      'We used a thermometer and a stopwatch',
-      'The experiment was carried out carefully',
-      'The results were recorded in a table',
+      'Heat loss was not controlled, so the energy transfer measured was too low',
+      'A thermometer and a stopwatch were used to take all the measurements',
+      'The experiment was done carefully and the steps were followed in order',
+      'The results were recorded in a table and plotted on a line graph',
     ],
     answer: 0,
     explanation:
@@ -662,10 +662,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-18', subject: 'physics', criterion: 'D', topic: 'Energy resources',
     prompt: 'Which is the fairest comparison of solar power with gas-fired generation?',
     options: [
-      'Solar emits no CO2 in operation but is intermittent, so storage or backup is required',
-      'Solar is better in every respect',
-      'Gas is better because it is always available',
-      'Both have identical environmental impacts',
+      'Solar emits no CO2 while running but is intermittent, so backup is needed',
+      'Solar is better in every way, because sunlight is free and never runs out',
+      'Gas is better overall, because it is reliable and has no environmental cost',
+      'Both have the same environmental impact once the power stations are built',
     ],
     answer: 0,
     explanation:
@@ -675,10 +675,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-19', subject: 'physics', criterion: 'D', topic: 'Technology and risk',
     prompt: 'Which best explains why radiographers stand behind a screen while patients do not?',
     options: [
-      'Patients receive a single justified dose, while staff would accumulate exposure from many patients',
-      'X-rays are harmless to patients',
-      'The screen makes the image clearer',
-      'Patients are protected by their clothing',
+      'Patients get one justified dose, while staff would build up exposure from many patients',
+      'X-rays only harm people standing to the side of the machine, not those in front of it',
+      'The screen stops scattered X-rays from blurring the image on the detector',
+      'Patients are protected by their clothing, but staff wear thinner lab uniforms',
     ],
     answer: 0,
     explanation:
@@ -688,10 +688,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'physX-20', subject: 'physics', criterion: 'D', topic: 'Science in society',
     prompt: 'Which is a scientific rather than an ethical objection to a new power station?',
     options: [
-      'Modelling shows the cooling water would raise river temperature and reduce oxygen for fish',
-      'Local residents were not consulted properly',
-      'It would benefit shareholders more than the community',
-      'Future generations did not agree to it',
+      'Modelling shows the cooling water would warm the river and reduce oxygen for fish',
+      'Local residents were not properly consulted before the plans were approved',
+      'The profits would go to shareholders rather than to the local community',
+      'Future generations will have to deal with the consequences without a say',
     ],
     answer: 0,
     explanation:
@@ -795,10 +795,10 @@ export const EXPANSION_QUESTIONS = [
     levels: ['standard', 'extended'],
     prompt: 'A pattern of dots grows 1, 5, 12, 22. The second differences are 3, so the rule is…',
     options: [
-      'quadratic, with 1.5n squared as the leading term',
+      'quadratic, with 1.5n² as the leading term',
       'linear, with 3n as the leading term',
-      'exponential',
-      'impossible to determine',
+      'quadratic, with 3n² as the leading term',
+      'exponential, with 3ⁿ as the leading term',
     ],
     answer: 0,
     explanation:
@@ -809,10 +809,10 @@ export const EXPANSION_QUESTIONS = [
     levels: ['extended'],
     prompt: 'Which argument proves that the sum of two consecutive integers is always odd?',
     options: [
-      'Let the integers be n and n + 1; their sum is 2n + 1, which is one more than an even number',
-      'Testing 3 + 4, 7 + 8 and 11 + 12 gives odd answers each time',
-      'It is obvious from the pattern',
-      'Odd plus even is always odd',
+      'Let the integers be n and n + 1. Their sum is 2n + 1, which is always odd',
+      'Testing 3 + 4, 7 + 8 and 11 + 12 gives an odd answer every time',
+      'Odd plus even is always odd, and consecutive numbers are odd and even',
+      'The pattern 1, 3, 5, 7 continues forever, so the sums must be odd',
     ],
     answer: 0,
     explanation:
@@ -837,10 +837,10 @@ export const EXPANSION_QUESTIONS = [
     levels: ['standard', 'extended'],
     prompt: 'A phone plan is modelled as C = 0.05m + 12, where m is minutes used. The 12 represents…',
     options: [
-      'the fixed monthly charge regardless of usage',
-      'the cost per minute',
-      'the number of free minutes',
-      'the total monthly cost',
+      'the fixed monthly charge, whatever the usage',
+      'the cost of each minute used in the month',
+      'the number of free minutes included each month',
+      'the total cost for a typical month of calls',
     ],
     answer: 0,
     explanation:
@@ -851,10 +851,10 @@ export const EXPANSION_QUESTIONS = [
     levels: ['standard', 'extended'],
     prompt: 'A calculation for the number of buses needed for 130 students, each bus holding 45, gives 2.888. The correct answer in context is…',
     options: [
-      '3 buses, since a fraction of a bus cannot be hired',
-      '2.9 buses',
-      '2 buses',
-      '2.888 buses',
+      '3 buses, since you cannot hire part of a bus',
+      '2.9 buses, rounded to 1 decimal place',
+      '2 buses, rounded down to the nearest bus',
+      '2.89 buses, rounded to 2 decimal places',
     ],
     answer: 0,
     explanation:
@@ -865,10 +865,10 @@ export const EXPANSION_QUESTIONS = [
     levels: ['standard', 'extended'],
     prompt: 'Mean income in a town is $54 000 but the median is $31 000. This suggests that…',
     options: [
-      'a small number of very high incomes are pulling the mean upward',
-      'most people earn above $54 000',
-      'the data must contain an error',
-      'the median is always the better average',
+      'a few very high incomes are pulling the mean up',
+      'most people in the town earn more than $54 000',
+      'the data must contain at least one recording error',
+      'the median is too low to be a reliable average',
     ],
     answer: 0,
     explanation:
@@ -893,10 +893,10 @@ export const EXPANSION_QUESTIONS = [
     levels: ['standard', 'extended'],
     prompt: 'A survey about sports facilities is conducted only at a gym. The main problem is that the sample is…',
     options: [
-      'biased, since gym users are more likely to favour sports spending',
-      'too large to analyse',
-      'too expensive to collect',
-      'perfectly representative',
+      'biased, since gym users are more likely to support sports spending',
+      'too large, since everyone at a gym would have to be asked',
+      'random, since anyone could have been at the gym that day',
+      'representative, since gym users know most about sports facilities',
     ],
     answer: 0,
     explanation:
@@ -922,10 +922,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-1', subject: 'english', criterion: 'A', topic: 'Effect of language',
     prompt: 'A writer describes a crowd as "a single organism, breathing as one". The main effect is to…',
     options: [
-      'present the crowd as having lost individual identity, becoming a single entity',
-      'suggest the crowd is unhealthy',
-      'indicate the crowd is very large',
-      'imply the crowd is peaceful',
+      'show the crowd losing individual identity and acting as one',
+      'suggest the crowd is unhealthy and short of breath',
+      'show that the crowd is very large and spread out',
+      'imply the crowd is calm, peaceful and relaxed',
     ],
     answer: 0,
     explanation:
@@ -948,10 +948,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-3', subject: 'english', criterion: 'A', topic: 'Structure',
     prompt: 'A short story opens with its ending and then moves backwards. This structure most likely…',
     options: [
-      'shifts attention from what happens to why it happened',
-      'confuses the reader unintentionally',
-      'shows the writer could not plan',
-      'has no particular effect',
+      'shifts attention from what happens to why it happens',
+      'is likely to confuse the reader without any purpose',
+      'shows the ending is less important than the opening',
+      'makes the story feel faster and more action-packed',
     ],
     answer: 0,
     explanation:
@@ -961,10 +961,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-4', subject: 'english', criterion: 'A', topic: 'Narrative voice',
     prompt: 'A first-person narrator repeatedly insists "I am not the kind of person who lies". The reader is most likely positioned to…',
     options: [
-      'doubt the narrator, since the insistence itself is suspicious',
-      'trust the narrator completely',
-      'ignore the statement',
-      'assume the narrator is the author',
+      'doubt the narrator, since the insistence is suspicious',
+      'trust the narrator, since they say it more than once',
+      'ignore it, since it is not relevant to the plot',
+      'assume the narrator is the author speaking directly',
     ],
     answer: 0,
     explanation:
@@ -974,10 +974,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-5', subject: 'english', criterion: 'A', topic: 'Visual texts',
     prompt: 'In an advertisement the product is lit brightly while the background is dark and blurred. This composition…',
     options: [
-      'directs attention to the product and isolates it as the focal point',
-      'suggests the product is used at night',
-      'shows the photographer lacked equipment',
-      'indicates the product is inexpensive',
+      'directs attention to the product as the focal point',
+      'suggests the product is designed to be used at night',
+      'shows the photographer did not have enough lighting',
+      'indicates the product is cheap and widely available',
     ],
     answer: 0,
     explanation:
@@ -987,10 +987,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-6', subject: 'english', criterion: 'A', topic: 'Tone',
     prompt: 'A newspaper column calls a policy "a masterclass in how to waste public money". The tone is…',
     options: [
-      'sarcastic, using praise vocabulary to convey criticism',
-      'sincerely admiring',
-      'neutral and factual',
-      'nostalgic',
+      'sarcastic, using praise to express criticism',
+      'sincerely admiring of the policy’s skill',
+      'neutral and factual, describing the policy',
+      'nostalgic, comparing it to past policies',
     ],
     answer: 0,
     explanation:
@@ -1000,10 +1000,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-7', subject: 'english', criterion: 'A', topic: 'Context',
     prompt: 'Analysing a 1930s text about unemployment, referring to the Great Depression is useful because it…',
     options: [
-      'explains the concerns shaping the writer’s choices and the original audience’s response',
-      'shows off historical knowledge',
-      'replaces the need for textual evidence',
-      'proves the writer was correct',
+      'explains the concerns behind the writer’s choices and the audience’s response',
+      'shows the examiner that you have strong historical knowledge of the period',
+      'means you can use fewer quotations, since the context explains the text',
+      'proves that the writer’s view of unemployment was correct at the time',
     ],
     answer: 0,
     explanation:
@@ -1014,9 +1014,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'A poem in regular, tightly rhymed quatrains describes a speaker trapped in routine. The form most likely…',
     options: [
       'mirrors the constraint being described, reinforcing the theme',
-      'contradicts the content pointlessly',
-      'shows the poet preferred traditional forms',
-      'has no relationship to meaning',
+      'contrasts with the content to show the speaker is happy',
+      'shows that the poet preferred older, traditional forms',
+      'makes the poem easier to memorise and read aloud',
     ],
     answer: 0,
     explanation:
@@ -1026,10 +1026,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-9', subject: 'english', criterion: 'B', topic: 'Essay structure',
     prompt: 'Which opening sentence works best as a thesis statement?',
     options: [
-      'Both writers present isolation as self-imposed, though Text A treats it as tragic and Text B as liberating',
-      'This essay will compare two texts about isolation',
-      'Isolation is an interesting theme in literature',
-      'I am going to write about Text A and Text B',
+      'Both writers present isolation as self-imposed, but Text A sees it as tragic and Text B as freeing',
+      'This essay will compare how two texts present the theme of isolation and its effects on people',
+      'Isolation is an interesting and important theme that appears in many different kinds of literature',
+      'Text A and Text B are both about isolation, and in this essay I will discuss each of them in turn',
     ],
     answer: 0,
     explanation:
@@ -1039,10 +1039,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-10', subject: 'english', criterion: 'B', topic: 'Paragraphing',
     prompt: 'A paragraph contains three quotations and one sentence of commentary. The most likely weakness is that…',
     options: [
-      'evidence outweighs analysis, so the effects are not explained',
-      'there are too few quotations',
-      'the paragraph is too short',
-      'quotations should never be used',
+      'evidence outweighs analysis, so effects are not explained',
+      'there are not enough quotations to support the point',
+      'the paragraph is too short to count as a full paragraph',
+      'the quotations are too long and should be shortened',
     ],
     answer: 0,
     explanation:
@@ -1052,10 +1052,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-11', subject: 'english', criterion: 'B', topic: 'Cohesion',
     prompt: 'Which sentence best links a new paragraph to the previous argument?',
     options: [
-      'This sense of confinement intensifies when the setting shifts to the city',
-      'Another thing is the city',
-      'Next, the city.',
-      'Moving on to my next point about the city',
+      'This sense of confinement grows when the setting shifts to the city.',
+      'Another thing the writer talks about in the story is the city.',
+      'Moving on to my next point, I will now discuss the city.',
+      'Next, I am going to look at the city and what happens there.',
     ],
     answer: 0,
     explanation:
@@ -1065,10 +1065,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-12', subject: 'english', criterion: 'B', topic: 'Comparison',
     prompt: 'In a comparative essay, which paragraph opening is strongest?',
     options: [
-      'Whereas Text A uses long flowing sentences to suggest freedom, Text B fragments its syntax to convey panic',
-      'In Text A the writer uses long sentences',
-      'Now I will discuss Text B',
-      'Text A and Text B are both interesting',
+      'Whereas Text A uses long sentences to suggest freedom, Text B fragments its syntax to convey panic',
+      'In Text A the writer uses long sentences, and in Text B the writer also uses some short sentences',
+      'Now I will discuss Text B, which is different from Text A in a number of interesting ways',
+      'Text A and Text B are both interesting texts that use sentences in their own effective ways',
     ],
     answer: 0,
     explanation:
@@ -1078,10 +1078,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-13', subject: 'english', criterion: 'B', topic: 'Conventions',
     prompt: 'When writing a formal article, which structural feature is most appropriate?',
     options: [
-      'A clear headline, a hook opening and paragraphs that develop one idea each',
-      'Bullet points throughout',
-      'A single unbroken block of text',
-      'A numbered list of facts only',
+      'A clear headline, a hook opening and paragraphs that each develop one idea',
+      'Bullet points throughout, so that readers can scan the main facts quickly',
+      'A single long block of text, so the argument flows without any interruption',
+      'A numbered list of facts, so the reader can follow the order of the points',
     ],
     answer: 0,
     explanation:
@@ -1091,10 +1091,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-14', subject: 'english', criterion: 'D', topic: 'Register',
     prompt: 'Which sentence best suits a formal speech to a school board?',
     options: [
-      'I would urge the board to consider the long-term consequences of this decision',
-      'You guys really need to think about this properly',
-      'This decision is a total disaster, obviously',
-      'Anyway, that is basically my point',
+      'I would urge the board to consider the long-term consequences of this decision.',
+      'You guys really need to think about the long-term stuff before you decide this.',
+      'This decision is a total disaster, and obviously everyone can see that already.',
+      'Anyway, that is basically my point about why this decision is a bad idea.',
     ],
     answer: 0,
     explanation:
@@ -1143,10 +1143,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-18', subject: 'english', criterion: 'D', topic: 'Sentence variety',
     prompt: 'A writer follows three long complex sentences with "Then nothing." The effect of that short sentence is to…',
     options: [
-      'create emphasis and a sense of abrupt stillness through contrast',
-      'show the writer ran out of ideas',
-      'correct a grammatical error',
-      'signal the end of the text',
+      'create emphasis and sudden stillness through contrast',
+      'show that the writer had run out of things to describe',
+      'correct a grammatical error in the sentences before it',
+      'signal to the reader that the text is about to end',
     ],
     answer: 0,
     explanation:
@@ -1156,10 +1156,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-19', subject: 'english', criterion: 'D', topic: 'Voice',
     prompt: 'Which sentence uses the passive voice appropriately?',
     options: [
-      'The samples were collected over a six-month period',
-      'The ball was chased by the dog',
-      'A decision was made by me',
-      'The book was liked by her',
+      'The samples were collected over a six-month period.',
+      'The ball was chased across the park by the dog.',
+      'A decision was made by me to leave early that day.',
+      'The book was liked by her more than the film was.',
     ],
     answer: 0,
     explanation:
@@ -1169,10 +1169,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'engX-20', subject: 'english', criterion: 'D', topic: 'Audience',
     prompt: 'Writing a blog post for students about exam stress, the most effective choice is to…',
     options: [
-      'use direct address and accessible language while keeping a clear structure',
-      'use dense academic terminology throughout',
-      'write entirely in slang',
-      'avoid addressing the reader at all',
+      'use direct address and accessible language with a clear structure',
+      'use dense academic terms throughout to show you are an expert',
+      'write mostly in slang so that it sounds like a real conversation',
+      'avoid addressing the reader so that the advice stays objective',
     ],
     answer: 0,
     explanation:
@@ -1184,10 +1184,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-1', subject: 'history', criterion: 'A', topic: 'Causation',
     prompt: 'Which best explains why the alliance system turned a regional dispute into a European war in 1914?',
     options: [
-      'Treaty obligations meant an attack on one power drew in its allies automatically',
-      'All European countries hated each other equally',
-      'Alliances were signed only after the war began',
-      'The alliances were secret and therefore irrelevant',
+      'Treaty obligations meant an attack on one power drew in its allies',
+      'All the European powers disliked each other equally by 1914',
+      'Alliances were mostly signed after the fighting had already begun',
+      'The alliances were secret, so no country knew who would join in',
     ],
     answer: 0,
     explanation:
@@ -1211,9 +1211,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'The "war guilt clause" of the Treaty of Versailles mattered politically because it…',
     options: [
       'provided the legal basis for reparations and was deeply resented in Germany',
-      'physically divided Germany in two',
-      'created the Soviet Union',
-      'ended the League of Nations',
+      'divided Germany into separate zones controlled by the victorious powers',
+      'forced Germany to join the League of Nations under strict conditions',
+      'allowed France to take over the German government for fifteen years',
     ],
     answer: 0,
     explanation:
@@ -1223,10 +1223,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-4', subject: 'history', criterion: 'A', topic: 'Rise of dictatorship',
     prompt: 'Which best explains how Hitler consolidated power after becoming Chancellor in 1933?',
     options: [
-      'He used the Reichstag Fire Decree and Enabling Act to dismantle legal opposition',
-      'He seized power in a military coup',
-      'He won an outright majority in a free election held in 1934',
-      'He was appointed by a foreign government',
+      'He used the Reichstag Fire Decree and the Enabling Act to remove opposition',
+      'He seized power in a military coup supported by the German army generals',
+      'He won an outright majority of votes in a free election held in 1934',
+      'He was given full powers by President Hindenburg on his first day in office',
     ],
     answer: 0,
     explanation:
@@ -1237,9 +1237,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Why did the Great Depression strengthen extremist parties in Germany?',
     options: [
       'Mass unemployment discredited existing governments and made radical solutions appealing',
-      'Extremists controlled the banks',
-      'The Depression only affected Germany',
-      'Democratic parties were banned in 1929',
+      'Extremist parties controlled the banks and used them to fund their election campaigns',
+      'The Depression only affected Germany, so Germans blamed their own democratic system',
+      'Democratic parties were banned in 1929, leaving only extremist parties to vote for',
     ],
     answer: 0,
     explanation:
@@ -1249,10 +1249,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-6', subject: 'history', criterion: 'A', topic: 'Appeasement',
     prompt: 'Which best explains why appeasement seemed reasonable to many in Britain in 1938?',
     options: [
-      'Memories of the First World War, rearmament gaps and fear of communism made avoiding war attractive',
-      'Britain supported Nazi ideology',
-      'Britain had no army at all',
-      'Nobody knew Hitler had expansionist aims',
+      'Memories of WW1, gaps in rearmament and fear of communism made avoiding war attractive',
+      'Most British people supported Nazi ideas and wanted Germany to grow more powerful',
+      'Britain had no army at all in 1938, so it could not have fought even if it wanted to',
+      'Nobody in Britain knew that Hitler wanted to expand Germany’s territory in Europe',
     ],
     answer: 0,
     explanation:
@@ -1263,9 +1263,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'The Marshall Plan served US strategic interests because economic recovery in Western Europe would…',
     options: [
       'reduce the appeal of communism and create markets for US goods',
-      'allow the US to annex European territory',
-      'weaken Western European governments',
-      'guarantee Soviet cooperation',
+      'allow the US to take control of European colonies in Africa',
+      'weaken Western European governments so they relied on the US',
+      'guarantee Soviet cooperation in rebuilding Eastern Europe',
     ],
     answer: 0,
     explanation:
@@ -1275,10 +1275,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-8', subject: 'history', criterion: 'A', topic: 'Cold War',
     prompt: 'Why is the Cold War described as "cold" despite enormous casualties worldwide?',
     options: [
-      'The superpowers never fought each other directly, conflict occurring through proxy wars',
-      'No fighting occurred anywhere',
-      'It took place mainly in cold climates',
-      'It involved only economic competition',
+      'The superpowers never fought each other directly, only through proxy wars',
+      'No fighting took place anywhere in the world during the whole period',
+      'Most of the conflict took place in cold regions such as Siberia and Alaska',
+      'It only involved economic competition and the race to explore space',
     ],
     answer: 0,
     explanation:
@@ -1288,10 +1288,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-9', subject: 'history', criterion: 'A', topic: 'Industrialisation',
     prompt: 'Why did industrial cities in the early nineteenth century experience high death rates?',
     options: [
-      'Rapid unplanned growth outpaced sanitation, causing overcrowding and waterborne disease',
-      'Industrial work was always immediately fatal',
-      'Cities had no food supply at all',
-      'Medicine had not yet been invented',
+      'Rapid, unplanned growth outpaced sanitation, causing overcrowding and disease',
+      'Factory work was so dangerous that most workers died within a few years',
+      'Cities had no reliable food supply, so famine was common in winter',
+      'Doctors refused to treat factory workers because they could not pay',
     ],
     answer: 0,
     explanation:
@@ -1301,10 +1301,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-10', subject: 'history', criterion: 'A', topic: 'Abolition',
     prompt: 'Historians debate abolition because it resulted from a combination of…',
     options: [
-      'moral campaigning, resistance by enslaved people, and shifting economic interests',
-      'a single act of parliamentary generosity',
-      'foreign military intervention',
-      'a spontaneous change of public opinion overnight',
+      'moral campaigning, resistance by enslaved people and changing economic interests',
+      'a single law passed because members of parliament changed their minds',
+      'military pressure from France, which had already abolished slavery',
+      'a sudden change in public opinion after one famous newspaper article',
     ],
     answer: 0,
     explanation:
@@ -1314,10 +1314,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-11', subject: 'history', criterion: 'A', topic: 'Change and continuity',
     prompt: 'A historian argues that despite gaining the vote, women’s daily working lives changed slowly. This is an argument about…',
     options: [
-      'continuity persisting alongside significant political change',
-      'causation only',
-      'the unreliability of sources',
-      'chronology',
+      'continuity alongside significant political change',
+      'causation, as the vote caused working lives to change',
+      'the unreliability of sources about women’s work',
+      'chronology, as the changes happened in a set order',
     ],
     answer: 0,
     explanation:
@@ -1327,10 +1327,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-12', subject: 'history', criterion: 'A', topic: 'Decolonisation',
     prompt: 'Which factor best explains the acceleration of decolonisation after 1945?',
     options: [
-      'European powers were economically weakened while independence movements had strengthened',
-      'Colonies were no longer profitable in any respect',
-      'The United Nations forcibly removed all colonial governments',
-      'Colonial populations had only just begun to object',
+      'European powers were weakened while independence movements had grown stronger',
+      'Colonies had stopped making any money for European governments by 1945',
+      'The United Nations removed colonial governments by force after the war',
+      'People in the colonies only began to object to colonial rule after 1945',
     ],
     answer: 0,
     explanation:
@@ -1341,9 +1341,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Which criterion best establishes that an event was historically significant?',
     options: [
       'It affected many people at the time and had lasting consequences',
-      'It is frequently mentioned in films',
-      'It happened a very long time ago',
-      'It involved a famous individual',
+      'It is often shown in films, documentaries and popular books',
+      'It happened a very long time ago, so it shaped later history',
+      'It involved a famous leader who is still remembered today',
     ],
     answer: 0,
     explanation:
@@ -1353,10 +1353,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-14', subject: 'history', criterion: 'A', topic: 'Civil rights',
     prompt: 'Why was the Montgomery Bus Boycott effective as a protest tactic?',
     options: [
-      'Sustained economic pressure made segregation costly while keeping the moral high ground',
-      'It involved armed resistance',
-      'It lasted only a single day',
-      'It was supported by the state government',
+      'Sustained economic pressure made segregation costly while staying non-violent',
+      'It used armed resistance to force the bus company to change its rules',
+      'It lasted only a single day, which got national news coverage',
+      'It was supported by the state government, which paid for alternatives',
     ],
     answer: 0,
     explanation:
@@ -1379,10 +1379,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-16', subject: 'history', criterion: 'D', topic: 'Source evaluation',
     prompt: 'A memoir written forty years after the events described has which most significant limitation?',
     options: [
-      'Memory may have faded or been reshaped by later knowledge and hindsight',
-      'It is written in the first person',
-      'It was published as a book',
-      'It describes events the author witnessed',
+      'Memory may have faded or been reshaped by hindsight',
+      'It is written in the first person, so it is biased',
+      'It was published as a book, so it was edited heavily',
+      'It describes events the author saw for themselves',
     ],
     answer: 0,
     explanation:
@@ -1393,9 +1393,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Two sources disagree about an event. The best historical response is to…',
     options: [
       'examine the origin and purpose of each to explain why they differ',
-      'accept whichever is longer',
-      'discard both as unreliable',
-      'assume the earlier one is always correct',
+      'accept the longer source, since it probably contains more detail',
+      'discard both sources, since at least one of them must be wrong',
+      'accept the earlier source, since it was written closer to the event',
     ],
     answer: 0,
     explanation:
@@ -1405,10 +1405,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-18', subject: 'history', criterion: 'D', topic: 'Interpretations',
     prompt: 'Why might two historians writing in 1950 and 2020 reach different conclusions about the same event?',
     options: [
-      'They had access to different archives and wrote within different social contexts',
-      'One of them must be deliberately lying',
-      'History changes over time',
-      'Older historians are always less accurate',
+      'They had access to different archives and wrote in different contexts',
+      'One of them must be deliberately lying about what really happened',
+      'The events themselves changed between 1950 and 2020 as time passed',
+      'Older historians are always less accurate because they had less training',
     ],
     answer: 0,
     explanation:
@@ -1418,10 +1418,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-19', subject: 'history', criterion: 'D', topic: 'Bias',
     prompt: 'Which statement about bias is most accurate?',
     options: [
-      'Bias reduces reliability but can increase a source’s value as evidence of attitudes',
-      'Biased sources should always be discarded',
-      'Only written sources can be biased',
-      'A biased source contains no true information',
+      'Bias reduces reliability but can make a source useful evidence of attitudes',
+      'Biased sources should always be discarded, because they cannot be trusted',
+      'Only written sources can be biased, while photographs are always objective',
+      'A biased source contains no true information, so it has no value at all',
     ],
     answer: 0,
     explanation:
@@ -1431,10 +1431,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-20', subject: 'history', criterion: 'D', topic: 'Perspectives',
     prompt: 'A study of empire that uses only administrators’ records risks…',
     options: [
-      'privileging the coloniser’s perspective and marginalising colonised voices',
-      'being too long',
-      'containing too many statistics',
-      'covering too short a period',
+      'privileging the coloniser’s view and leaving out colonised voices',
+      'being too detailed, since administrators recorded too much information',
+      'relying too much on statistics, which are always less useful than words',
+      'covering too short a time period to show how the empire changed',
     ],
     answer: 0,
     explanation:
@@ -1444,10 +1444,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-21', subject: 'history', criterion: 'D', topic: 'Corroboration',
     prompt: 'A claim appears in one source produced by a party with an interest in the outcome. A historian should…',
     options: [
-      'seek corroboration from independent sources before accepting it',
-      'accept it if it is detailed',
-      'accept it if it is written formally',
-      'reject all interested testimony',
+      'look for corroboration from independent sources before accepting it',
+      'accept it if it is detailed, since detail suggests the writer was there',
+      'accept it if it is formally written, since formal sources are more careful',
+      'reject it completely, since interested parties never tell the truth',
     ],
     answer: 0,
     explanation:
@@ -1457,10 +1457,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-22', subject: 'history', criterion: 'D', topic: 'Evidence',
     prompt: 'Which conclusion is best supported by evidence that bread prices tripled in the year before a revolt?',
     options: [
-      'Economic hardship plausibly contributed to unrest, though other factors need examination',
-      'Bread prices alone caused the revolt',
-      'The revolt had no economic dimension',
-      'Price data is irrelevant to political history',
+      'Economic hardship probably contributed to unrest, but other factors need checking',
+      'The rise in bread prices alone was enough to cause the revolt that followed',
+      'The revolt had no economic causes, because prices often rose in that period',
+      'Price data has nothing to do with political history, so it should be ignored',
     ],
     answer: 0,
     explanation:
@@ -1470,10 +1470,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-23', subject: 'history', criterion: 'D', topic: 'Historiography',
     prompt: 'A textbook states an interpretation as settled fact. A critical reader should recognise that…',
     options: [
-      'textbooks summarise contested scholarship and may obscure ongoing debate',
-      'textbooks are always wrong',
-      'textbooks are primary sources',
-      'textbooks require no evaluation',
+      'textbooks summarise debated scholarship and may hide ongoing disagreement',
+      'textbooks are always wrong, because they are written for school students',
+      'textbooks are primary sources, so they record what people thought at the time',
+      'textbooks are checked by experts, so their interpretations need no evaluation',
     ],
     answer: 0,
     explanation:
@@ -1483,10 +1483,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-24', subject: 'history', criterion: 'D', topic: 'Terminology',
     prompt: 'Describing a historical group using the terminology of their opponents risks…',
     options: [
-      'importing a hostile perspective into supposedly neutral analysis',
-      'making the writing too formal',
-      'improving objectivity',
-      'shortening the essay',
+      'bringing a hostile view into what should be neutral analysis',
+      'making the writing sound too formal for a history essay',
+      'making the analysis more objective and evidence-based',
+      'confusing the reader about which group is being discussed',
     ],
     answer: 0,
     explanation:
@@ -1496,10 +1496,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-25', subject: 'history', criterion: 'D', topic: 'Counterfactual',
     prompt: 'What is the main limitation of asking "what if the assassination had not occurred?"',
     options: [
-      'It cannot be tested with evidence, though it can clarify how important a factor was',
-      'It is forbidden in history',
-      'It always produces a definite answer',
-      'It proves the event was inevitable',
+      'It cannot be tested with evidence, though it can show how important a factor was',
+      'Historians are not allowed to ask questions about events that did not happen',
+      'It always gives one definite answer, so there is nothing left to debate',
+      'It proves the war was inevitable, whatever the trigger turned out to be',
     ],
     answer: 0,
     explanation:
@@ -1509,10 +1509,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-26', subject: 'history', criterion: 'D', topic: 'Statistics',
     prompt: 'Official casualty figures released by a government during a war should be treated as…',
     options: [
-      'potentially managed for morale, requiring comparison with post-war records',
-      'entirely accurate because they are official',
-      'entirely fabricated',
-      'irrelevant to historians',
+      'possibly managed for morale, so compare them with post-war records',
+      'entirely accurate, because governments have the best information',
+      'entirely made up, because wartime governments always lie',
+      'irrelevant, because historians should only use personal accounts',
     ],
     answer: 0,
     explanation:
@@ -1522,10 +1522,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-27', subject: 'history', criterion: 'D', topic: 'Photographs',
     prompt: 'A photograph is sometimes considered stronger evidence than a written account, but its main limitation is that it…',
     options: [
-      'shows only a framed moment chosen by the photographer, excluding context',
-      'cannot show real people',
-      'is always staged',
-      'contains no information',
+      'shows only a framed moment chosen by the photographer',
+      'cannot show real people or events, only reconstructions',
+      'is always staged, so it never shows what really happened',
+      'contains less information than any written account',
     ],
     answer: 0,
     explanation:
@@ -1535,10 +1535,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'hisX-28', subject: 'history', criterion: 'D', topic: 'Argument',
     prompt: 'Which essay conclusion demonstrates the strongest critical thinking?',
     options: [
-      'Economic factors were most significant, though they operated through political structures that made conflict likely',
-      'There were many causes of the conflict',
-      'Everyone has their own opinion about the causes',
-      'The causes are listed above',
+      'Economic factors mattered most, but they worked through political structures that made conflict likely',
+      'There were many different causes of the conflict, and all of them were important in their own way',
+      'Everyone has their own opinion about the causes, so it is impossible to say which mattered most',
+      'The causes of the conflict have been explained above, and they all led to the war breaking out',
     ],
     answer: 0,
     explanation:
@@ -1551,9 +1551,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Why do destructive plate margins produce more explosive eruptions than constructive margins?',
     options: [
       'Subducted material creates viscous, gas-rich magma that traps pressure',
-      'The plates move faster at destructive margins',
-      'There is more water at constructive margins',
-      'Constructive margins have no magma',
+      'The plates move faster at destructive margins, so magma rises more quickly',
+      'There is more seawater at constructive margins, which cools the lava down',
+      'Constructive margins have no magma, only cracks that release steam and gas',
     ],
     answer: 0,
     explanation:
@@ -1563,10 +1563,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-2', subject: 'geography', criterion: 'A', topic: 'Hazard risk',
     prompt: 'Two earthquakes of equal magnitude cause very different death tolls. The best explanation is differences in…',
     options: [
-      'vulnerability and capacity to cope, including building standards and emergency planning',
-      'the depth of the Earth’s core',
-      'the time of year',
-      'the number of plates involved',
+      'vulnerability and ability to cope, such as building standards and planning',
+      'the depth of the Earth’s core below each of the two countries',
+      'the time of year, since earthquakes are stronger in some seasons',
+      'the number of plates involved, since more plates means more shaking',
     ],
     answer: 0,
     explanation:
@@ -1576,10 +1576,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-3', subject: 'geography', criterion: 'A', topic: 'Rivers',
     prompt: 'Why does deposition occur on the inner bend of a meander?',
     options: [
-      'Water flows more slowly there, reducing the energy available to carry sediment',
-      'The river is deepest there',
-      'Erosion is strongest there',
-      'The channel is narrowest there',
+      'Water flows more slowly there, so it has less energy to carry sediment',
+      'The river is deepest there, so heavy sediment sinks to the bottom',
+      'Erosion is strongest there, which loosens sediment that then settles',
+      'The channel is narrowest there, so sediment gets squeezed out of the flow',
     ],
     answer: 0,
     explanation:
@@ -1602,10 +1602,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-5', subject: 'geography', criterion: 'A', topic: 'Coasts',
     prompt: 'Why do groynes protecting one stretch of coast often increase erosion further along it?',
     options: [
-      'They trap sediment moving by longshore drift, starving downdrift beaches',
-      'They increase wave height offshore',
-      'They cause sea levels to rise locally',
-      'They change the direction of the tide',
+      'They trap sediment moving by longshore drift, starving beaches further along',
+      'They make waves taller offshore, which then break harder further along',
+      'They cause the sea level to rise locally on the downdrift side of the groyne',
+      'They change the direction of the tide, so it attacks a different stretch',
     ],
     answer: 0,
     explanation:
@@ -1615,10 +1615,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-6', subject: 'geography', criterion: 'A', topic: 'Weather',
     prompt: 'Tropical storms weaken rapidly after making landfall because…',
     options: [
-      'the supply of warm, moist ocean air that powers them is cut off',
-      'land is colder than the sea in all seasons',
-      'the Coriolis effect stops over land',
-      'buildings block the wind',
+      'they lose their supply of warm, moist air from the ocean',
+      'land is always colder than the sea in every season',
+      'the Coriolis effect stops working once they are over land',
+      'tall buildings and trees block the wind and slow it down',
     ],
     answer: 0,
     explanation:
@@ -1628,10 +1628,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-7', subject: 'geography', criterion: 'A', topic: 'Global circulation',
     prompt: 'Why are the world’s major hot deserts found around 30 degrees north and south?',
     options: [
-      'Air descends there, warming and drying, producing high pressure and low rainfall',
-      'These latitudes receive no sunlight',
-      'Air rises there, causing heavy rainfall',
-      'They are furthest from any ocean',
+      'Air sinks there, warming and drying, which creates high pressure and little rain',
+      'These latitudes receive less sunlight than anywhere else, so clouds cannot form',
+      'Air rises there and loses its moisture, leaving dry air behind at ground level',
+      'They are further from the ocean than any other places on Earth',
     ],
     answer: 0,
     explanation:
@@ -1641,10 +1641,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-8', subject: 'geography', criterion: 'A', topic: 'Ecosystems',
     prompt: 'Rainforest soils are often nutrient-poor despite dense vegetation because…',
     options: [
-      'nutrients are held in the biomass and cycled rapidly, with heavy rain leaching the soil',
-      'plants do not need nutrients there',
-      'the soil is permanently frozen',
-      'there are no decomposers',
+      'nutrients are held in plants and recycled fast, while heavy rain leaches the soil',
+      'plants there do not need nutrients, so the soil never has to supply them',
+      'the soil is frozen for part of the year, so decomposers cannot break down leaves',
+      'there are very few decomposers, so dead leaves pile up without being broken down',
     ],
     answer: 0,
     explanation:
@@ -1654,10 +1654,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-9', subject: 'geography', criterion: 'A', topic: 'Urbanisation',
     prompt: 'Why do informal settlements typically expand fastest at the edges of rapidly growing cities?',
     options: [
-      'Land there is unclaimed or cheaper, and in-migration outpaces formal housing supply',
-      'Governments build them deliberately',
-      'City centres have no population',
-      'Rural areas are becoming wealthier',
+      'Land there is unclaimed or cheaper, and migrants arrive faster than housing is built',
+      'Governments build them on the edges deliberately to keep the centre tidy',
+      'City centres have no population left, so people have to live at the edge',
+      'Rural areas are getting richer, so people move only a short distance',
     ],
     answer: 0,
     explanation:
@@ -1667,10 +1667,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-10', subject: 'geography', criterion: 'A', topic: 'Population',
     prompt: 'In Stage 2 of the Demographic Transition Model, population grows rapidly because…',
     options: [
-      'death rates fall through better sanitation and healthcare while birth rates remain high',
-      'birth rates rise sharply',
-      'migration increases dramatically',
-      'both rates fall together',
+      'death rates fall through better sanitation and healthcare, while birth rates stay high',
+      'birth rates rise sharply because families can now afford more children',
+      'migration into the country increases rapidly as the economy grows',
+      'birth and death rates both fall together at about the same speed',
     ],
     answer: 0,
     explanation:
@@ -1693,10 +1693,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-12', subject: 'geography', criterion: 'A', topic: 'Climate change',
     prompt: 'Melting sea ice contributes to further warming mainly through…',
     options: [
-      'the albedo effect, as dark ocean absorbs more radiation than reflective ice',
-      'the release of oxygen from the ice',
-      'increased volcanic activity',
-      'reduced ocean salinity alone',
+      'the albedo effect, as dark ocean absorbs more energy than ice',
+      'the release of oxygen trapped in the ice into the atmosphere',
+      'more volcanic eruptions as the weight of the ice is removed',
+      'a fall in ocean salinity, which makes the water hold more heat',
     ],
     answer: 0,
     explanation:
@@ -1706,10 +1706,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-13', subject: 'geography', criterion: 'A', topic: 'Resources',
     prompt: 'Why is water scarcity a growing issue even in regions with high total rainfall?',
     options: [
-      'Rainfall may be seasonal or unevenly distributed relative to where demand occurs',
-      'Rain does not contribute to water supply',
-      'High rainfall always means abundant clean water',
-      'Water cannot be stored anywhere',
+      'Rain may be seasonal or fall far from where water is needed',
+      'Rainwater cannot be used for drinking without expensive treatment',
+      'High rainfall always causes floods that destroy water supplies',
+      'Water cannot be stored for long in hot and wet climates',
     ],
     answer: 0,
     explanation:
@@ -1719,10 +1719,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-14', subject: 'geography', criterion: 'A', topic: 'Glaciation',
     prompt: 'A U-shaped valley indicates former glaciation because glaciers…',
     options: [
-      'erode laterally as well as vertically, widening and deepening the valley floor',
-      'only erode downwards like rivers',
-      'deposit material evenly across valleys',
-      'melt without moving',
+      'erode sideways as well as downwards, widening the valley floor',
+      'erode only downwards, cutting a deep and narrow channel',
+      'deposit material evenly to fill in the bottom of the valley',
+      'melt in place, so the valley widens as the water spreads out',
     ],
     answer: 0,
     explanation:
@@ -1745,10 +1745,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-16', subject: 'geography', criterion: 'D', topic: 'Sources',
     prompt: 'A tourist board publishes data showing a resort is unaffected by coastal erosion. A geographer should…',
     options: [
-      'note the commercial interest and compare with independent survey data',
-      'accept it as official information',
-      'reject all data from organisations',
-      'assume erosion is not occurring anywhere',
+      'note the commercial interest and compare it with independent survey data',
+      'accept it, as the tourist board has the most local knowledge of the coast',
+      'reject all data published by any organisation, whatever its interests',
+      'assume erosion is not happening anywhere along that stretch of coast',
     ],
     answer: 0,
     explanation:
@@ -1758,10 +1758,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-17', subject: 'geography', criterion: 'D', topic: 'Sustainability',
     prompt: 'Which best evaluates a scheme to build sea defences for a coastal town?',
     options: [
-      'It protects property in the short term but is costly and may shift erosion along the coast',
-      'It is a good idea because it is modern',
-      'It will permanently solve all coastal problems',
-      'It is bad because it is expensive',
+      'It protects property short term but is costly and may shift erosion along the coast',
+      'It is a good idea because it uses modern materials that will never wear out',
+      'It will solve all the town’s coastal problems permanently at a reasonable cost',
+      'It is a bad idea simply because it is expensive, so it should not be built',
     ],
     answer: 0,
     explanation:
@@ -1771,10 +1771,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-18', subject: 'geography', criterion: 'D', topic: 'Stakeholders',
     prompt: 'Assessing a proposed dam, which set of stakeholders gives the most complete picture?',
     options: [
-      'Displaced communities, downstream farmers, energy consumers, government and conservationists',
-      'The construction company only',
-      'The national government only',
-      'Tourists only',
+      'Displaced communities, downstream farmers, energy users, government and conservationists',
+      'The construction company and its engineers, because they understand the technical risks',
+      'The national government and the energy company, because they will make the final decision',
+      'Tourists and hotel owners, because a reservoir would bring new visitors to the region',
     ],
     answer: 0,
     explanation:
@@ -1785,9 +1785,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Which is a genuine limitation of large-scale top-down aid projects?',
     options: [
       'They may not match local needs and can create dependency or debt',
-      'They are always too small to matter',
-      'They never involve any funding',
-      'They are illegal in most countries',
+      'They are always too small to make any difference to a country',
+      'They never involve the government of the country receiving aid',
+      'They are only ever used in high-income countries, not poorer ones',
     ],
     answer: 0,
     explanation:
@@ -1797,10 +1797,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-20', subject: 'geography', criterion: 'D', topic: 'Fieldwork',
     prompt: 'Surveying opinions about a new development only on a weekday morning risks…',
     options: [
-      'systematically excluding people who work full time, biasing the sample',
-      'collecting too much data',
-      'making the survey too accurate',
-      'no problem at all',
+      'leaving out people who work full time, biasing the sample',
+      'collecting far more data than can be analysed in time',
+      'making the survey results too accurate to be realistic',
+      'only reaching people who disagree with the development',
     ],
     answer: 0,
     explanation:
@@ -1811,9 +1811,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Which presentation method best shows the relationship between rainfall and crop yield?',
     options: [
       'A scatter graph with a line of best fit',
-      'A pie chart',
-      'A choropleth map',
-      'A pictogram',
+      'A pie chart for each year of the data',
+      'A choropleth map of rainfall by region',
+      'A bar chart of crop yield for each farm',
     ],
     answer: 0,
     explanation:
@@ -1823,10 +1823,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-22', subject: 'geography', criterion: 'D', topic: 'Climate justice',
     prompt: 'Which argument best supports the claim that climate change is an issue of fairness?',
     options: [
-      'The countries least responsible for emissions often face the greatest impacts with fewest resources to adapt',
-      'Climate change affects everyone equally',
-      'Only wealthy countries experience extreme weather',
-      'Emissions are impossible to measure',
+      'Countries least responsible for emissions often face the worst impacts with the fewest resources',
+      'Climate change affects every country in exactly the same way, whatever its emissions or wealth',
+      'Only wealthy countries experience extreme weather, so they should pay for poorer countries',
+      'Emissions are impossible to measure accurately, so nobody can be held responsible for them',
     ],
     answer: 0,
     explanation:
@@ -1837,9 +1837,9 @@ export const EXPANSION_QUESTIONS = [
     prompt: 'Building flood defences is best classified as…',
     options: [
       'adaptation, since it reduces the impact rather than the cause',
-      'mitigation, since it reduces emissions',
-      'both equally',
-      'neither',
+      'mitigation, since it reduces the emissions that cause floods',
+      'both adaptation and mitigation in equal measure',
+      'neither, since flood defences are not related to climate',
     ],
     answer: 0,
     explanation:
@@ -1849,10 +1849,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-24', subject: 'geography', criterion: 'D', topic: 'Urban sustainability',
     prompt: 'Which best evaluates congestion charging in a major city?',
     options: [
-      'It reduces traffic and emissions but may burden lower income drivers without good public transport alternatives',
-      'It is always effective everywhere',
-      'It only benefits wealthy residents',
-      'It has no measurable effects',
+      'It cuts traffic and emissions but may burden lower-income drivers without good public transport',
+      'It is always effective everywhere, so every large city should introduce it immediately',
+      'It only benefits wealthy residents, because they can afford to pay and drive anyway',
+      'It has no measurable effect on traffic, because drivers simply pay and keep driving',
     ],
     answer: 0,
     explanation:
@@ -1862,10 +1862,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-25', subject: 'geography', criterion: 'D', topic: 'Interpreting maps',
     prompt: 'A choropleth map showing high disease rates by region may mislead because…',
     options: [
-      'large regions appear visually dominant and internal variation is hidden',
-      'colours cannot represent data',
-      'maps are always inaccurate',
-      'regions are all the same size',
+      'large regions look dominant and variation inside them is hidden',
+      'colours cannot accurately represent numerical data on a map',
+      'maps are always less accurate than tables of the same data',
+      'every region is drawn the same size, whatever its real area',
     ],
     answer: 0,
     explanation:
@@ -1875,10 +1875,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-26', subject: 'geography', criterion: 'D', topic: 'Correlation',
     prompt: 'Data shows a strong correlation between ice cream sales and drowning incidents. The correct interpretation is that…',
     options: [
-      'a third variable, warm weather, likely drives both',
-      'ice cream causes drowning',
-      'drowning causes ice cream sales',
-      'the correlation proves causation',
+      'a third variable, warm weather, probably drives both',
+      'eating ice cream before swimming causes drowning',
+      'drowning incidents cause ice cream sales to rise',
+      'the strong correlation proves there is causation',
     ],
     answer: 0,
     explanation:
@@ -1888,10 +1888,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-27', subject: 'geography', criterion: 'D', topic: 'Evaluating models',
     prompt: 'What is the main limitation of applying the Demographic Transition Model to every country?',
     options: [
-      'It is based on European industrial experience and may not fit different histories',
-      'It contains no data',
-      'It applies only to cities',
-      'It has never been tested',
+      'It is based on European experience and may not fit other histories',
+      'It contains no real data, only predictions about the future',
+      'It only applies to cities, not to countries as a whole',
+      'It has never been tested against any real population data',
     ],
     answer: 0,
     explanation:
@@ -1901,10 +1901,10 @@ export const EXPANSION_QUESTIONS = [
     id: 'geoX-28', subject: 'geography', criterion: 'D', topic: 'Argument',
     prompt: 'Which conclusion demonstrates the strongest geographical reasoning?',
     options: [
-      'Soft engineering is more sustainable long term, though hard defences remain necessary where high-value assets are at immediate risk',
-      'Hard engineering is always best',
-      'Soft engineering is always best',
-      'Both approaches are equally good in every situation',
+      'Soft engineering is more sustainable long term, though hard defences are still needed where valuable assets face immediate risk',
+      'Hard engineering is always the best choice, because concrete defences last longer and protect more property than soft methods',
+      'Soft engineering is always the best choice, because it works with nature and never causes any problems further along the coast',
+      'Both approaches are equally good in every situation, so the choice between them makes no difference to the coastline',
     ],
     answer: 0,
     explanation:

@@ -1,5 +1,5 @@
 // Criterion-tagged practice questions for Mathematics, English, Individuals &
-// Societies and Language Acquisition, at MYP Year 4–5 level.
+// Societies and Language Acquisition, at MYP Year 4 to 5 level.
 //
 // Mathematics questions carry `levels`: which course(s) they belong to.
 // Standard students only see 'standard' questions; Extended students see both.
@@ -92,16 +92,16 @@ export const OTHER_QUESTIONS = [
   {
     id: 'mathB-2', subject: 'mathematics', criterion: 'B', topic: 'Generalisation',
     levels: ['standard', 'extended'],
-    prompt: 'In MYP Criterion B, what separates a level 7–8 response from a level 3–4 one?',
+    prompt: 'In MYP Criterion B, what separates a level 7 to 8 response from a level 3 to 4 one?',
     options: [
-      'Writing more terms of the sequence',
+      'Writing out many more terms of the sequence correctly',
       'Stating a correct general rule and justifying why it works',
-      'Using a calculator',
-      'Drawing a neater table',
+      'Testing the rule on a calculator for large values of n',
+      'Presenting the results in a neat and well-labelled table',
     ],
     answer: 1,
     explanation:
-      'Top-level Criterion B work moves beyond spotting a pattern: it states a general rule (usually algebraically), verifies it and justifies *why* it holds.',
+      'Top-level Criterion B work moves beyond spotting a pattern: it states a general rule (usually algebraically), verifies it and justifies why it holds.',
   },
   {
     id: 'mathB-3', subject: 'mathematics', criterion: 'B', topic: 'Patterns',
@@ -117,10 +117,10 @@ export const OTHER_QUESTIONS = [
     levels: ['extended'],
     prompt: 'A student verifies a rule works for n = 1, 2, 3, 4. In Criterion B terms, this is…',
     options: [
-      'a complete proof',
-      'verification only - a proof must explain why the rule holds for all n',
-      'irrelevant to the task',
-      'enough for the top level',
+      'a complete proof, since four cases are enough to be certain',
+      'verification, since a proof must show why the rule works for all n',
+      'irrelevant, because verification is not part of criterion B',
+      'enough for the top level, as long as the working is clear',
     ],
     answer: 1,
     explanation:
@@ -141,7 +141,12 @@ export const OTHER_QUESTIONS = [
     id: 'mathD-1', subject: 'mathematics', criterion: 'D', topic: 'Accuracy',
     levels: ['standard', 'extended'],
     prompt: 'A calculation gives 7.3333 tins of paint needed. In context, the answer should be…',
-    options: ['7.33 tins', '7 tins', '8 tins, since tins cannot be bought in fractions', '7.3 tins'],
+    options: [
+      '7.33 tins, rounded to 2 decimal places',
+      '7 tins, rounded to the nearest whole number',
+      '8 tins, since you cannot buy part of a tin',
+      '7.3 tins, rounded to 1 decimal place',
+    ],
     answer: 2,
     explanation:
       'Criterion D rewards interpreting the answer in context. Paint is sold in whole tins and 7 would be insufficient, so round up to 8.',
@@ -151,10 +156,10 @@ export const OTHER_QUESTIONS = [
     levels: ['standard', 'extended'],
     prompt: 'A model predicts a population of −40 people in 2050. The best response is to…',
     options: [
-      'accept the answer',
-      'state the model is invalid beyond a certain point, as a negative population is impossible',
-      'change the data',
-      'ignore the negative sign',
+      'accept the answer, since the model fitted earlier data',
+      'say the model is not valid beyond a certain point',
+      'round the answer to 0 and report that instead',
+      'ignore the negative sign and report 40 people',
     ],
     answer: 1,
     explanation:
@@ -193,23 +198,23 @@ export const OTHER_QUESTIONS = [
     id: 'engA-1', subject: 'english', criterion: 'A', topic: 'Effect of language',
     prompt: 'A writer describes a factory as “a grey lung, wheezing smoke into the sky.” The primary effect of this metaphor is to…',
     options: [
-      'state the factory’s location',
-      'present the factory as diseased and organic, implying industry is damaging living things',
-      'suggest the factory is modern and efficient',
-      'describe the weather',
+      'suggest the factory is modern and efficient, working like a healthy body',
+      'present the factory as diseased, suggesting industry harms living things',
+      'show the factory is at the centre of the town, as lungs are in the chest',
+      'describe the weather around the factory as grey and polluted with smoke',
     ],
     answer: 1,
     explanation:
-      'Analysing means explaining *how* the choice creates meaning. “Lung” and “wheezing” personify the factory as a sick organism, implying industrial harm - not merely that there is smoke.',
+      'Analysing means explaining how the choice creates meaning. “Lung” and “wheezing” personify the factory as a sick organism, implying industrial harm - not merely that there is smoke.',
   },
   {
     id: 'engA-2', subject: 'english', criterion: 'A', topic: 'Structure',
     prompt: 'A short story is narrated entirely in the present tense. The most likely effect is to…',
     options: [
-      'create immediacy, placing the reader inside the unfolding action',
-      'confuse the reader',
-      'indicate the events are historical',
-      'show the narrator is unreliable',
+      'create immediacy, placing the reader inside the action',
+      'show that the events happened a long time ago',
+      'suggest that the narrator cannot be trusted',
+      'slow the action down so the reader can reflect',
     ],
     answer: 0,
     explanation:
@@ -219,10 +224,10 @@ export const OTHER_QUESTIONS = [
     id: 'engA-3', subject: 'english', criterion: 'A', topic: 'Purpose & audience',
     prompt: 'An article uses statistics, expert quotations and emotive personal anecdotes. This combination most suggests the purpose is to…',
     options: [
-      'purely inform with neutral facts',
-      'persuade, by pairing logical credibility with emotional engagement',
-      'entertain only',
-      'instruct the reader in a process',
+      'inform the reader with neutral, balanced facts',
+      'persuade, by combining logic with emotional appeal',
+      'entertain the reader with a personal story',
+      'instruct the reader in how to carry out a process',
     ],
     answer: 1,
     explanation:
@@ -240,10 +245,10 @@ export const OTHER_QUESTIONS = [
     id: 'engA-5', subject: 'english', criterion: 'A', topic: 'Characterisation',
     prompt: 'A character speaks only in short, clipped sentences while others speak in long flowing ones. This contrast most likely conveys…',
     options: [
-      'the character is uneducated',
-      'guardedness, tension or emotional restraint in that character',
-      'nothing meaningful',
-      'the writer ran out of ideas',
+      'that the character is less educated than others',
+      'guardedness, tension or emotional restraint',
+      'that the character is the narrator of the story',
+      'that the character is younger than the others',
     ],
     answer: 1,
     explanation:
@@ -253,10 +258,10 @@ export const OTHER_QUESTIONS = [
     id: 'engA-6', subject: 'english', criterion: 'A', topic: 'Context',
     prompt: 'Reading a text “in its context” means considering…',
     options: [
-      'only the plot',
-      'the social, historical and cultural circumstances shaping its production and reception',
-      'the length of the book',
-      'the font used',
+      'the plot, characters and setting described inside the text',
+      'the social, historical and cultural situation it was written in',
+      'the number of chapters and how the book is divided up',
+      'the reviews it received and how many copies it sold',
     ],
     answer: 1,
     explanation:
@@ -276,10 +281,10 @@ export const OTHER_QUESTIONS = [
     id: 'engB-1', subject: 'english', criterion: 'B', topic: 'Structure',
     prompt: 'In a comparative essay, the strongest structure is to…',
     options: [
-      'write all about text 1, then all about text 2',
-      'organise by point of comparison, addressing both texts within each paragraph',
-      'summarise both plots first',
-      'alternate randomly',
+      'write everything about text 1 first, then everything about text 2',
+      'organise by point of comparison, discussing both texts in each paragraph',
+      'summarise both plots in full before starting any analysis at all',
+      'discuss whichever text has more to say about each point and skip the other',
     ],
     answer: 1,
     explanation:
@@ -297,10 +302,10 @@ export const OTHER_QUESTIONS = [
     id: 'engB-3', subject: 'english', criterion: 'B', topic: 'Paragraphing',
     prompt: 'A topic sentence should…',
     options: [
-      'contain a quotation',
-      'state the paragraph’s analytical point and connect to the essay argument',
-      'be the longest sentence',
-      'introduce a new text',
+      'begin with a quotation that the paragraph will then analyse',
+      'state the paragraph’s main point and link it to the argument',
+      'summarise what happens in the part of the text being discussed',
+      'introduce a new text that the paragraph will compare with the first',
     ],
     answer: 1,
     explanation:
@@ -325,10 +330,10 @@ export const OTHER_QUESTIONS = [
     id: 'engD-1', subject: 'english', criterion: 'D', topic: 'Register',
     prompt: 'Which sentence maintains an appropriate academic register?',
     options: [
-      'The writer totally nails the mood here.',
-      'The writer establishes an oppressive mood through cumulative imagery of confinement.',
-      'This bit is super sad and stuff.',
-      'You can really feel it, you know?',
+      'The writer totally nails the mood here with loads of trapped images.',
+      'The writer establishes an oppressive mood through imagery of confinement.',
+      'This bit is super sad and the images of being trapped make it worse.',
+      'You can really feel the mood here because of all the trapped stuff, you know?',
     ],
     answer: 1,
     explanation:
@@ -372,10 +377,10 @@ export const OTHER_QUESTIONS = [
     id: 'engD-5', subject: 'english', criterion: 'D', topic: 'Register',
     prompt: 'A blog post aimed at fellow students should generally…',
     options: [
-      'use dense academic jargon throughout',
-      'use an accessible, direct register while remaining purposeful and well-structured',
-      'be written entirely in slang',
-      'avoid addressing the reader at all',
+      'use dense academic language to sound as impressive as possible',
+      'use a direct, accessible register while staying well structured',
+      'be written mostly in slang so that it sounds like real speech',
+      'avoid addressing the reader so that it stays objective and neutral',
     ],
     answer: 1,
     explanation:
@@ -387,10 +392,10 @@ export const OTHER_QUESTIONS = [
     id: 'hisA-1', subject: 'history', criterion: 'A', topic: 'Causation',
     prompt: 'Which best describes a “long-term cause”?',
     options: [
-      'The single event that immediately sparked a conflict',
-      'An underlying condition developing over years that made conflict more likely',
-      'A consequence that followed the event',
-      'An eyewitness account',
+      'The single event that immediately sparked the conflict on a particular day',
+      'An underlying condition that built up over years and made conflict more likely',
+      'A consequence that followed the event and shaped what happened afterwards',
+      'An eyewitness account written by someone who saw the events take place',
     ],
     answer: 1,
     explanation:
@@ -400,10 +405,10 @@ export const OTHER_QUESTIONS = [
     id: 'hisA-2', subject: 'history', criterion: 'A', topic: 'Terminology',
     prompt: '“Totalitarianism” is best defined as a system in which…',
     options: [
-      'power is shared between parties',
-      'the state seeks total control over public and private life, permitting no opposition',
-      'citizens elect representatives freely',
-      'the monarch has ceremonial power only',
+      'power is shared between several elected political parties',
+      'the state seeks total control over public and private life',
+      'citizens elect representatives freely in regular elections',
+      'the monarch has only a ceremonial role with no real power',
     ],
     answer: 1,
     explanation:
@@ -413,10 +418,10 @@ export const OTHER_QUESTIONS = [
     id: 'hisA-3', subject: 'history', criterion: 'A', topic: 'Cold War',
     prompt: 'The policy of “containment” refers to the US aim of…',
     options: [
-      'invading the Soviet Union',
-      'preventing the further spread of communism beyond where it already existed',
-      'withdrawing from world affairs',
-      'uniting with the USSR',
+      'invading the Soviet Union to remove its communist government',
+      'stopping communism spreading beyond where it already existed',
+      'withdrawing from world affairs to focus on problems at home',
+      'working with the USSR to build a shared system of government',
     ],
     answer: 1,
     explanation:
@@ -434,12 +439,12 @@ export const OTHER_QUESTIONS = [
   /* ============ HISTORY - D ============ */
   {
     id: 'hisD-1', subject: 'history', criterion: 'D', topic: 'Source evaluation',
-    prompt: 'A government propaganda poster from 1916 is being evaluated. Its *value* to a historian is that it…',
+    prompt: 'A government propaganda poster from 1916 is being evaluated. Its value to a historian is that it…',
     options: [
-      'gives an objective account of the war',
-      'reveals what the government wanted the public to believe and how it tried to persuade them',
-      'is useless because it is biased',
-      'proves the war was popular',
+      'gives an objective account of what life on the front line was actually like',
+      'shows what the government wanted people to believe and how it persuaded them',
+      'proves that the war was popular with most ordinary people at that time',
+      'is of little value at all, because propaganda is biased and so unreliable',
     ],
     answer: 1,
     explanation:
@@ -447,12 +452,12 @@ export const OTHER_QUESTIONS = [
   },
   {
     id: 'hisD-2', subject: 'history', criterion: 'D', topic: 'Source evaluation',
-    prompt: 'In OPCVL, a *limitation* arising from a source’s origin might be that…',
+    prompt: 'In OPCVL, a limitation arising from a source’s origin might be that…',
     options: [
-      'it is written in English',
-      'the author was not present at the events and wrote decades later from memory',
-      'it is a long document',
-      'it has a title',
+      'it is written in English, so it was meant for a British audience',
+      'the author was not present and wrote decades later from memory',
+      'it is a long document, so it is hard to find the useful parts',
+      'it was published, so many people would have been able to read it',
     ],
     answer: 1,
     explanation:
@@ -462,10 +467,10 @@ export const OTHER_QUESTIONS = [
     id: 'hisD-3', subject: 'history', criterion: 'D', topic: 'Interpretations',
     prompt: 'Two historians reach opposite conclusions about the same event most often because they…',
     options: [
-      'have different amounts of intelligence',
-      'select and weigh different evidence, and write from different perspectives or periods',
-      'one is simply lying',
-      'used different fonts',
+      'have read different numbers of books and so know different amounts',
+      'select and weigh different evidence and write from different perspectives',
+      'deliberately ignore evidence that disagrees with their political party',
+      'use the same sources but make mistakes when reading them in translation',
     ],
     answer: 1,
     explanation:
@@ -475,10 +480,10 @@ export const OTHER_QUESTIONS = [
     id: 'hisD-4', subject: 'history', criterion: 'D', topic: 'Perspectives',
     prompt: 'Considering “perspectives” on decolonisation means examining the views of…',
     options: [
-      'only the colonising government',
-      'colonised populations, colonial administrators, settlers and later historians',
-      'only modern textbooks',
-      'only one political party',
+      'the colonising government, since it made the key decisions',
+      'colonised peoples, colonial officials, settlers and later historians',
+      'modern textbooks, since they summarise all the other views',
+      'the leaders of independence movements, since they won in the end',
     ],
     answer: 1,
     explanation:
@@ -490,10 +495,10 @@ export const OTHER_QUESTIONS = [
     id: 'geoA-1', subject: 'geography', criterion: 'A', topic: 'Tectonics',
     prompt: 'Fold mountains form primarily at which plate boundary?',
     options: [
-      'Constructive, where plates diverge',
-      'Destructive/collision, where continental plates converge',
-      'Conservative, where plates slide past',
-      'In the middle of a plate',
+      'Constructive, where two plates move away from each other',
+      'Destructive (collision), where continental plates converge',
+      'Conservative, where two plates slide past each other',
+      'Hotspots, where a plume of magma rises under a plate',
     ],
     answer: 1,
     explanation:
@@ -516,10 +521,10 @@ export const OTHER_QUESTIONS = [
     id: 'geoA-3', subject: 'geography', criterion: 'A', topic: 'Rivers',
     prompt: 'An ox-bow lake forms when…',
     options: [
-      'a river floods its entire floodplain',
-      'erosion narrows a meander neck until the river cuts through, and deposition seals off the old bend',
-      'a delta builds at the mouth',
-      'a waterfall retreats upstream',
+      'a river floods its whole floodplain and leaves water in a low hollow',
+      'a meander neck is cut through and the old bend is sealed off by deposition',
+      'a delta builds up at the mouth and traps water behind the sediment',
+      'a waterfall retreats upstream and leaves a deep plunge pool behind it',
     ],
     answer: 1,
     explanation:
@@ -529,10 +534,10 @@ export const OTHER_QUESTIONS = [
     id: 'geoA-4', subject: 'geography', criterion: 'A', topic: 'Urbanisation',
     prompt: 'Rapid rural-to-urban migration in lower-income countries most commonly results in…',
     options: [
-      'immediate improvements in all services',
-      'growth of informal settlements where housing and services cannot keep pace',
-      'falling city populations',
-      'the end of agriculture',
+      'rapid improvements in services as the government gains more tax money',
+      'growth of informal settlements as housing and services fail to keep up',
+      'a fall in city populations as people move to the edge of the city',
+      'a sharp rise in farming output as fewer people share the rural land',
     ],
     answer: 1,
     explanation:
@@ -544,10 +549,10 @@ export const OTHER_QUESTIONS = [
     id: 'geoD-1', subject: 'geography', criterion: 'D', topic: 'Data interpretation',
     prompt: 'A graph shows GDP rising while life expectancy stays flat. The best conclusion is that…',
     options: [
-      'GDP always improves wellbeing',
-      'economic growth alone does not guarantee improved health outcomes - distribution matters',
-      'the data must be wrong',
-      'life expectancy causes GDP',
+      'higher GDP always improves health, but after a delay',
+      'economic growth alone does not guarantee better health',
+      'the life expectancy data must have been recorded wrongly',
+      'a flat life expectancy is what causes GDP to keep rising',
     ],
     answer: 1,
     explanation:
@@ -557,10 +562,10 @@ export const OTHER_QUESTIONS = [
     id: 'geoD-2', subject: 'geography', criterion: 'D', topic: 'Evaluating sources',
     prompt: 'A report on a mine’s environmental impact is funded by the mining company. A geographer should…',
     options: [
-      'reject it outright',
-      'use it, but weigh its findings against independent sources and note the potential for bias',
-      'accept all conclusions',
-      'ignore who funded it',
+      'reject it completely, because it can never contain useful information',
+      'use it, but compare it with independent sources and note possible bias',
+      'accept its conclusions, because the company knows the mine best',
+      'use it without comment, because all reports are checked before publishing',
     ],
     answer: 1,
     explanation:
@@ -570,10 +575,10 @@ export const OTHER_QUESTIONS = [
     id: 'geoD-3', subject: 'geography', criterion: 'D', topic: 'Sustainability',
     prompt: 'Which best evaluates a “sustainable” urban transport scheme?',
     options: [
-      'It is new and modern',
-      'It reduces emissions and is affordable and accessible long-term, though it requires high initial investment',
-      'It looks attractive',
-      'It is popular with tourists',
+      'It uses the newest technology, so it will not need replacing soon',
+      'It cuts emissions and stays affordable, though it costs a lot to build',
+      'It looks attractive, so more tourists will want to visit the city',
+      'It is popular with drivers, because it makes roads less crowded',
     ],
     answer: 1,
     explanation:
@@ -583,10 +588,10 @@ export const OTHER_QUESTIONS = [
     id: 'geoD-4', subject: 'geography', criterion: 'D', topic: 'Perspectives',
     prompt: 'When assessing a proposed dam, considering multiple stakeholder perspectives means including…',
     options: [
-      'only the national government',
-      'displaced local communities, downstream farmers, energy consumers and environmental groups',
-      'only engineers',
-      'only tourists',
+      'the national government, because it pays for the dam and makes the decision',
+      'displaced communities, downstream farmers, energy users and environmental groups',
+      'engineers and construction firms, because they understand how dams work',
+      'people living in the capital city, because they will use most of the electricity',
     ],
     answer: 1,
     explanation:

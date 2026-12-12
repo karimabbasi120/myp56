@@ -37,16 +37,26 @@ export const PRACTICE_CRITERIA = {
   ],
   history: [
     { id: 'A', name: 'Knowing & understanding', blurb: 'Terminology, events and causation.' },
+    { id: 'B', name: 'Investigating', blurb: 'Research questions, sources and action plans.' },
+    { id: 'C', name: 'Communicating', blurb: 'Text types, structure and referencing.' },
     { id: 'D', name: 'Thinking critically', blurb: 'Sources, perspectives and interpretations.' },
   ],
   geography: [
     { id: 'A', name: 'Knowing & understanding', blurb: 'Terminology, processes and examples.' },
+    { id: 'B', name: 'Investigating', blurb: 'Fieldwork questions, methods and reliability.' },
+    { id: 'C', name: 'Communicating', blurb: 'Presenting data and writing for an audience.' },
     { id: 'D', name: 'Thinking critically', blurb: 'Data, sources and evaluating arguments.' },
   ],
-  // Language acquisition practice is vocabulary testing only - listening and
-  // speaking can't be assessed here, so questions aren't split by criterion.
-  french: [{ id: 'V', name: 'Vocabulary', blurb: 'Core words, phrases and meaning in context.' }],
-  spanish: [{ id: 'V', name: 'Vocabulary', blurb: 'Core words, phrases and meaning in context.' }],
+  // Language acquisition isn't split by MYP criterion here (listening and
+  // speaking can't be practised this way). Instead: vocabulary and grammar.
+  french: [
+    { id: 'V', name: 'Vocabulary', blurb: 'Core words, phrases and meaning in context.' },
+    { id: 'G', name: 'Grammar', blurb: 'Tenses, pronouns, agreement and the structures examiners reward.' },
+  ],
+  spanish: [
+    { id: 'V', name: 'Vocabulary', blurb: 'Core words, phrases and meaning in context.' },
+    { id: 'G', name: 'Grammar', blurb: 'Tenses, pronouns, agreement and the structures examiners reward.' },
+  ],
 }
 
 export const criteriaFor = (subjectId) => PRACTICE_CRITERIA[subjectId] ?? []
@@ -54,6 +64,6 @@ export const criteriaFor = (subjectId) => PRACTICE_CRITERIA[subjectId] ?? []
 export const criterionName = (subjectId, criterionId) =>
   criteriaFor(subjectId).find((c) => c.id === criterionId)?.name ?? criterionId
 
-// Subjects whose practice is vocabulary-only (no criterion tabs shown).
+// Language acquisition subjects (practised as vocabulary + grammar).
 export const isVocabSubject = (subjectId) =>
   subjectId === 'french' || subjectId === 'spanish'

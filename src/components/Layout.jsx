@@ -3,18 +3,27 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { getSetting } from '../db'
 import Onboarding from '../pages/Onboarding'
 
-// Full list for the desktop sidebar.
-const NAV_ITEMS = [
-  { to: '/', label: 'Home', icon: HomeIcon },
-  { to: '/practice', label: 'Practice Centre', icon: TargetIcon },
-  { to: '/mocks', label: 'Mock Exams', icon: ExamIcon },
-  { to: '/cheatsheets', label: 'Cheatsheets', icon: NotesIcon },
-  { to: '/command-terms', label: 'Command Terms', icon: BookIcon },
-  { to: '/soi-builder', label: 'SOI Builder', icon: WandIcon },
-  { to: '/personal-project', label: 'Personal Project', icon: FolderIcon },
-  { to: '/atl-tracker', label: 'ATL Skills', icon: SparkIcon },
-  { to: '/criterion-check', label: 'Criterion Check', icon: CheckIcon },
-  { to: '/settings', label: 'Settings', icon: GearIcon },
+// Desktop sidebar, grouped like a contents page.
+const NAV_GROUPS = [
+  {
+    label: 'Revise',
+    items: [
+      { to: '/', label: 'Home', icon: HomeIcon },
+      { to: '/practice', label: 'Practice', icon: TargetIcon },
+      { to: '/cheatsheets', label: 'Notes', icon: NotesIcon },
+      { to: '/mocks', label: 'Mock exams', icon: ExamIcon },
+      { to: '/command-terms', label: 'Command terms', icon: BookIcon },
+    ],
+  },
+  {
+    label: 'Coursework',
+    items: [
+      { to: '/personal-project', label: 'Personal Project', icon: FolderIcon },
+      { to: '/soi-builder', label: 'SOI builder', icon: WandIcon },
+      { to: '/criterion-check', label: 'Criterion check', icon: CheckIcon },
+      { to: '/atl-tracker', label: 'ATL skills', icon: SparkIcon },
+    ],
+  },
 ]
 
 // Curated set for the mobile bottom bar; everything else lives under "More".
@@ -86,32 +95,50 @@ export default function Layout() {
       {/* Sidebar. Only shown from lg upwards: on narrower iPads a permanent
           240px column leaves too little room for exam content, so those sizes
           use the bottom tab bar and get the full width instead. */}
-      <aside className="hidden w-56 shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col">
-        <div className="px-5 py-5">
-          <p className="text-lg font-semibold tracking-tight text-slate-900">
-            MYP 56
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-slate-50 lg:flex">
+        <div className="px-6 pb-6 pt-7">
+          <NavLink to="/" className="font-serif text-2xl font-semibold tracking-tight text-slate-900">
+            MYP <span className="hl">56</span>
+          </NavLink>
+          <p className="mt-1.5 text-xs leading-snug text-slate-500">
+            Free MYP revision, made by a student who got 56/56.
           </p>
-          <p className="text-xs text-slate-400">Aim for the full 56</p>
         </div>
-        <nav className="flex-1 space-y-1 px-3">
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-indigo-50 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                }`
-              }
-            >
-              <Icon className="h-4.5 w-4.5" />
-              {label}
-            </NavLink>
+        <nav className="flex-1 space-y-6 overflow-y-auto px-3">
+          {NAV_GROUPS.map((g) => (
+            <div key={g.label}>
+              <p className="mb-1 px-3 font-mono text-[11px] uppercase tracking-wider text-slate-400">{g.label}</p>
+              {g.items.map(({ to, label, icon: Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={to === '/'}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 border-l-2 px-3 py-1.5 text-[15px] transition-colors ${
+                      isActive
+                        ? 'border-indigo-600 font-medium text-indigo-700'
+                        : 'border-transparent text-slate-600 hover:text-slate-900'
+                    }`
+                  }
+                >
+                  <Icon className="h-4 w-4 opacity-70" />
+                  {label}
+                </NavLink>
+              ))}
+            </div>
           ))}
         </nav>
+        <div className="border-t border-slate-200 px-3 py-3">
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-1.5 text-sm ${isActive ? 'font-medium text-indigo-700' : 'text-slate-500 hover:text-slate-900'}`
+            }
+          >
+            <GearIcon className="h-4 w-4 opacity-70" />
+            Settings
+          </NavLink>
+        </div>
       </aside>
 
       {/* Main content. min-w-0 is essential: without it this flex item refuses
@@ -124,7 +151,7 @@ export default function Layout() {
       </main>
 
       {/* Mobile bottom nav */}
-      <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-slate-50/95 backdrop-blur lg:hidden">
         <div className="grid grid-cols-6">
           {MOBILE_NAV.map(({ to, short, icon: Icon }) => {
             const active =
@@ -135,7 +162,7 @@ export default function Layout() {
                 to={to}
                 end={to === '/'}
                 className={`flex flex-col items-center gap-0.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-[10px] font-medium ${
-                  active ? 'text-indigo-600' : 'text-slate-400'
+                  active ? 'text-indigo-700' : 'text-slate-400'
                 }`}
               >
                 <Icon className="h-5.5 w-5.5" />

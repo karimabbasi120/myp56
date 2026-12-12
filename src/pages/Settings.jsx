@@ -46,7 +46,7 @@ export default function Settings() {
     <div>
       <PageHeader
         title="Settings"
-        subtitle="Everything is stored only on this device. No account, no cloud."
+        subtitle="Your data is saved on this device only. Nothing is uploaded."
       />
 
       <Card>

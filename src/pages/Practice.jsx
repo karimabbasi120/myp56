@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, getSetting, setSetting } from '../db'
 import {
   QUIZ_SUBJECTS,
   questionsFor,
+  topicsFor,
   countBySubject,
   subjectName,
 } from '../data/quizzes'
@@ -45,11 +47,13 @@ export default function Practice() {
   const [phase, setPhase] = useState('setup') // setup | active | results
   const [selected, setSelected] = useState([])
   const [criterion, setCriterion] = useState(null) // null = all criteria
+  const [topic, setTopic] = useState(null) // null = all topics
   const [length, setLength] = useState(10)
   const [quiz, setQuiz] = useState([])
   const [results, setResults] = useState(null)
   const [mySubjects, setMySubjects] = useState([])
   const [mathsLevel, setMathsLevel] = useState('standard')
+  const [params, setParams] = useSearchParams()
 
   const counts = useMemo(() => countBySubject(mathsLevel), [mathsLevel])
   const attempts = useLiveQuery(
@@ -66,8 +70,17 @@ export default function Practice() {
     ]).then(([last, mine, lvl]) => {
       setMySubjects(Array.isArray(mine) ? mine : [])
       setMathsLevel(lvl ?? 'standard')
-      if (Array.isArray(last) && last.length) setSelected(last)
+      // A link from the notes (?subject=biology&topic=Biotechnology) wins.
+      const linkSubject = params.get('subject')
+      if (linkSubject && QUIZ_SUBJECTS.some((s) => s.id === linkSubject)) {
+        setSelected([linkSubject])
+        setTopic(params.get('topic'))
+        setParams({}, { replace: true })
+      } else if (Array.isArray(last) && last.length) {
+        setSelected(last)
+      }
     })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   function toggleSubject(id) {
@@ -75,7 +88,22 @@ export default function Practice() {
       prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id],
     )
     setCriterion(null) // criteria differ per subject, so reset the filter
+    setTopic(null)
   }
+
+  function chooseCriterion(id) {
+    setCriterion(id)
+    setTopic(null)
+  }
+
+  // Topic drill-down only makes sense for a single subject.
+  const topicOptions = useMemo(
+    () =>
+      selected.length === 1
+        ? topicsFor({ subjects: selected, criterion, mathsLevel })
+        : [],
+    [selected, criterion, mathsLevel],
+  )
 
   // Criteria offered are the union of those for the selected subjects.
   const criteriaOptions = useMemo(() => {
@@ -91,13 +119,14 @@ export default function Practice() {
   const available = questionsFor({
     subjects: selected,
     criterion,
+    topic,
     mathsLevel,
   }).length
 
   function startQuiz() {
     setSetting('quizSubjects', selected)
     setQuiz(
-      prepare(questionsFor({ subjects: selected, criterion, mathsLevel }), length),
+      prepare(questionsFor({ subjects: selected, criterion, topic, mathsLevel }), length),
     )
     setPhase('active')
   }
@@ -127,8 +156,8 @@ export default function Practice() {
   return (
     <div>
       <PageHeader
-        title="Practice Centre"
-        subtitle="Pick your subjects and test yourself. Every question comes with an explanation, so wrong answers turn into learning."
+        title="Practice"
+        subtitle="Choose subjects, a criterion and a topic. Each question shows why the answer is right once you've picked."
       />
 
       {phase === 'setup' && (
@@ -144,7 +173,10 @@ export default function Practice() {
           mySubjects={mySubjects}
           criteriaOptions={criteriaOptions}
           criterion={criterion}
-          setCriterion={setCriterion}
+          setCriterion={chooseCriterion}
+          topicOptions={topicOptions}
+          topic={topic}
+          setTopic={setTopic}
           mathsLevel={mathsLevel}
         />
       )}
@@ -173,6 +205,9 @@ function Setup({
   criteriaOptions,
   criterion,
   setCriterion,
+  topicOptions,
+  topic,
+  setTopic,
   mathsLevel,
 }) {
   // Show only the subjects the student actually takes, once they've chosen.
@@ -259,7 +294,7 @@ function Setup({
                     : 'border-slate-200 text-slate-600 hover:border-slate-300'
                 }`}
               >
-                {c.id === 'V' ? c.name : `${c.id} · ${c.name}`}
+                {c.id === 'V' || c.id === 'G' ? c.name : `${c.id} · ${c.name}`}
               </button>
             ))}
           </div>
@@ -268,6 +303,43 @@ function Setup({
               {criteriaOptions.find((c) => c.id === criterion)?.blurb}
             </p>
           )}
+        </Card>
+      )}
+
+      {topicOptions.length > 1 && (
+        <Card>
+          <h2 className="text-sm font-semibold text-slate-700">
+            Pick a topic (optional)
+          </h2>
+          <p className="mt-1 text-xs text-slate-400">
+            Revising one thing? Drill just that.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              onClick={() => setTopic(null)}
+              className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                topic === null
+                  ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800'
+                  : 'border-slate-200 text-slate-600 hover:border-slate-300'
+              }`}
+            >
+              Everything
+            </button>
+            {topicOptions.map((t) => (
+              <button
+                key={t.name}
+                onClick={() => setTopic(t.name)}
+                className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                  topic === t.name
+                    ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800'
+                    : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                }`}
+              >
+                {t.name}
+                <span className="ml-1.5 text-xs text-slate-400">{t.count}</span>
+              </button>
+            ))}
+          </div>
         </Card>
       )}
 

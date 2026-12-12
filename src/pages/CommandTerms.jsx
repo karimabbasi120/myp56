@@ -28,7 +28,7 @@ export default function CommandTerms() {
     <div>
       <PageHeader
         title="Command Term Decoder"
-        subtitle="What examiners actually mean by “evaluate”, “justify” and “discuss”, and how to answer at the top levels."
+        subtitle="What each command term asks you to do, and what a top-band answer looks like."
       />
 
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">

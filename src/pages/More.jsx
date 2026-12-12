@@ -4,12 +4,12 @@ import { PageHeader } from '../components/ui'
 const ITEMS = [
   {
     to: '/onboarding',
-    title: 'My Subjects',
+    title: 'My subjects',
     desc: 'Change which MYP subjects and maths level you study.',
   },
   {
     to: '/soi-builder',
-    title: 'SOI Builder',
+    title: 'SOI builder',
     desc: 'Build a Statement of Inquiry step by step, with examples.',
   },
   {
@@ -19,13 +19,13 @@ const ITEMS = [
   },
   {
     to: '/atl-tracker',
-    title: 'ATL Skills Tracker',
+    title: 'ATL skills',
     desc: 'Log evidence of your ATL skills in seconds.',
   },
   {
     to: '/criterion-check',
-    title: 'Criterion Self-Check',
-    desc: 'What separates a 3–4 from a 7–8, per subject.',
+    title: 'Criterion check',
+    desc: 'What separates a 5 to 6 from a 7 to 8.',
   },
   {
     to: '/settings',
@@ -37,16 +37,16 @@ const ITEMS = [
 export default function More() {
   return (
     <div>
-      <PageHeader title="More" subtitle="Everything else in your MYP toolkit." />
-      <div className="space-y-2">
+      <PageHeader title="More" subtitle="Coursework tools and settings." />
+      <div className="divide-y divide-slate-200 border-y border-slate-200">
         {ITEMS.map((i) => (
           <Link
             key={i.to}
             to={i.to}
-            className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-indigo-300 hover:bg-indigo-50/30"
+            className="group flex items-center justify-between gap-3 py-3.5"
           >
             <div>
-              <h2 className="font-semibold text-slate-900">{i.title}</h2>
+              <h2 className="font-medium text-slate-900 group-hover:text-indigo-700">{i.title}</h2>
               <p className="mt-0.5 text-sm text-slate-500">{i.desc}</p>
             </div>
             <span className="text-slate-300">›</span>

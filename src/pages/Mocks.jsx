@@ -64,7 +64,7 @@ export default function Mocks() {
       <div>
         <PageHeader
           title="Mock Exams"
-          subtitle="Full on-screen examinations in the real MYP format."
+          subtitle="Full papers laid out like the on-screen exam."
         />
         <Card>
           <h2 className="font-semibold text-slate-900">
@@ -138,7 +138,7 @@ export default function Mocks() {
     <div>
       <PageHeader
         title="Mock Exams"
-        subtitle="Sit a full paper in the real MYP on-screen format, with command terms, mark values and criterion tagging. Then mark yourself against the markscheme."
+        subtitle="Full papers laid out like the on-screen exam, with mark values and criteria on every question. Mark yourself against the markscheme at the end."
       />
       {available.length === 0 ? (
         <EmptyState
@@ -432,7 +432,7 @@ function Review({ paper, answers, marks, setMarks, onDone }) {
     <div>
       <PageHeader
         title="Mark your paper"
-        subtitle="Auto-marked questions are already scored. For written answers, compare against the markscheme and award yourself marks honestly. That’s where the learning happens."
+        subtitle="Multiple-choice and number answers are already marked. For written answers, compare yours with the markscheme and give yourself the marks you honestly earned."
       />
 
       <Card className="mb-5">

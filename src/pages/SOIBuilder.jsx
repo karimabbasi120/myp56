@@ -134,7 +134,7 @@ export default function SOIBuilder() {
         <Card>
           <StepTitle
             n={2}
-            title="Choose 1–2 related concepts"
+            title="Choose 1-2 related concepts"
             hint="Subject-specific ideas that ground the key concept. Pick your subject group to see its related concepts."
           />
           <select

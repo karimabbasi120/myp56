@@ -2,11 +2,11 @@
 
 export function PageHeader({ title, subtitle }) {
   return (
-    <header className="mb-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+    <header className="mb-6 border-b border-slate-200 pb-4">
+      <h1 className="font-serif text-[1.85rem] font-semibold leading-tight tracking-tight text-slate-900">
         {title}
       </h1>
-      {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+      {subtitle && <p className="mt-1.5 max-w-xl text-[15px] leading-relaxed text-slate-600">{subtitle}</p>}
     </header>
   )
 }

@@ -1,4 +1,4 @@
-// Criterion-tagged science practice questions at MYP Year 4–5 level.
+// Criterion-tagged science practice questions at MYP Year 4 to 5 level.
 // criterion: A = Knowing & understanding, B = Inquiring & designing,
 // C = Processing & evaluating, D = Reflecting on the impacts of science.
 
@@ -8,10 +8,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioA-1', subject: 'biology', criterion: 'A', topic: 'Cells',
     prompt: 'Which feature of an alveolus most increases the rate of gas exchange?',
     options: [
-      'Its thick muscular wall',
+      'Its thick muscular wall that squeezes air in and out',
       'Its large surface area and one-cell-thick wall',
-      'Its store of haemoglobin',
-      'Its ability to contract',
+      'Its large store of haemoglobin, which carries oxygen',
+      'Its ability to contract and push gases across',
     ],
     answer: 1,
     explanation:
@@ -21,10 +21,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioA-2', subject: 'biology', criterion: 'A', topic: 'Enzymes',
     prompt: 'Above its optimum temperature, enzyme activity falls sharply because…',
     options: [
-      'the enzyme is used up by the reaction',
+      'the enzyme is used up faster at higher temperatures',
       'the active site changes shape, so the substrate no longer fits',
-      'the substrate becomes too cold',
-      'the enzyme turns into a carbohydrate',
+      'the substrate molecules move too fast to be caught',
+      'the enzyme is broken down into separate amino acids',
     ],
     answer: 1,
     explanation:
@@ -34,10 +34,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioA-3', subject: 'biology', criterion: 'A', topic: 'Transport',
     prompt: 'A plant cell placed in a concentrated sugar solution becomes plasmolysed. This is because water…',
     options: [
-      'entered the cell by osmosis',
+      'entered the cell by osmosis, so the vacuole swelled up',
       'left the cell by osmosis, so the membrane pulled away from the wall',
-      'was actively transported into the vacuole',
-      'evaporated through the cell wall',
+      'was actively transported out of the vacuole by the cell',
+      'moved into the cell wall, so the membrane was pushed in',
     ],
     answer: 1,
     explanation:
@@ -68,10 +68,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioA-6', subject: 'biology', criterion: 'A', topic: 'Evolution',
     prompt: 'Bacteria become resistant to an antibiotic because…',
     options: [
-      'individual bacteria choose to adapt to survive',
+      'individual bacteria adapt during their lifetime to survive the drug',
       'random mutation produces resistant individuals that survive and reproduce',
-      'the antibiotic makes bacteria stronger',
-      'all bacteria gradually change together',
+      'the antibiotic damages DNA in a way that makes bacteria stronger',
+      'the whole population slowly changes together as it is exposed',
     ],
     answer: 1,
     explanation:
@@ -81,10 +81,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioA-7', subject: 'biology', criterion: 'A', topic: 'Ecology',
     prompt: 'Only about 10% of energy is transferred between trophic levels. This mainly explains why…',
     options: [
-      'food chains rarely have more than 4–5 levels',
-      'producers are always small',
-      'decomposers are unnecessary',
-      'energy is created at each level',
+      'food chains rarely have more than 4 or 5 levels',
+      'producers must be smaller than consumers',
+      'decomposers get most of the energy in a chain',
+      'top predators need less food than herbivores',
     ],
     answer: 0,
     explanation:
@@ -109,10 +109,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioB-1', subject: 'biology', criterion: 'B', topic: 'Variables',
     prompt: 'A student investigates how light intensity affects photosynthesis by counting oxygen bubbles from pondweed. What is the dependent variable?',
     options: [
-      'The light intensity',
+      'The distance between the lamp and the pondweed',
       'The number of bubbles produced per minute',
-      'The temperature of the water',
-      'The species of pondweed',
+      'The temperature of the water around the pondweed',
+      'The length of the piece of pondweed used',
     ],
     answer: 1,
     explanation:
@@ -122,10 +122,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioB-2', subject: 'biology', criterion: 'B', topic: 'Hypothesis',
     prompt: 'Which is the strongest MYP-style hypothesis?',
     options: [
-      'Enzymes work better when it is warmer.',
-      'I think temperature will change the reaction.',
-      'As temperature increases to 37 °C the rate will increase, because particles gain kinetic energy and collide with the active site more often; above this it will fall as the enzyme denatures.',
-      'Temperature affects enzymes.',
+      'As temperature rises the rate will keep increasing, because hotter particles always react faster than cooler ones.',
+      'Temperature will change the rate of reaction, because enzymes are affected by many different conditions.',
+      'As temperature rises to about 37 °C the rate will increase because particles collide more often, then fall as the enzyme denatures.',
+      'The rate will be highest at 0 °C, because enzymes are proteins and proteins are damaged by heat.',
     ],
     answer: 2,
     explanation:
@@ -135,10 +135,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioB-3', subject: 'biology', criterion: 'B', topic: 'Controlled variables',
     prompt: 'In the pondweed investigation, why must the same piece of pondweed be used throughout?',
     options: [
-      'To save money',
-      'So surface area and physiology don’t confound the results',
-      'Because pondweed is rare',
-      'To make the experiment faster',
+      'So that the pondweed has time to get used to the light',
+      'So differences in size and health of the plant do not affect results',
+      'Because a new piece would produce no oxygen at first',
+      'So that the same amount of water is used every time',
     ],
     answer: 1,
     explanation:
@@ -161,10 +161,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioB-5', subject: 'biology', criterion: 'B', topic: 'Method',
     prompt: 'A student tests only two light intensities. The main weakness of this design is that…',
     options: [
-      'the results will be too accurate',
+      'the dependent variable cannot be measured accurately',
       'there are too few data points to identify a reliable trend',
-      'the dependent variable is wrong',
-      'no control variables are needed',
+      'the results cannot be repeated with only two values',
+      'the control variables do not need to be kept the same',
     ],
     answer: 1,
     explanation:
@@ -176,10 +176,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioC-1', subject: 'biology', criterion: 'C', topic: 'Data analysis',
     prompt: 'Readings are 24, 26, 25 and 48 bubbles/min. What is the best way to handle the 48?',
     options: [
-      'Include it in the mean without comment',
-      'Identify it as an anomaly, exclude it from the mean and suggest a cause',
-      'Delete all the data and start again',
-      'Change it to 25',
+      'Include it in the mean, because every reading must be used',
+      'Treat it as an anomaly, leave it out of the mean and suggest a cause',
+      'Repeat the whole experiment, because all the data are now invalid',
+      'Replace it with 25, the average of the other three readings',
     ],
     answer: 1,
     explanation:
@@ -189,10 +189,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioC-2', subject: 'biology', criterion: 'C', topic: 'Graphs',
     prompt: 'A photosynthesis rate graph rises then flattens at high light intensity. The best conclusion is that…',
     options: [
-      'light is no longer needed',
+      'the plant has used up all of its chlorophyll by this point',
       'another factor such as CO₂ concentration or temperature has become limiting',
-      'the plant has died',
-      'the results are invalid',
+      'light is no longer needed once the rate becomes this high',
+      'the plant has started respiring faster than it photosynthesises',
     ],
     answer: 1,
     explanation:
@@ -202,10 +202,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioC-3', subject: 'biology', criterion: 'C', topic: 'Conclusions',
     prompt: 'Which conclusion is best supported by data showing rate rising with temperature up to 40 °C then falling?',
     options: [
-      'Enzymes always work faster when hotter',
-      'The optimum is about 40 °C; beyond it the rate falls, consistent with denaturation',
-      'Temperature has no effect',
-      'The enzyme was used up',
+      'Enzymes always work faster as the temperature goes higher',
+      'The optimum is about 40 °C, and the fall after it fits denaturation',
+      'The enzyme was used up at 40 °C, so the rate dropped after',
+      'Temperature only affects the rate below 40 °C and not above',
     ],
     answer: 1,
     explanation:
@@ -213,12 +213,12 @@ export const SCIENCE_QUESTIONS = [
   },
   {
     id: 'bioC-4', subject: 'biology', criterion: 'C', topic: 'Evaluation',
-    prompt: 'Which is a valid *improvement* rather than just a limitation?',
+    prompt: 'Which is a valid improvement rather than just a limitation?',
     options: [
-      'The results were not very good',
-      'Use a thermostatically controlled water bath to keep temperature constant',
-      'The experiment was hard',
-      'We ran out of time',
+      'The temperature changed during the experiment',
+      'Use a water bath to keep the temperature constant',
+      'It was hard to keep the temperature exactly the same',
+      'Temperature was a variable we did not control well',
     ],
     answer: 1,
     explanation:
@@ -227,7 +227,12 @@ export const SCIENCE_QUESTIONS = [
   {
     id: 'bioC-5', subject: 'biology', criterion: 'C', topic: 'Data analysis',
     prompt: 'Which graph type is appropriate for continuous data such as temperature against reaction rate?',
-    options: ['Pie chart', 'Bar chart', 'Line graph with a line of best fit', 'Venn diagram'],
+    options: [
+      'Bar chart with gaps between the bars',
+      'Pie chart showing each temperature',
+      'Line graph with a line of best fit',
+      'Scatter graph with the points joined dot to dot',
+    ],
     answer: 2,
     explanation:
       'Continuous independent variables use a line graph with a line of best fit. Bar charts are for categoric (discrete) variables.',
@@ -236,12 +241,12 @@ export const SCIENCE_QUESTIONS = [
   /* ============ BIOLOGY - D: Reflecting on impacts ============ */
   {
     id: 'bioD-1', subject: 'biology', criterion: 'D', topic: 'Science & society',
-    prompt: 'Which is an *ethical* implication of genetic screening of embryos?',
+    prompt: 'Which is an ethical implication of genetic screening of embryos?',
     options: [
-      'It requires laboratory equipment',
+      'It needs specialist laboratory equipment and staff',
       'It raises questions about who decides which traits are acceptable',
-      'It uses electricity',
-      'It takes several days',
+      'It can take several days to get the results back',
+      'It costs more than many families are able to pay',
     ],
     answer: 1,
     explanation:
@@ -251,10 +256,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioD-2', subject: 'biology', criterion: 'D', topic: 'Environment',
     prompt: 'Deforestation reduces biodiversity mainly because…',
     options: [
-      'trees are attractive',
-      'habitats and food sources are destroyed, so specialist species decline',
-      'it makes soil warmer',
-      'it uses machinery',
+      'fewer trees means the remaining animals have more space each',
+      'habitats and food sources are destroyed, so many species decline',
+      'it makes the soil warmer, which kills most insects living there',
+      'the noise of the machinery drives every animal out of the area',
     ],
     answer: 1,
     explanation:
@@ -262,12 +267,12 @@ export const SCIENCE_QUESTIONS = [
   },
   {
     id: 'bioD-3', subject: 'biology', criterion: 'D', topic: 'Health',
-    prompt: 'Which is the strongest *social* argument for widespread vaccination?',
+    prompt: 'Which is the strongest social argument for widespread vaccination?',
     options: [
-      'Vaccines are cheap to make',
-      'High uptake creates herd immunity, protecting those who cannot be vaccinated',
-      'Injections are quick',
-      'It reduces paperwork',
+      'Vaccines are cheap, so governments save money compared with other treatments',
+      'High uptake gives herd immunity, protecting people who cannot be vaccinated',
+      'Vaccination means doctors no longer need to treat those diseases at all',
+      'Each vaccinated person is fully protected, whatever anyone else decides',
     ],
     answer: 1,
     explanation:
@@ -277,10 +282,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'bioD-4', subject: 'biology', criterion: 'D', topic: 'Referencing',
     prompt: 'When using a scientific source in your report, you should…',
     options: [
-      'copy it word for word without citing',
-      'cite it in a consistent referencing style and evaluate its reliability',
-      'only use social media posts',
-      'avoid mentioning where it came from',
+      'copy the key sentences exactly, as long as they are accurate',
+      'cite it in a consistent style and comment on its reliability',
+      'only use it if it agrees with what you already expected to find',
+      'list the website name at the end without referring to it in the text',
     ],
     answer: 1,
     explanation:
@@ -292,10 +297,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemA-1', subject: 'chemistry', criterion: 'A', topic: 'Bonding',
     prompt: 'Sodium chloride has a high melting point because…',
     options: [
-      'its molecules are heavy',
+      'its molecules are heavy, so they need a lot of energy to move',
       'strong electrostatic forces act throughout a giant ionic lattice',
-      'it contains covalent double bonds',
-      'it has delocalised electrons',
+      'it contains strong covalent double bonds between its atoms',
+      'it has delocalised electrons holding the metal ions together',
     ],
     answer: 1,
     explanation:
@@ -305,10 +310,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemA-2', subject: 'chemistry', criterion: 'A', topic: 'Periodic table',
     prompt: 'Reactivity increases down Group 1 because…',
     options: [
-      'atoms get smaller',
+      'the atoms get smaller, so the outer electron is held more tightly',
       'the outer electron is further from the nucleus and more easily lost',
-      'there are fewer protons',
-      'the atoms gain electrons more easily',
+      'there are fewer protons, so the nucleus attracts electrons less',
+      'the atoms gain electrons more easily as more shells are added',
     ],
     answer: 1,
     explanation:
@@ -318,14 +323,14 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemA-3', subject: 'chemistry', criterion: 'A', topic: 'Rates',
     prompt: 'Using collision theory, increasing concentration speeds a reaction because…',
     options: [
-      'particles move faster',
+      'particles move faster, so they hit each other with more energy',
       'there are more particles per unit volume, so collisions are more frequent',
-      'activation energy is lowered',
-      'the particles become hotter',
+      'the activation energy is lowered, so more collisions succeed',
+      'the particles become hotter as they are packed closer together',
     ],
     answer: 1,
     explanation:
-      'Higher concentration means more frequent collisions. Temperature increases collision energy *and* frequency; a catalyst lowers activation energy.',
+      'Higher concentration means more frequent collisions. Temperature increases collision energy and frequency; a catalyst lowers activation energy.',
   },
   {
     id: 'chemA-4', subject: 'chemistry', criterion: 'A', topic: 'Redox',
@@ -362,10 +367,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemB-1', subject: 'chemistry', criterion: 'B', topic: 'Variables',
     prompt: 'To investigate how surface area affects reaction rate with marble chips, which must be controlled?',
     options: [
-      'The size of the marble chips',
+      'The size of the marble chips used in each trial',
       'The concentration and volume of acid, and the temperature',
-      'The time measured',
-      'The volume of gas produced',
+      'The volume of gas collected at the end of each trial',
+      'The time taken for the reaction to finish',
     ],
     answer: 1,
     explanation:
@@ -375,10 +380,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemB-2', subject: 'chemistry', criterion: 'B', topic: 'Safety',
     prompt: 'A risk assessment for heating dilute hydrochloric acid should include…',
     options: [
-      'the price of the chemicals',
-      'the hazard, the risk it poses, and the control measure (e.g. goggles)',
-      'the colour of the solution',
-      'how long the lesson lasts',
+      'the name, formula and concentration of the acid being heated',
+      'the hazard, the risk it poses and a control measure such as goggles',
+      'the method, the equipment list and the expected results',
+      'the temperature the acid is heated to and how long it is heated',
     ],
     answer: 1,
     explanation:
@@ -396,14 +401,14 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemB-4', subject: 'chemistry', criterion: 'B', topic: 'Hypothesis',
     prompt: 'Which hypothesis best shows scientific reasoning?',
     options: [
-      'Smaller chips will react faster.',
-      'Smaller chips will react faster because a greater surface area exposes more particles, increasing collision frequency.',
-      'Chips will change.',
-      'Surface area matters a lot.',
+      'Smaller chips will react faster, because they are lighter and dissolve more easily in acid.',
+      'Smaller chips will react faster, because more surface area means more collisions per second.',
+      'Larger chips will react faster, because they contain more calcium carbonate to react.',
+      'Chip size will not matter, because the same mass of marble is used each time.',
     ],
     answer: 1,
     explanation:
-      'Criterion B rewards a prediction *plus* correct scientific explanation. Here that means linking surface area to collision frequency.',
+      'Criterion B rewards a prediction plus correct scientific explanation. Here that means linking surface area to collision frequency.',
   },
 
   /* ============ CHEMISTRY - C ============ */
@@ -412,9 +417,9 @@ export const SCIENCE_QUESTIONS = [
     prompt: 'On a graph of gas volume against time, the gradient becomes zero. This shows that…',
     options: [
       'the reaction has stopped because a reactant is used up',
-      'the gas has escaped',
-      'the temperature has doubled',
-      'the reaction is speeding up',
+      'all of the gas has escaped from the apparatus',
+      'the temperature of the reaction has doubled',
+      'the reaction has reached its fastest rate',
     ],
     answer: 0,
     explanation:
@@ -424,10 +429,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemC-2', subject: 'chemistry', criterion: 'C', topic: 'Calculations',
     prompt: 'A student calculates a percentage yield of 112%. This indicates…',
     options: [
-      'an excellent reaction',
-      'an error - the product was probably impure or still wet',
-      'that mass was created',
-      'the reaction was endothermic',
+      'an excellent reaction with almost no product lost',
+      'an error, as the product was probably impure or still wet',
+      'that extra mass was created during the reaction',
+      'that a catalyst was added and increased the yield',
     ],
     answer: 1,
     explanation:
@@ -435,12 +440,12 @@ export const SCIENCE_QUESTIONS = [
   },
   {
     id: 'chemC-3', subject: 'chemistry', criterion: 'C', topic: 'Evaluation',
-    prompt: 'Which best evaluates the *validity* of an experiment?',
+    prompt: 'Which best evaluates the validity of an experiment?',
     options: [
-      'The results were repeated three times',
-      'Heat loss to the surroundings was not controlled, so the measured energy change is lower than the true value',
-      'The graph looked neat',
-      'We used a stopwatch',
+      'The results were repeated three times and gave similar values',
+      'Heat loss was not controlled, so the energy change measured is too low',
+      'The graph was neat and the line of best fit went through the origin',
+      'A stopwatch was used, which measures time to 0.01 seconds',
     ],
     answer: 1,
     explanation:
@@ -450,10 +455,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemC-4', subject: 'chemistry', criterion: 'C', topic: 'Precision',
     prompt: 'A balance reads 2.4 g but the true mass is 5.0 g, and it repeats 2.4 g every time. The readings are…',
     options: [
-      'accurate but not precise',
-      'precise but not accurate (systematic error)',
-      'both accurate and precise',
-      'neither precise nor repeatable',
+      'accurate but not precise (a random error)',
+      'precise but not accurate (a systematic error)',
+      'both accurate and precise (no error)',
+      'neither precise nor accurate (a zero error)',
     ],
     answer: 1,
     explanation:
@@ -463,12 +468,12 @@ export const SCIENCE_QUESTIONS = [
   /* ============ CHEMISTRY - D ============ */
   {
     id: 'chemD-1', subject: 'chemistry', criterion: 'D', topic: 'Environment',
-    prompt: 'Which is an *environmental* implication of extracting aluminium by electrolysis?',
+    prompt: 'Which is an environmental implication of extracting aluminium by electrolysis?',
     options: [
-      'Aluminium is shiny',
-      'It requires enormous electrical energy, often generating CO₂ emissions',
-      'Aluminium cans are light',
-      'It uses a crucible',
+      'It produces a metal that cannot be recycled easily',
+      'It uses huge amounts of electricity, often producing CO₂',
+      'It releases chlorine gas at the anode into the air',
+      'It uses carbon to reduce the ore, which is expensive',
     ],
     answer: 1,
     explanation:
@@ -478,10 +483,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemD-2', subject: 'chemistry', criterion: 'D', topic: 'Sustainability',
     prompt: 'The strongest argument for recycling metals rather than extracting new ore is that it…',
     options: [
-      'looks better',
+      'is always free, so councils can collect metals at no cost',
       'conserves finite ore reserves and uses far less energy',
-      'is always free',
-      'produces no waste at all',
+      'produces no waste at all at any stage of the process',
+      'makes the metal stronger each time it is melted down',
     ],
     answer: 1,
     explanation:
@@ -491,10 +496,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'chemD-3', subject: 'chemistry', criterion: 'D', topic: 'Climate',
     prompt: 'Which statement about combustion and climate change is scientifically accurate?',
     options: [
-      'Burning hydrocarbons releases CO₂, a greenhouse gas that absorbs infrared radiation',
-      'Combustion removes CO₂ from the atmosphere',
-      'CO₂ has no effect on temperature',
-      'Only cars produce CO₂',
+      'Burning hydrocarbons releases CO₂, which absorbs infrared radiation',
+      'Burning hydrocarbons removes CO₂ and releases oxygen into the air',
+      'CO₂ from combustion reflects sunlight, so it cools the planet down',
+      'Only petrol cars release CO₂, while gas boilers release only water',
     ],
     answer: 0,
     explanation:
@@ -536,11 +541,11 @@ export const SCIENCE_QUESTIONS = [
   },
   {
     id: 'physA-5', subject: 'physics', criterion: 'A', topic: 'Motion',
-    prompt: 'On a velocity–time graph, the area under the line represents…',
+    prompt: 'On a velocity-time graph, the area under the line represents…',
     options: ['acceleration', 'distance travelled', 'force', 'momentum'],
     answer: 1,
     explanation:
-      'Gradient of a velocity–time graph gives acceleration; the area beneath it gives displacement/distance travelled.',
+      'Gradient of a velocity-time graph gives acceleration; the area beneath it gives displacement/distance travelled.',
   },
   {
     id: 'physA-6', subject: 'physics', criterion: 'A', topic: 'Radioactivity',
@@ -564,10 +569,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'physB-2', subject: 'physics', criterion: 'B', topic: 'Method',
     prompt: 'Timing 20 oscillations and dividing by 20, rather than timing one, mainly reduces…',
     options: [
-      'systematic error in the ruler',
-      'the effect of human reaction-time (random) error',
-      'the mass of the bob',
-      'air resistance',
+      'the systematic error caused by the ruler',
+      'the effect of human reaction time on the result',
+      'the effect of the bob’s mass on the period',
+      'the slowing effect of air resistance',
     ],
     answer: 1,
     explanation:
@@ -577,10 +582,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'physB-3', subject: 'physics', criterion: 'B', topic: 'Method',
     prompt: 'Which change would most improve the validity of a circuit investigation into resistance and temperature?',
     options: [
-      'Using a brighter bulb',
-      'Allowing the component to reach thermal equilibrium before each reading',
-      'Recording fewer results',
-      'Using a shorter wire each time at random',
+      'Using a brighter bulb so the current can be seen more clearly',
+      'Letting the component reach a steady temperature before each reading',
+      'Taking fewer readings so the component heats up less overall',
+      'Using a shorter piece of wire for some readings and a longer one for others',
     ],
     answer: 1,
     explanation:
@@ -592,10 +597,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'physC-1', subject: 'physics', criterion: 'C', topic: 'Graphs',
     prompt: 'A graph of extension against force for a spring is a straight line through the origin until point P, after which it curves. Point P is…',
     options: [
-      'the melting point',
-      'the limit of proportionality (Hooke’s law no longer holds)',
-      'the origin',
-      'an anomaly to ignore',
+      'the elastic limit, after which the spring returns to its original length',
+      'the limit of proportionality, after which Hooke’s law no longer holds',
+      'an anomalous result, so the points after P should be ignored',
+      'the point where the spring stops stretching any further at all',
     ],
     answer: 1,
     explanation:
@@ -605,10 +610,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'physC-2', subject: 'physics', criterion: 'C', topic: 'Data analysis',
     prompt: 'A line of best fit should…',
     options: [
-      'join every point exactly, dot to dot',
-      'follow the trend with points balanced either side, ignoring anomalies',
-      'always pass through the origin',
-      'be drawn only through the first and last points',
+      'join every point exactly, from one to the next',
+      'follow the trend, with points balanced on either side',
+      'always pass through the origin, whatever the data',
+      'go through the first and last points only',
     ],
     answer: 1,
     explanation:
@@ -626,10 +631,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'physC-4', subject: 'physics', criterion: 'C', topic: 'Conclusions',
     prompt: 'Data shows current doubling when voltage doubles (at constant temperature). The best conclusion is…',
     options: [
-      'current and voltage are unrelated',
-      'current is directly proportional to voltage, consistent with Ohm’s law',
-      'resistance doubles',
-      'the wire melted',
+      'resistance doubles when voltage doubles',
+      'current is directly proportional to voltage',
+      'current and voltage are not related',
+      'current is inversely proportional to voltage',
     ],
     answer: 1,
     explanation:
@@ -639,12 +644,12 @@ export const SCIENCE_QUESTIONS = [
   /* ============ PHYSICS - D ============ */
   {
     id: 'physD-1', subject: 'physics', criterion: 'D', topic: 'Energy resources',
-    prompt: 'Which is a genuine *limitation* of wind power?',
+    prompt: 'Which is a genuine limitation of wind power?',
     options: [
-      'It produces CO₂ when generating',
-      'Output is intermittent and depends on weather conditions',
-      'It uses finite fuel',
-      'It cannot be built offshore',
+      'It produces carbon dioxide while generating electricity',
+      'Its output depends on the weather, so it is not constant',
+      'It uses up a fuel that will eventually run out',
+      'It cannot be built at sea, so it needs a lot of land',
     ],
     answer: 1,
     explanation:
@@ -652,12 +657,12 @@ export const SCIENCE_QUESTIONS = [
   },
   {
     id: 'physD-2', subject: 'physics', criterion: 'D', topic: 'Radiation',
-    prompt: 'Which is a valid *social/ethical* consideration in using nuclear power?',
+    prompt: 'Which is a valid social/ethical consideration in using nuclear power?',
     options: [
-      'Reactors are large buildings',
+      'Reactors produce large amounts of carbon dioxide while they are running',
       'Long-lived radioactive waste must be stored safely for future generations',
-      'Uranium is a metal',
-      'Turbines spin quickly',
+      'Uranium is a renewable fuel, so supplies will never run out',
+      'Nuclear power stations can only be built in very hot countries',
     ],
     answer: 1,
     explanation:
@@ -667,10 +672,10 @@ export const SCIENCE_QUESTIONS = [
     id: 'physD-3', subject: 'physics', criterion: 'D', topic: 'Technology',
     prompt: 'Medical imaging with X-rays involves a trade-off because X-rays…',
     options: [
-      'are visible light',
-      'are ionising and can damage cells, so exposure is minimised against diagnostic benefit',
-      'cannot pass through skin',
-      'are completely harmless',
+      'are a form of visible light that can damage the eyes if too bright',
+      'are ionising, so the dose is kept low and weighed against the benefit',
+      'cannot pass through skin, so they are only used for surface injuries',
+      'are completely harmless, so the trade-off is only about cost',
     ],
     answer: 1,
     explanation:

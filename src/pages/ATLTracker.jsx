@@ -47,7 +47,7 @@ export default function ATLTracker() {
     <div>
       <PageHeader
         title="ATL Skills Tracker"
-        subtitle="Log evidence of your Approaches to Learning skills in the moment. Ten seconds now saves an hour of remembering later."
+        subtitle="A quick log of when you used an ATL skill, so you have examples ready for reflections and the Personal Project."
       />
 
       <Card>
