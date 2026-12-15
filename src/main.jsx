@@ -17,8 +17,6 @@ import Onboarding from './pages/Onboarding'
 import Settings from './pages/Settings'
 import { initAnalytics } from './analytics'
 
-initAnalytics()
-
 // Hash-based routing works everywhere: static hosting, subpaths, and inside
 // the Capacitor native shell where the app loads from a local file scheme.
 const router = createHashRouter([
@@ -40,6 +38,8 @@ const router = createHashRouter([
     ],
   },
 ])
+
+initAnalytics(router)
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
