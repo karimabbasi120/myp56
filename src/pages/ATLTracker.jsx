@@ -46,7 +46,7 @@ export default function ATLTracker() {
   return (
     <div>
       <PageHeader
-        title="ATL Skills Tracker"
+        title="ATL skills"
         subtitle="A quick log of when you used an ATL skill, so you have examples ready for reflections and the Personal Project."
       />
 
@@ -57,10 +57,10 @@ export default function ATLTracker() {
             <button
               key={c.id}
               onClick={() => setCategory(c.id)}
-              className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+              className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                 category === c.id
-                  ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800'
-                  : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                  ? 'border-slate-900 bg-slate-900 font-medium text-white'
+                  : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
               }`}
             >
               {c.name}

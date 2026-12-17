@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { getSetting } from '../db'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { getSetting, setSetting } from '../db'
+import Landing from '../pages/Landing'
 import Onboarding from '../pages/Onboarding'
 
 // Desktop sidebar, grouped like a contents page.
@@ -52,12 +53,14 @@ const MORE_PATHS = [
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const moreActive = MORE_PATHS.includes(pathname)
 
-  // First run: the student must choose subjects before anything else, since
-  // practice, cheatsheets and mocks all filter off those choices. This renders
-  // the picker in place rather than redirecting, because a navigate() on mount
-  // is not reliable inside the native WebView.
+  // First run: "/" shows the landing page, which leads to the subject picker.
+  // Any other page shows the picker straight away, since practice, notes and
+  // mocks all filter off those choices. Both render in place rather than
+  // redirecting, because a navigate() on mount is not reliable inside the
+  // native WebView.
   const [needsSetup, setNeedsSetup] = useState(null) // null = still checking
 
   const checkSetup = useCallback(() => {
@@ -77,14 +80,34 @@ export default function Layout() {
 
   useEffect(() => checkSetup(), [checkSetup])
 
+  // Every page opens at the top, not at the last page's scroll position.
+  // (Braces matter: newer Chrome returns a promise from scrollTo, and React
+  // would treat a returned value as the effect's clean-up function.)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   // Wait for the check so the app never flashes the wrong screen.
   if (needsSetup === null) return null
 
-  if (needsSetup && pathname !== '/onboarding') {
+  if (needsSetup && pathname === '/') {
+    // Skipping the picker leaves no subjects chosen, which means "show all".
+    const browse = async () => {
+      await setSetting('onboarded', true)
+      setNeedsSetup(false)
+    }
+    return <Landing onBrowse={browse} />
+  }
+
+  if (needsSetup) {
+    const finish = () => {
+      setNeedsSetup(false)
+      if (pathname === '/onboarding') navigate('/')
+    }
     return (
       <main className="min-h-screen">
         <div className="mx-auto w-full max-w-3xl px-4 pb-6 pt-[max(1.5rem,env(safe-area-inset-top))] lg:max-w-4xl lg:px-8 lg:py-6">
-          <Onboarding onComplete={checkSetup} hideChrome />
+          <Onboarding onComplete={finish} hideChrome />
         </div>
       </main>
     )
@@ -100,9 +123,9 @@ export default function Layout() {
           <NavLink to="/" className="font-serif text-2xl font-semibold tracking-tight text-slate-900">
             MYP <span className="hl">56</span>
           </NavLink>
-          <p className="mt-1.5 text-xs leading-snug text-slate-500">
-            Free MYP revision, made by a student who got 56/56.
-          </p>
+          <NavLink to="/about" className="mt-1.5 block text-xs leading-snug text-slate-500 hover:text-slate-900">
+            Made by a student who got 56/56.
+          </NavLink>
         </div>
         <nav className="flex-1 space-y-6 overflow-y-auto px-3">
           {NAV_GROUPS.map((g) => (
@@ -146,7 +169,9 @@ export default function Layout() {
           the page overflows horizontally and the right edge gets cut off. */}
       <main className="min-w-0 flex-1 pb-24 lg:pb-8">
         <div className="mx-auto w-full max-w-3xl px-4 pb-6 pt-[max(1.5rem,env(safe-area-inset-top))] lg:max-w-4xl lg:px-8 lg:py-6">
-          <Outlet />
+          <div key={pathname} className="fade">
+            <Outlet />
+          </div>
         </div>
       </main>
 

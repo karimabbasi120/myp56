@@ -12,14 +12,14 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'MYP 56',
         short_name: 'MYP 56',
         description:
-          'Study and organization tool for IB Middle Years Programme students. Aim for the full 56.',
-        theme_color: '#1e293b',
-        background_color: '#f8fafc',
+          'Free MYP 4 and 5 revision: practice questions, notes and mock papers.',
+        theme_color: '#f5f2ea',
+        background_color: '#f5f2ea',
         display: 'standalone',
         // Relative rather than '/', so installing the PWA still works if the
         // site ends up hosted at a subpath (e.g. a GitHub Pages project page)

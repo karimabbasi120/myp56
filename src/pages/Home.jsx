@@ -5,6 +5,7 @@ import { formatDate, todayISO } from '../components/ui'
 import { QUESTIONS } from '../data/quizzes'
 import { NOTES } from '../data/notes'
 import { COMMAND_TERMS } from '../data/commandTerms'
+import { subjectDisplayName } from '../data/subjects'
 
 const questionCount = Math.floor(QUESTIONS.length / 100) * 100
 const noteSubjects = Object.keys(NOTES).length
@@ -58,11 +59,27 @@ export default function Home() {
     const all = await db.ppMilestones.orderBy('dueDate').toArray()
     return all.filter((m) => !m.done)
   }, [])
-  const quizCount = useLiveQuery(() => db.quizAttempts.count(), [])
+  const attempts = useLiveQuery(() => db.quizAttempts.orderBy('date').reverse().toArray(), [])
+  const subjects = useLiveQuery(() => getSetting('mySubjects', []), [])
+  const mathsLevel = useLiveQuery(() => getSetting('mathsLevel', null), [])
+  const quizCount = attempts?.length ?? 0
+  const hasSubjects = subjects?.length > 0
+
+  // Most recent quiz taken on just this subject.
+  const lastQuiz = (id) =>
+    attempts?.find((a) => a.subjects?.length === 1 && a.subjects[0] === id)
 
   const today = todayISO()
   const overdue = upcoming?.filter((m) => m.dueDate < today) ?? []
   const next = upcoming?.filter((m) => m.dueDate >= today).slice(0, 3) ?? []
+
+  // Wait for the saved subjects so the page never flashes the generic version.
+  if (subjects === undefined) return null
+
+  // With subjects chosen, practice and notes are already one tap away above.
+  const tools = hasSubjects
+    ? REVISE.filter((f) => f.to !== '/practice' && f.to !== '/cheatsheets')
+    : REVISE
 
   return (
     <div>
@@ -74,10 +91,14 @@ export default function Home() {
           {greeting()}
           {name ? `, ${name}` : ''}.
         </h1>
-        <p className="mt-2 max-w-lg text-[15px] leading-relaxed text-slate-600">
-          Questions, notes and mocks for MYP 4 and 5, built by a student who finished with 56/56.
-          It&apos;s free, there&apos;s no account, and your progress stays on this device.
-        </p>
+        {!hasSubjects && (
+          <p className="mt-2 text-[15px] text-slate-600">
+            <Link to="/onboarding" className="font-medium text-indigo-700 underline underline-offset-2">
+              Choose your subjects
+            </Link>{' '}
+            to make this page yours.
+          </p>
+        )}
       </header>
 
       {(overdue.length > 0 || next.length > 0) && (
@@ -98,10 +119,55 @@ export default function Home() {
         </section>
       )}
 
+      {hasSubjects && (
+        <section className="mb-10">
+          <div className="mb-2 flex items-baseline justify-between">
+            <h2 className="text-sm font-medium text-slate-500">Your subjects</h2>
+            <Link to="/onboarding" className="text-sm text-slate-500 hover:text-slate-900">
+              Edit
+            </Link>
+          </div>
+          <ul className="divide-y divide-slate-200 border-y border-slate-200">
+            {subjects.map((id) => {
+              const last = lastQuiz(id)
+              return (
+                <li key={id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5">
+                  <div className="min-w-0 flex-1 basis-40">
+                    <h3 className="font-serif text-xl font-semibold text-slate-900">
+                      {subjectDisplayName(id)}
+                    </h3>
+                    <p className="text-sm text-slate-500">
+                      {id === 'mathematics' && mathsLevel
+                        ? `${mathsLevel === 'extended' ? 'Extended' : 'Standard'}. `
+                        : ''}
+                      {last ? `Last quiz: ${last.correct}/${last.total}` : 'No quizzes yet'}
+                    </p>
+                  </div>
+                  <div className="flex gap-2">
+                    <Link
+                      to={`/cheatsheets?subject=${id}`}
+                      className="rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-500"
+                    >
+                      Notes
+                    </Link>
+                    <Link
+                      to={`/practice?subject=${id}`}
+                      className="rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                    >
+                      Practise
+                    </Link>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
       <section className="mb-10">
-        <h2 className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">Revise</h2>
+        <h2 className="mb-2 text-sm font-medium text-slate-500">{hasSubjects ? 'Exam prep' : 'Revise'}</h2>
         <div className="divide-y divide-slate-200 border-y border-slate-200">
-          {REVISE.map((f) => (
+          {tools.map((f) => (
             <Link key={f.to} to={f.to} className="group flex items-start gap-4 py-4">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-baseline gap-x-3">
@@ -121,7 +187,7 @@ export default function Home() {
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">Coursework</h2>
+        <h2 className="mb-2 text-sm font-medium text-slate-500">Coursework</h2>
         <div className="grid gap-x-8 sm:grid-cols-2">
           {COURSEWORK.map((f) => (
             <Link key={f.to} to={f.to} className="group border-b border-slate-200 py-3">

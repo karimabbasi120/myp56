@@ -13,7 +13,7 @@ export default function CriterionCheck() {
   return (
     <div>
       <PageHeader
-        title="Criterion Self-Check"
+        title="Criterion check"
         subtitle="Pick your subject and criterion to see, in plain language, what separates a 3-4 from a 7-8."
       />
 

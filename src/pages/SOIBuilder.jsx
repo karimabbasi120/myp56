@@ -72,7 +72,7 @@ export default function SOIBuilder() {
   return (
     <div>
       <PageHeader
-        title="Statement of Inquiry Builder"
+        title="SOI builder"
         subtitle="Combine a key concept, related concept(s) and a global context into one clear, debatable statement."
       />
 
@@ -116,7 +116,7 @@ export default function SOIBuilder() {
                 title={kc.hint}
                 className={`rounded-lg border px-3 py-2 text-left text-sm transition-colors ${
                   keyConcept === kc.name
-                    ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800'
+                    ? 'border-slate-900 bg-slate-900 font-medium text-white'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                 }`}
               >
@@ -157,9 +157,9 @@ export default function SOIBuilder() {
               <button
                 key={rc}
                 onClick={() => toggleRelated(rc)}
-                className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                   related.includes(rc)
-                    ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800'
+                    ? 'border-slate-900 bg-slate-900 font-medium text-white'
                     : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                 }`}
               >

@@ -39,6 +39,26 @@
   --color-indigo-800: #133b28;
   --color-indigo-900: #0e2d1f;
 
+  /* Wrong answers are brick, not neon pink; right answers share the house green. */
+  --color-rose-50: #faeee8;
+  --color-rose-100: #f3dacf;
+  --color-rose-200: #e8bdad;
+  --color-rose-400: #c9694f;
+  --color-rose-600: #a5432d;
+  --color-rose-700: #8c3724;
+  --color-rose-800: #702b1c;
+  --color-rose-900: #572116;
+
+  --color-emerald-50: #eaf2ec;
+  --color-emerald-100: #d3e4d8;
+  --color-emerald-200: #a9c9b4;
+  --color-emerald-500: #2f6e4b;
+  --color-emerald-600: #1f5b3d;
+  --color-emerald-700: #184a32;
+  --color-emerald-800: #133b28;
+  --color-emerald-900: #0e2d1f;
+  --color-emerald-950: #0a2017;
+
   --color-highlight: #f6d860;
 
   --radius-lg: 0.375rem;
@@ -55,6 +75,49 @@ h1, h2, h3 {
 .hl {
   background: linear-gradient(transparent 58%, var(--color-highlight) 58%, var(--color-highlight) 92%, transparent 92%);
   padding: 0 0.1em;
+}
+
+/* The same swipe, drawn once on load. The text itself is always visible. */
+.hl-draw {
+  background-repeat: no-repeat;
+  animation: hl-draw 700ms 250ms cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+@keyframes hl-draw {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+
+@keyframes rise {
+  from { opacity: 0.35; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+/* Whole pages only fade: a transform would unpin fixed bars inside them. */
+.fade {
+  animation: fade 200ms ease-out;
+}
+.rise {
+  animation: rise 260ms ease-out;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-indigo-600);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-highlight);
+  color: var(--color-slate-900);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 html {

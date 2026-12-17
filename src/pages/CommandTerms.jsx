@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { COMMAND_TERMS } from '../data/commandTerms'
 import { SUBJECT_GROUPS } from '../data/subjectGroups'
-import { PageHeader, Card, Chip, EmptyState, inputClass } from '../components/ui'
+import { PageHeader, Chip, EmptyState, inputClass } from '../components/ui'
 
 export default function CommandTerms() {
   const [query, setQuery] = useState('')
@@ -27,7 +27,7 @@ export default function CommandTerms() {
   return (
     <div>
       <PageHeader
-        title="Command Term Decoder"
+        title="Command terms"
         subtitle="What each command term asks you to do, and what a top-band answer looks like."
       />
 
@@ -65,7 +65,7 @@ export default function CommandTerms() {
           hint="Try a different word, or clear the subject filter."
         />
       ) : (
-        <div className="space-y-3">
+        <div className="border-t border-slate-200">
           {results.map((t) => (
             <TermCard
               key={t.id}
@@ -82,27 +82,25 @@ export default function CommandTerms() {
 
 function TermCard({ term, open, onToggle }) {
   return (
-    <Card className="p-0">
+    <section className="border-b border-slate-200">
       <button
         onClick={onToggle}
-        className="flex w-full items-start justify-between gap-3 p-4 text-left"
+        className="group flex w-full items-start justify-between gap-4 py-4 text-left"
         aria-expanded={open}
       >
         <div>
-          <h2 className="font-semibold text-slate-900">{term.term}</h2>
-          <p className="mt-0.5 text-sm text-slate-500">{term.plainLanguage}</p>
+          <h2 className="font-serif text-xl font-semibold text-slate-900 group-hover:text-indigo-700">{term.term}</h2>
+          <p className="mt-0.5 text-[15px] text-slate-600">{term.plainLanguage}</p>
         </div>
-        <span
-          className={`mt-1 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`}
-        >
-          ▾
+        <span className="font-mono text-lg text-slate-400" aria-hidden>
+          {open ? '−' : '+'}
         </span>
       </button>
 
       {open && (
-        <div className="space-y-4 border-t border-slate-100 px-4 pb-4 pt-3">
+        <div className="space-y-4 pb-6">
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <h3 className="text-sm font-semibold text-slate-900">
               IB definition
             </h3>
             <p className="mt-1 text-sm text-slate-700">{term.definition}</p>
@@ -110,13 +108,13 @@ function TermCard({ term, open, onToggle }) {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg bg-emerald-50 p-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
+              <h3 className="text-sm font-semibold text-emerald-700">
                 High-level response
               </h3>
               <p className="mt-1 text-sm text-emerald-900">{term.highLevel}</p>
             </div>
             <div className="rounded-lg bg-rose-50 p-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-rose-700">
+              <h3 className="text-sm font-semibold text-rose-700">
                 Low-level response
               </h3>
               <p className="mt-1 text-sm text-rose-900">{term.lowLevel}</p>
@@ -124,7 +122,7 @@ function TermCard({ term, open, onToggle }) {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <h3 className="text-sm font-semibold text-slate-900">
               Sentence starters
             </h3>
             <ul className="mt-1 space-y-1">
@@ -149,6 +147,6 @@ function TermCard({ term, open, onToggle }) {
           </div>
         </div>
       )}
-    </Card>
+    </section>
   )
 }

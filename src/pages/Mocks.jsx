@@ -11,6 +11,7 @@ import {
   Button,
   EmptyState,
   inputClass,
+  PaperSplit,
 } from '../components/ui'
 
 // Total marks in a generated paper.
@@ -63,7 +64,7 @@ export default function Mocks() {
     return (
       <div>
         <PageHeader
-          title="Mock Exams"
+          title="Mock exams"
           subtitle="Full papers laid out like the on-screen exam."
         />
         <Card>
@@ -137,7 +138,7 @@ export default function Mocks() {
   return (
     <div>
       <PageHeader
-        title="Mock Exams"
+        title="Mock exams"
         subtitle="Full papers laid out like the on-screen exam, with mark values and criteria on every question. Mark yourself against the markscheme at the end."
       />
       {available.length === 0 ? (
@@ -146,40 +147,31 @@ export default function Mocks() {
           hint="Mock papers currently cover Sciences and Mathematics. More subjects are coming."
         />
       ) : (
-        <div className="space-y-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {available.map((subject) => {
             const spec = PAPER_TARGETS[subject]
             return (
-              <Card key={subject}>
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="font-semibold text-slate-900">
-                      {subjectDisplayName(subject)}
-                      {subject === 'mathematics' &&
-                        ` (${mathsLevel === 'extended' ? 'Extended' : 'Standard'})`}
-                    </h2>
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                      <Chip color="indigo">{spec.total} marks</Chip>
-                      <Chip>{spec.minutes} min</Chip>
-                    </div>
-                    <p className="mt-2 text-xs text-slate-500">
-                      {Object.entries(spec.perCriterion)
-                        .map(([c, m]) => `Criterion ${c}: ${m}`)
-                        .join('  ·  ')}
-                    </p>
-                  </div>
-                  <Button onClick={() => start(subject)}>
-                    Generate paper
-                  </Button>
-                </div>
-              </Card>
+              <section key={subject} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
+                <h2 className="font-serif text-2xl font-semibold text-slate-900">
+                  {subjectDisplayName(subject)}
+                </h2>
+                <p className="mt-0.5 text-sm text-slate-600">
+                  {subject === 'mathematics' &&
+                    `${mathsLevel === 'extended' ? 'Extended' : 'Standard'}, `}
+                  {spec.total} marks, {spec.minutes / 60} hours
+                </p>
+                <PaperSplit perCriterion={spec.perCriterion} className="mt-5" />
+                <Button onClick={() => start(subject)} className="mt-5 self-start">
+                  Start a new paper
+                </Button>
+              </section>
             )
           })}
         </div>
       )}
       <p className="mt-4 text-xs text-slate-400">
-        Every paper is newly assembled from a large question pool, so each attempt differs. Papers are written in the style of MYP on-screen examinations for
-        practice. They are not past papers and are not produced by the IB.
+        Each paper is put together from a pool of questions, so no two attempts are the same. These
+        are practice papers in the style of the on-screen exam, not IB past papers.
       </p>
     </div>
   )
@@ -553,7 +545,7 @@ function Review({ paper, answers, marks, setMarks, onDone }) {
                                 className={`h-8 w-8 rounded-lg border text-sm font-medium transition-colors ${
                                   (marks[part.id] ?? -1) === n
                                     ? 'border-indigo-600 bg-indigo-50 text-indigo-800'
-                                    : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                                    : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                                 }`}
                               >
                                 {n}

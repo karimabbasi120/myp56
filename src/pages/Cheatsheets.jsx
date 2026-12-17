@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { NOTES, blockText } from '../data/notes'
 import { QUIZ_SUBJECTS, subjectName, topicsFor } from '../data/quizzes'
 import { getSetting, setSetting } from '../db'
@@ -109,15 +109,20 @@ export default function Cheatsheets() {
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState({})
   const [mathsLevel, setMathsLevel] = useState('standard')
+  const [params] = useSearchParams()
 
   useEffect(() => {
     Promise.all([
       getSetting('cheatsheetSubject', 'biology'),
       getSetting('mathsLevel', 'standard'),
     ]).then(([s, lvl]) => {
-      if (NOTES[s]) setSubject(s)
+      // A link from the home page (?subject=history) wins.
+      const linked = params.get('subject')
+      if (NOTES[linked]) setSubject(linked)
+      else if (NOTES[s]) setSubject(s)
       setMathsLevel(lvl ?? 'standard')
     })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   function pick(id) {
@@ -161,10 +166,10 @@ export default function Cheatsheets() {
           <button
             key={s.id}
             onClick={() => pick(s.id)}
-            className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+            className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
               subject === s.id
-                ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800'
-                : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                ? 'border-slate-900 bg-slate-900 font-medium text-white'
+                : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
             }`}
           >
             {s.name}

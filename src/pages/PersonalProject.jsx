@@ -20,7 +20,7 @@ export default function PersonalProject() {
   return (
     <div>
       <PageHeader
-        title="Personal Project Companion"
+        title="Personal Project"
         subtitle="Build your process journal as you go, tagged to the four criteria, and export it when it’s time to submit."
       />
 
@@ -86,10 +86,10 @@ function Journal() {
             <button
               key={c.id}
               onClick={() => setCriterion(c.id)}
-              className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+              className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                 criterion === c.id
-                  ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800'
-                  : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                  ? 'border-slate-900 bg-slate-900 font-medium text-white'
+                  : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
               }`}
             >
               {c.id} · {c.name}

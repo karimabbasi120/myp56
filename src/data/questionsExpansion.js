@@ -712,7 +712,7 @@ export const EXPANSION_QUESTIONS = [
     id: 'mathX-2', subject: 'mathematics', criterion: 'A', topic: 'Compound interest',
     levels: ['standard', 'extended'],
     prompt: 'A car worth $18 000 depreciates by 15% per year. Its value after 3 years is closest to…',
-    options: ['$11 048', '$9 900', '$12 750', '$8 100'],
+    options: ['$11 054', '$9 900', '$12 750', '$8 100'],
     answer: 0,
     explanation:
       '18000 x 0.85 cubed = 18000 x 0.614125 = $11 054 approximately. Subtracting 45% in one step gives $9900, which ignores that each year applies to a reducing balance.',

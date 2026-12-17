@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { SUBJECT_MODEL } from '../data/subjects'
 import { getSetting, setSetting } from '../db'
-import { Button } from '../components/ui'
+import { Button, inputClass } from '../components/ui'
 
 // Rendered both as a route (from More > My Subjects) and directly by Layout on
 // first run. `onComplete` lets Layout re-check without a navigation.
 export default function Onboarding({ onComplete, hideChrome = false }) {
   const navigate = useNavigate()
+  const { state } = useLocation()
+  const [name, setName] = useState('')
   const [selected, setSelected] = useState([])
   const [mathsLevel, setMathsLevel] = useState(null)
   const [loaded, setLoaded] = useState(false)
@@ -16,11 +18,17 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
     Promise.all([
       getSetting('mySubjects', []),
       getSetting('mathsLevel', null),
-    ]).then(([subs, lvl]) => {
-      if (Array.isArray(subs)) setSelected(subs)
-      setMathsLevel(lvl)
+      getSetting('name', ''),
+    ]).then(([subs, lvl, savedName]) => {
+      const saved = Array.isArray(subs) ? subs : []
+      // Coming from the landing page, start with the subject tried there.
+      const start = saved.length || !state?.subject ? saved : [state.subject]
+      setSelected(start)
+      setMathsLevel(lvl ?? (start.includes('mathematics') ? 'standard' : null))
+      setName(savedName ?? '')
       setLoaded(true)
     })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   function toggle(id) {
@@ -42,6 +50,7 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
   }
 
   async function complete() {
+    await setSetting('name', name.trim())
     await setSetting('mySubjects', selected)
     await setSetting('mathsLevel', selected.includes('mathematics') ? mathsLevel ?? 'standard' : null)
     await setSetting('onboarded', true)
@@ -56,14 +65,24 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
   return (
     <div className="pb-40 md:pb-28">
       <header className="mb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
-          Which MYP subjects are you taking?
+        <h1 className="font-serif text-[2.1rem] font-semibold leading-tight tracking-tight text-slate-900">
+          {hideChrome ? 'Set up your page' : 'My subjects'}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Tap a subject to add it. We’ll tailor your practice, cheatsheets and
-          mocks to just these.
+        <p className="mt-1.5 text-[15px] text-slate-600">
+          Pick what you study. Practice, notes and mocks will follow. You can change this any time.
         </p>
       </header>
+
+      <label className="mb-8 block text-sm font-semibold text-slate-700">
+        First name <span className="font-normal text-slate-500">(optional, stays on this device)</span>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          autoComplete="given-name"
+          maxLength={30}
+          className={`${inputClass} mt-1.5 block font-normal sm:max-w-xs`}
+        />
+      </label>
 
       <div className="space-y-6">
         {SUBJECT_MODEL.map((g) => (
@@ -80,10 +99,10 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
                     key={s.id}
                     onClick={() => toggle(s.id)}
                     aria-pressed={on}
-                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
                       on
-                        ? 'bg-slate-900 text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'border-slate-900 bg-slate-900 text-white'
+                        : 'border-slate-200 text-slate-700 hover:border-slate-400'
                     }`}
                   >
                     {s.name}
@@ -105,10 +124,10 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
                   <button
                     key={l.id}
                     onClick={() => setMathsLevel(l.id)}
-                    className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                    className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                       mathsLevel === l.id
-                        ? 'border-indigo-600 bg-indigo-50 font-medium text-indigo-800'
-                        : 'border-slate-200 text-slate-600 hover:border-slate-300'
+                        ? 'border-slate-900 bg-slate-900 font-medium text-white'
+                        : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                     }`}
                   >
                     {l.name}
@@ -137,7 +156,7 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
               : `${selected.length} subject${selected.length === 1 ? '' : 's'} selected`}
           </p>
           <Button onClick={complete} disabled={selected.length === 0}>
-            Complete setup
+            {hideChrome ? 'Done' : 'Save'}
           </Button>
         </div>
       </div>

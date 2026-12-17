@@ -4,6 +4,7 @@ import { createHashRouter, RouterProvider } from 'react-router-dom'
 import './index.css'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+import Landing from './pages/Landing'
 import CommandTerms from './pages/CommandTerms'
 import SOIBuilder from './pages/SOIBuilder'
 import PersonalProject from './pages/PersonalProject'
@@ -20,6 +21,7 @@ import { initAnalytics } from './analytics'
 // Hash-based routing works everywhere: static hosting, subpaths, and inside
 // the Capacitor native shell where the app loads from a local file scheme.
 const router = createHashRouter([
+  { path: '/about', element: <Landing /> },
   {
     element: <Layout />,
     children: [

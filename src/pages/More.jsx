@@ -32,6 +32,11 @@ const ITEMS = [
     title: 'Settings',
     desc: 'Your name, current year, and data.',
   },
+  {
+    to: '/about',
+    title: 'About MYP 56',
+    desc: 'Who made this and what it covers.',
+  },
 ]
 
 export default function More() {
