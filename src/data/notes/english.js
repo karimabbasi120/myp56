@@ -2,15 +2,16 @@ import { section, p, list, terms, table, watch, tip, example } from './blocks'
 
 export const ENGLISH_NOTES = [
   section('The exam', [
-    p('The Language and Literature on-screen exam has two tasks. Knowing the structure helps you plan your time.'),
+    p('The Language and Literature on-screen exam has three tasks and is worth 80 marks, 20 for each criterion. Knowing the structure helps you plan your time.'),
     table(
       ['Task', 'What you do', 'Criteria', 'Marks'],
       [
-        ['Analysis', 'Analyse, compare and contrast two text extracts', 'A, B, D', '30'],
-        ['Creative writing', 'Respond to an image or prompt in 400 to 600 words', 'B, C, D', '50'],
+        ['1. Analysis', 'Short questions on two texts, one often a film clip, then a comparison of both', 'A, B', '30'],
+        ['2. Creative writing', 'A story or scene based on one of two images', 'C, D', '20'],
+        ['3. Writing for an audience', 'A text type such as a speech, letter or article', 'B, C, D', '30'],
       ],
     ),
-    p('Creative writing is worth more, so do not run out of time on it. Typical prompts: write an internal monologue of someone in the image, narrate what happens next, or describe what the person in the image sees.'),
+    p('The two writing tasks are worth 50 marks together, so do not run out of time on them. Typical creative prompts: write the opening of a story, write an internal monologue of someone in the image, narrate what happens next, or describe what the person in the image sees.'),
     list('Themes that come up', [
       'Identity, heritage, culture, migration and belonging.',
       'Childhood, adolescence, innocence and experience.',

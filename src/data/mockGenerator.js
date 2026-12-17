@@ -11,15 +11,18 @@
 
 import { MOCK_BLOCKS } from './mockBlocks'
 import { buildHumanitiesPaper } from './mockHumanities'
+import { buildEnglishPaper } from './mockEnglish'
 
 // Marks required per criterion, by subject.
+// `build` is set for papers made of whole sections instead of blocks.
 export const PAPER_TARGETS = {
+  english: { total: 80, minutes: 120, perCriterion: { A: 20, B: 20, C: 20, D: 20 }, build: buildEnglishPaper },
   biology: { total: 100, minutes: 120, perCriterion: { A: 25, B: 25, C: 25, D: 25 } },
   chemistry: { total: 100, minutes: 120, perCriterion: { A: 25, B: 25, C: 25, D: 25 } },
   physics: { total: 100, minutes: 120, perCriterion: { A: 25, B: 25, C: 25, D: 25 } },
   mathematics: { total: 100, minutes: 120, perCriterion: { A: 34, B: 33, D: 33 } },
-  history: { total: 80, minutes: 120, perCriterion: { A: 14, B: 26, C: 20, D: 20 }, humanities: true },
-  geography: { total: 80, minutes: 120, perCriterion: { A: 14, B: 26, C: 20, D: 20 }, humanities: true },
+  history: { total: 80, minutes: 120, perCriterion: { A: 14, B: 26, C: 20, D: 20 }, build: buildHumanitiesPaper },
+  geography: { total: 80, minutes: 120, perCriterion: { A: 14, B: 26, C: 20, D: 20 }, build: buildHumanitiesPaper },
 }
 
 // Deterministic pseudo-random generator so a given seed reproduces a paper.
@@ -100,14 +103,14 @@ export function generatePaper({
   const rng = makeRng(seed ?? Math.floor(Math.random() * 2 ** 31))
   const recent = new Set(recentIds)
 
-  if (spec.humanities) {
+  if (spec.build) {
     return {
       id: `${subject}-generated-${Date.now()}`,
       subject,
       level: null,
       generated: true,
       timeMinutes: spec.minutes,
-      ...buildHumanitiesPaper({ subject, recent, shuffle: (list) => shuffle(list, rng) }),
+      ...spec.build({ subject, recent, shuffle: (list) => shuffle(list, rng) }),
     }
   }
 
@@ -157,7 +160,7 @@ export function generatePaper({
 // to confirm there is genuine variety rather than one repeated combination.
 export function countCombinations(subject, mathsLevel = 'standard') {
   const spec = PAPER_TARGETS[subject]
-  if (!spec || spec.humanities) return 0
+  if (!spec || spec.build) return 0
   let product = 1
   for (const [criterion, target] of Object.entries(spec.perCriterion)) {
     const pool = poolFor(subject, criterion, mathsLevel)

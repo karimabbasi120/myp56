@@ -116,7 +116,7 @@ export default function Mocks() {
     // Remember these blocks so the next paper for this subject differs.
     const nextHistory = {
       ...history,
-      [subject]: [...p.blockIds, ...recentIds].slice(0, PAPER_TARGETS[subject].humanities ? 9 : 12),
+      [subject]: [...p.blockIds, ...recentIds].slice(0, PAPER_TARGETS[subject].build ? 9 : 12),
     }
     await setSetting('recentBlocks', nextHistory)
 
@@ -161,7 +161,7 @@ export default function Mocks() {
       {available.length === 0 ? (
         <EmptyState
           title="No papers for your subjects yet"
-          hint="Mock papers cover the sciences, maths, history and geography so far. More subjects are coming."
+          hint="Mock papers cover English, maths, the sciences, history and geography so far. More subjects are coming."
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -327,7 +327,7 @@ function Prompt({ part }) {
   )
 }
 
-// Statement of inquiry and sources for a history or geography section.
+// What a section is based on: statement of inquiry, sources, film or images.
 function QuestionContext({ q }) {
   if (!q.intro) return null
   return (
@@ -368,6 +368,34 @@ function QuestionContext({ q }) {
                 {s.cite}
                 {s.written && ' Written for this practice paper.'}
               </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      {q.video && (
+        <figure className="mt-4">
+          <p className="font-serif text-base font-semibold text-slate-900">{q.video.title}</p>
+          <p className="mb-3 mt-1 text-sm text-slate-700">{q.video.info}</p>
+          <video src={q.video.src} controls playsInline preload="metadata" className="max-h-[60vh] w-full rounded-lg bg-black" />
+          <figcaption className="mt-2 text-xs text-slate-600">{q.video.cite}</figcaption>
+        </figure>
+      )}
+      {q.passage && (
+        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-5">
+          <p className="font-serif text-base font-semibold text-slate-900">{q.passage.title}</p>
+          <p className="mt-1 text-sm text-slate-700">{q.passage.info}</p>
+          <blockquote className="mt-4 max-w-[68ch] whitespace-pre-line font-serif text-[16px] leading-relaxed text-slate-900">
+            {q.passage.body}
+          </blockquote>
+        </div>
+      )}
+      {q.images && (
+        <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">
+          {q.images.map((i) => (
+            <figure key={i.src}>
+              <p className="mb-1.5 text-sm font-semibold text-slate-900">{i.label}</p>
+              <img src={i.src} alt={i.alt} className="max-h-[28rem] w-full rounded-lg bg-slate-100 object-contain" />
+              <figcaption className="mt-2 text-xs text-slate-600">{i.cite}</figcaption>
             </figure>
           ))}
         </div>
