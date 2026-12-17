@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, getSetting, setSetting } from '../db'
 import {
@@ -48,6 +48,8 @@ export default function Practice() {
   const [mySubjects, setMySubjects] = useState([])
   const [mathsLevel, setMathsLevel] = useState('standard')
   const [params, setParams] = useSearchParams()
+  const navigate = useNavigate()
+  const { id: from } = useParams() // set when started from a subject's page
 
   const counts = useMemo(() => countBySubject(mathsLevel), [mathsLevel])
   const attempts = useLiveQuery(
@@ -64,12 +66,26 @@ export default function Practice() {
     ]).then(([last, mine, lvl]) => {
       setMySubjects(Array.isArray(mine) ? mine : [])
       setMathsLevel(lvl ?? 'standard')
-      // A link from the notes (?subject=biology&topic=Biotechnology) wins.
-      const linkSubject = params.get('subject')
+      // A quiz on a subject's own page starts straight away. An older link
+      // (?subject=biology&topic=Biotechnology) only fills in the choices.
+      const linkSubject = from ?? params.get('subject')
       if (linkSubject && QUIZ_SUBJECTS.some((s) => s.id === linkSubject)) {
         setSelected([linkSubject])
-        setTopic(params.get('topic'))
-        setParams({}, { replace: true })
+        const linkTopic = params.get('topic')
+        const linkCriterion = params.get('criterion')
+        setTopic(linkTopic)
+        setCriterion(linkCriterion)
+        const matching = questionsFor({
+          subjects: [linkSubject],
+          criterion: linkCriterion,
+          topic: linkTopic,
+          mathsLevel: lvl ?? 'standard',
+        })
+        if (from && matching.length) {
+          setQuiz(prepare(matching, 10))
+          setPhase('active')
+        }
+        if (!from) setParams({}, { replace: true })
         return
       }
       // Otherwise last time's choice, minus any subject since dropped, or
@@ -136,6 +152,7 @@ export default function Practice() {
     const correct = answers.filter((a) => a.correct).length
     const attempt = {
       subjects: selected,
+      topic,
       total: quiz.length,
       correct,
       date: new Date().toISOString(),
@@ -157,6 +174,10 @@ export default function Practice() {
   }
 
   function reset() {
+    if (from) {
+      navigate(`/subject/${from}?tab=quizzes`)
+      return
+    }
     setPhase('setup')
     setQuiz([])
     setResults(null)
@@ -166,7 +187,7 @@ export default function Practice() {
     <div>
       {/* Once a quiz starts, the question is the page. */}
       {phase === 'setup' && (
-        <PageHeader title="Practice" subtitle="Every answer comes with the reason it's right." />
+        <PageHeader title="Mixed practice" subtitle="Combine subjects or narrow it down. Every answer comes with the reason it's right." />
       )}
 
       {phase === 'setup' && (
@@ -193,7 +214,13 @@ export default function Practice() {
       {phase === 'active' && <Runner quiz={quiz} onFinish={finishQuiz} onQuit={reset} />}
 
       {phase === 'results' && (
-        <Results results={results} quiz={quiz} onRestart={reset} onRetry={retry} />
+        <Results
+          results={results}
+          quiz={quiz}
+          onRestart={reset}
+          onRetry={retry}
+          doneLabel={from ? `Back to ${subjectDisplayName(from)}` : 'New quiz'}
+        />
       )}
     </div>
   )
@@ -464,11 +491,11 @@ function Runner({ quiz, onFinish, onQuit }) {
       </div>
 
       {/* Pinned above the tab bar on phones, so "Next" is always in reach. */}
-      <div className="sticky bottom-[calc(3.6rem+env(safe-area-inset-bottom))] -mx-4 mt-4 flex items-center justify-between gap-4 bg-slate-50 px-4 py-3 lg:static lg:mx-0 lg:px-0">
-        <span className="hidden text-sm text-slate-500 lg:inline">
+      <div className="sticky bottom-0 -mx-4 mt-4 flex items-center justify-between gap-4 bg-slate-50 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:px-0">
+        <span className="hidden text-sm text-slate-500 sm:inline">
           {answered ? 'Press Enter to carry on' : 'Press A to D to answer'}
         </span>
-        <Button onClick={next} disabled={!answered} className="w-full px-6 py-3 lg:ml-auto lg:w-auto lg:py-2.5">
+        <Button onClick={next} disabled={!answered} className="w-full px-6 py-3 sm:ml-auto sm:w-auto sm:py-2.5">
           {isLast ? 'See my score' : 'Next'}
         </Button>
       </div>
@@ -478,7 +505,7 @@ function Runner({ quiz, onFinish, onQuit }) {
 
 /* ---------- Results ---------- */
 
-function Results({ results, quiz, onRestart, onRetry }) {
+function Results({ results, quiz, onRestart, onRetry, doneLabel }) {
   const { answers, correct, total } = results
   const pct = Math.round((correct / total) * 100)
   const wrong = answers
@@ -511,7 +538,7 @@ function Results({ results, quiz, onRestart, onRetry }) {
           </Button>
         )}
         <Button variant={wrong.length ? 'secondary' : 'primary'} onClick={onRestart} className="px-5 py-2.5">
-          New quiz
+          {doneLabel}
         </Button>
       </div>
 

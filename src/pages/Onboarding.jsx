@@ -139,14 +139,12 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
         ))}
       </div>
 
-      {/* Sticky footer action. With the app chrome visible it must clear the
-          bottom tab bar, otherwise the tab bar covers the button and swallows
-          taps. On first run there is no chrome, so it sits flush. */}
+      {/* Sticky footer action. Starts after the sidebar when there is one. */}
       <div
         className={`fixed inset-x-0 border-t border-slate-200 bg-white/95 p-4 backdrop-blur ${
           hideChrome
             ? 'bottom-0 pb-[max(1rem,env(safe-area-inset-bottom))]'
-            : 'bottom-[3.75rem] lg:bottom-0 lg:left-56 lg:pb-[max(1rem,env(safe-area-inset-bottom))]'
+            : 'bottom-0 pb-[max(1rem,env(safe-area-inset-bottom))] sm:left-52 lg:left-60'
         }`}
       >
         <div className="mx-auto flex max-w-3xl items-center gap-3">

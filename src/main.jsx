@@ -11,9 +11,8 @@ import PersonalProject from './pages/PersonalProject'
 import ATLTracker from './pages/ATLTracker'
 import CriterionCheck from './pages/CriterionCheck'
 import Practice from './pages/Practice'
-import Cheatsheets from './pages/Cheatsheets'
+import Subject from './pages/Subject'
 import Mocks from './pages/Mocks'
-import More from './pages/More'
 import Onboarding from './pages/Onboarding'
 import Settings from './pages/Settings'
 import { initAnalytics } from './analytics'
@@ -28,14 +27,17 @@ const router = createHashRouter([
       { path: '/', element: <Home /> },
       { path: '/practice', element: <Practice /> },
       { path: '/mocks', element: <Mocks /> },
-      { path: '/cheatsheets', element: <Cheatsheets /> },
+      { path: '/subject/:id', element: <Subject /> },
+      { path: '/subject/:id/notes/:topic', element: <Subject /> },
+      { path: '/subject/:id/quiz', element: <Practice /> },
+      { path: '/subject/:id/mock', element: <Mocks /> },
+      { path: '/cheatsheets', element: <Subject /> },
       { path: '/onboarding', element: <Onboarding /> },
       { path: '/command-terms', element: <CommandTerms /> },
       { path: '/soi-builder', element: <SOIBuilder /> },
       { path: '/personal-project', element: <PersonalProject /> },
       { path: '/atl-tracker', element: <ATLTracker /> },
       { path: '/criterion-check', element: <CriterionCheck /> },
-      { path: '/more', element: <More /> },
       { path: '/settings', element: <Settings /> },
     ],
   },

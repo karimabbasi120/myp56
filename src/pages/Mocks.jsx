@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { db, getSetting, setSetting } from '../db'
 import { VAR_CATEGORIES } from '../data/mockBlocks'
 import { generatePaper, PAPER_TARGETS } from '../data/mockGenerator'
@@ -28,6 +29,10 @@ const paperTitle = (paper) =>
   } - On-screen examination`
 
 export default function Mocks() {
+  const [params] = useSearchParams()
+  const navigate = useNavigate()
+  const { id: from } = useParams() // set when started from a subject's page
+  const asked = from ?? params.get('subject')
   const [availability, setAvailability] = useState(mockAvailability())
   const [phase, setPhase] = useState('pick')
   const [paper, setPaper] = useState(null)
@@ -35,6 +40,8 @@ export default function Mocks() {
   const [marks, setMarks] = useState({})
   const [subjects, setSubjects] = useState([])
   const [mathsLevel, setMathsLevel] = useState('standard')
+
+  const started = useRef(false)
 
   useEffect(() => onScreenClassChange(setAvailability), [])
 
@@ -45,17 +52,26 @@ export default function Mocks() {
     ]).then(([s, l]) => {
       setSubjects(Array.isArray(s) ? s : [])
       setMathsLevel(l ?? 'standard')
+      // From a subject's page, go straight into a paper.
+      if (from && !started.current && mockAvailability() === 'ok') {
+        started.current = true
+        start(from, l ?? 'standard')
+      }
     })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  const leave = () => (from ? navigate(`/subject/${from}?tab=mocks`) : setPhase('pick'))
 
   // Subjects a paper can be generated for. If the student has not chosen
   // subjects yet, offer every subject that has a block pool.
   const available = useMemo(() => {
     const withPapers = Object.keys(PAPER_TARGETS)
+    if (withPapers.includes(asked)) return [asked]
     return subjects.length
       ? withPapers.filter((s) => subjects.includes(s))
       : withPapers
-  }, [subjects])
+  }, [subjects, asked])
 
   if (availability !== 'ok') {
     // On a Mac or iPad the window can simply be too narrow, which is fixable.
@@ -82,8 +98,7 @@ export default function Mocks() {
           </p>
           {!windowTooSmall && (
             <p className="mt-2 text-sm text-slate-500">
-              On iPhone, use the <strong>Practice Centre</strong> for quick
-              recall questions by criterion.
+              On a phone, the quizzes on each subject's page work well.
             </p>
           )}
         </Card>
@@ -92,16 +107,16 @@ export default function Mocks() {
   }
 
   // Build a brand new paper for this subject, avoiding blocks seen recently.
-  async function start(subject) {
+  async function start(subject, level = mathsLevel) {
     const history = await getSetting('recentBlocks', {})
     const recentIds = history?.[subject] ?? []
-    const p = generatePaper({ subject, mathsLevel, recentIds })
+    const p = generatePaper({ subject, mathsLevel: level, recentIds })
     if (!p) return // pool cannot satisfy the spec
 
     // Remember these blocks so the next paper for this subject differs.
     const nextHistory = {
       ...history,
-      [subject]: [...p.blockIds, ...recentIds].slice(0, 12),
+      [subject]: [...p.blockIds, ...recentIds].slice(0, PAPER_TARGETS[subject].humanities ? 9 : 12),
     }
     await setSetting('recentBlocks', nextHistory)
 
@@ -118,7 +133,7 @@ export default function Mocks() {
         answers={answers}
         setAnswers={setAnswers}
         onFinish={() => setPhase('review')}
-        onQuit={() => setPhase('pick')}
+        onQuit={leave}
       />
     )
   }
@@ -130,10 +145,12 @@ export default function Mocks() {
         answers={answers}
         marks={marks}
         setMarks={setMarks}
-        onDone={() => setPhase('pick')}
+        onDone={leave}
       />
     )
   }
+
+  if (from) return null // the paper is about to appear
 
   return (
     <div>
@@ -144,7 +161,7 @@ export default function Mocks() {
       {available.length === 0 ? (
         <EmptyState
           title="No papers for your subjects yet"
-          hint="Mock papers currently cover Sciences and Mathematics. More subjects are coming."
+          hint="Mock papers cover the sciences, maths, history and geography so far. More subjects are coming."
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -226,10 +243,11 @@ function Sitting({ paper, answers, setAnswers, onFinish, onQuit }) {
           <Card key={q.id}>
             <div className="mb-3 flex items-baseline justify-between gap-3">
               <h2 className="font-semibold text-slate-900">
-                Question {qi + 1}
+                {q.title ?? `Question ${qi + 1}`}
               </h2>
               <span className="text-xs text-slate-500">
                 {q.parts.reduce((s, p) => s + p.marks, 0)} marks
+                {q.minutes && `, about ${q.minutes} minutes`}
               </span>
             </div>
             {q.stimulus && (
@@ -237,6 +255,7 @@ function Sitting({ paper, answers, setAnswers, onFinish, onQuit }) {
                 {q.stimulus}
               </p>
             )}
+            <QuestionContext q={q} />
             <div className="space-y-5">
               {q.parts.map((part) => (
                 <PartInput
@@ -265,16 +284,96 @@ function PartHeader({ part }) {
       <span className="text-xs text-slate-500">
         ({part.marks} mark{part.marks === 1 ? '' : 's'})
       </span>
-      <Chip color="indigo">Criterion {part.criterion}</Chip>
+      {part.split ? (
+        Object.entries(part.split).map(([c, n]) => (
+          <Chip key={c} color="indigo">Criterion {c}: {n}</Chip>
+        ))
+      ) : (
+        <Chip color="indigo">Criterion {part.criterion}</Chip>
+      )}
     </div>
   )
 }
 
 function Prompt({ part }) {
   return (
-    <p className="mb-2 whitespace-pre-line text-sm text-slate-800">
-      <strong className="text-indigo-700">{part.command}</strong> {part.prompt}
-    </p>
+    <>
+      <p className="mb-2 whitespace-pre-line text-sm text-slate-800">
+        {part.command && <strong className="text-indigo-700">{part.command} </strong>}
+        {part.prompt}
+      </p>
+      {part.must && (
+        <div className="mb-3 text-sm text-slate-800">
+          <p>You must include:</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5">
+            {part.must.map((m) => <li key={m}>{m}</li>)}
+          </ul>
+        </div>
+      )}
+      {part.project && (
+        <div className="mb-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-800">
+          <p className="font-serif text-base font-semibold">{part.project.question}</p>
+          {part.project.groups.map(([title, items]) => (
+            <div key={title} className="mt-3">
+              <p className="font-medium">{title}</p>
+              <ol className="mt-1 list-decimal space-y-0.5 pl-5">
+                {items.map((i) => <li key={i}>{i}</li>)}
+              </ol>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
+  )
+}
+
+// Statement of inquiry and sources for a history or geography section.
+function QuestionContext({ q }) {
+  if (!q.intro) return null
+  return (
+    <div className="mb-5">
+      <p className="text-sm text-slate-700">{q.intro}</p>
+      {q.soi && <p className="mt-2 font-serif text-lg font-semibold text-slate-900">{q.soi}</p>}
+      {q.sources && (
+        <div className="mt-4 grid items-start gap-4 xl:grid-cols-2">
+          {q.sources.map((s) => (
+            <figure key={s.label} className="rounded-lg border border-slate-200 bg-slate-50 p-4">
+              <p className="text-sm font-semibold text-slate-900">{s.label}</p>
+              {s.text && (
+                <blockquote className="mt-2 whitespace-pre-line font-serif text-[15px] leading-relaxed text-slate-900">
+                  {s.text}
+                </blockquote>
+              )}
+              {s.table && (
+                <table className="mt-2 w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-300">
+                      {s.table.head.map((h) => (
+                        <th key={h} className="py-1.5 text-right font-medium first:text-left">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.table.rows.map((r) => (
+                      <tr key={r[0]} className="border-b border-slate-200 last:border-0">
+                        {r.map((c, i) => (
+                          <td key={i} className="py-1.5 text-right tabular-nums first:text-left">{c}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              <figcaption className="mt-3 text-xs text-slate-600">
+                {s.cite}
+                {s.written && ' Written for this practice paper.'}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      {q.glossary && <p className="mt-2 text-xs text-slate-600">{q.glossary}</p>}
+    </div>
   )
 }
 
@@ -318,7 +417,7 @@ function PartInput({ part, value, onChange }) {
       {part.type === 'extended' && (
         <>
           <textarea
-            rows={8}
+            rows={part.split ? 18 : 8}
             value={value ?? ''}
             onChange={(e) => onChange(e.target.value)}
             placeholder="Write your response…"
@@ -397,15 +496,28 @@ function autoScore(part, value) {
   return null // self-marked
 }
 
+// Essays and text types are marked once per criterion, so their marks are
+// stored as '4.1:A', '4.1:C' and so on.
+const markSlots = (part) =>
+  part.split
+    ? Object.entries(part.split).map(([c, max]) => ({ key: `${part.id}:${c}`, criterion: c, max }))
+    : [{ key: part.id, criterion: part.criterion, max: part.marks }]
+
 function Review({ paper, answers, marks, setMarks, onDone }) {
   const total = paperTotalMarks(paper)
   const [saved, setSaved] = useState(false)
 
   const parts = paper.questions.flatMap((q) => q.parts)
-  const scored = parts.reduce((sum, part) => {
+  const byCriterion = {}
+  for (const part of parts) {
     const auto = autoScore(part, answers[part.id])
-    return sum + (auto ?? marks[part.id] ?? 0)
-  }, 0)
+    for (const slot of markSlots(part)) {
+      const c = (byCriterion[slot.criterion] ??= { got: 0, max: 0 })
+      c.got += auto ?? marks[slot.key] ?? 0
+      c.max += slot.max
+    }
+  }
+  const scored = Object.values(byCriterion).reduce((n, c) => n + c.got, 0)
   const pct = total ? Math.round((scored / total) * 100) : 0
 
   async function save() {
@@ -437,14 +549,25 @@ function Review({ paper, answers, marks, setMarks, onDone }) {
             {pct}%
           </span>
         </div>
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-600">
+          {Object.keys(byCriterion).sort().map((c) => (
+            <span key={c}>
+              Criterion {c}{' '}
+              <span className="font-medium tabular-nums text-slate-900">
+                {byCriterion[c].got}/{byCriterion[c].max}
+              </span>
+            </span>
+          ))}
+        </div>
       </Card>
 
       <div className="space-y-6">
         {paper.questions.map((q, qi) => (
           <Card key={q.id}>
             <h2 className="mb-3 font-semibold text-slate-900">
-              Question {qi + 1}
+              {q.title ?? `Question ${qi + 1}`}
             </h2>
+            <QuestionContext q={q} />
             <div className="space-y-6">
               {q.parts.map((part) => {
                 const auto = autoScore(part, answers[part.id])
@@ -484,6 +607,20 @@ function Review({ paper, answers, marks, setMarks, onDone }) {
                                 .join(' · ')}
                         </p>
                       )}
+                      {part.bands &&
+                        Object.entries(part.bands).map(([c, bands]) => (
+                          <div key={c} className="mt-3">
+                            <p className="text-sm font-semibold text-emerald-900">Criterion {c}</p>
+                            <dl className="mt-1 space-y-1 text-sm text-emerald-900">
+                              {bands.map(([range, text]) => (
+                                <div key={range} className="flex gap-3">
+                                  <dt className="w-11 shrink-0 font-medium tabular-nums">{range}</dt>
+                                  <dd>{text}</dd>
+                                </div>
+                              ))}
+                            </dl>
+                          </div>
+                        ))}
                       {/* Real markschemes list what else earns the mark and
                           what is explicitly not credited. */}
                       {part.accept && (
@@ -531,31 +668,30 @@ function Review({ paper, answers, marks, setMarks, onDone }) {
                           Auto-marked: {auto} / {part.marks}
                         </span>
                       ) : (
-                        <>
-                          <span className="text-sm text-slate-600">
-                            Award yourself:
-                          </span>
-                          {Array.from({ length: part.marks + 1 }, (_, i) => i).map(
-                            (n) => (
-                              <button
-                                key={n}
-                                onClick={() =>
-                                  setMarks((m) => ({ ...m, [part.id]: n }))
-                                }
-                                className={`h-8 w-8 rounded-lg border text-sm font-medium transition-colors ${
-                                  (marks[part.id] ?? -1) === n
-                                    ? 'border-indigo-600 bg-indigo-50 text-indigo-800'
-                                    : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
-                                }`}
-                              >
-                                {n}
-                              </button>
-                            ),
-                          )}
-                          <span className="text-sm text-slate-500">
-                            / {part.marks}
-                          </span>
-                        </>
+                        <div className="space-y-2">
+                          {markSlots(part).map((slot) => (
+                            <div key={slot.key} className="flex flex-wrap items-center gap-2">
+                              <span className="text-sm text-slate-600">
+                                {part.split ? `Criterion ${slot.criterion}:` : 'Award yourself:'}
+                              </span>
+                              {Array.from({ length: slot.max + 1 }, (_, i) => i).map((n) => (
+                                <button
+                                  key={n}
+                                  onClick={() => setMarks((m) => ({ ...m, [slot.key]: n }))}
+                                  aria-pressed={marks[slot.key] === n}
+                                  className={`h-8 w-8 rounded-lg border text-sm font-medium transition-colors ${
+                                    marks[slot.key] === n
+                                      ? 'border-indigo-600 bg-indigo-50 text-indigo-800'
+                                      : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
+                                  }`}
+                                >
+                                  {n}
+                                </button>
+                              ))}
+                              <span className="text-sm text-slate-500">/ {slot.max}</span>
+                            </div>
+                          ))}
+                        </div>
                       )}
                     </div>
                   </div>

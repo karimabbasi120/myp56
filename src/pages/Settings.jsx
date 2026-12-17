@@ -88,7 +88,7 @@ export default function Settings() {
               Your subjects
             </h2>
             <p className="mt-1 text-sm text-slate-500">
-              Practice, cheatsheets and mock exams are all filtered to these.
+              These are the subjects in your sidebar and on your home page.
             </p>
           </div>
           <Link to="/onboarding">

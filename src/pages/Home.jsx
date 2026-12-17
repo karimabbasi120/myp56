@@ -2,39 +2,15 @@ import { Link } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, getSetting } from '../db'
 import { formatDate, todayISO } from '../components/ui'
-import { QUESTIONS } from '../data/quizzes'
+import { countBySubject } from '../data/quizzes'
+import SubjectIcon from '../components/SubjectIcon'
 import { NOTES } from '../data/notes'
-import { COMMAND_TERMS } from '../data/commandTerms'
-import { subjectDisplayName } from '../data/subjects'
+import { ALL_SUBJECT_IDS, subjectDisplayName } from '../data/subjects'
 
-const questionCount = Math.floor(QUESTIONS.length / 100) * 100
-const noteSubjects = Object.keys(NOTES).length
-
-const REVISE = [
-  {
-    to: '/practice',
-    title: 'Practice',
-    meta: `${questionCount.toLocaleString()}+ questions`,
-    desc: 'Pick a subject and a topic. Every answer comes with an explanation.',
-  },
-  {
-    to: '/cheatsheets',
-    title: 'Notes',
-    meta: `${noteSubjects} subjects`,
-    desc: 'Topic notes with formulas, worked examples and common mistakes.',
-  },
-  {
-    to: '/mocks',
-    title: 'Mock exams',
-    meta: 'Full papers',
-    desc: 'On-screen exam format. Some parts mark themselves; the rest you check against a markscheme.',
-  },
-  {
-    to: '/command-terms',
-    title: 'Command terms',
-    meta: `${COMMAND_TERMS.length} terms`,
-    desc: 'What "evaluate", "justify" and "discuss" are actually asking for.',
-  },
+const EXAM_PREP = [
+  { to: '/practice', title: 'Mixed practice', desc: 'Questions from several subjects at once.' },
+  { to: '/mocks', title: 'Mock exams', desc: 'Full papers in the on-screen format, with a markscheme.' },
+  { to: '/command-terms', title: 'Command terms', desc: 'What "evaluate", "justify" and "discuss" ask for.' },
 ]
 
 const COURSEWORK = [
@@ -76,18 +52,13 @@ export default function Home() {
   // Wait for the saved subjects so the page never flashes the generic version.
   if (subjects === undefined) return null
 
-  // With subjects chosen, practice and notes are already one tap away above.
-  const tools = hasSubjects
-    ? REVISE.filter((f) => f.to !== '/practice' && f.to !== '/cheatsheets')
-    : REVISE
+  const shown = hasSubjects ? ALL_SUBJECT_IDS.filter((s) => subjects.includes(s)) : ALL_SUBJECT_IDS
+  const counts = countBySubject(mathsLevel ?? 'standard')
 
   return (
     <div>
       <header className="mb-8 pt-1">
-        <p className="font-mono text-xs uppercase tracking-wider text-slate-400 lg:hidden">
-          MYP <span className="hl text-slate-700">56</span>
-        </p>
-        <h1 className="mt-2 font-serif text-[2.1rem] font-semibold leading-tight tracking-tight text-slate-900 lg:mt-0">
+        <h1 className="font-serif text-[2.1rem] font-semibold leading-tight tracking-tight text-slate-900">
           {greeting()}
           {name ? `, ${name}` : ''}.
         </h1>
@@ -119,84 +90,39 @@ export default function Home() {
         </section>
       )}
 
-      {hasSubjects && (
-        <section className="mb-10">
-          <div className="mb-2 flex items-baseline justify-between">
-            <h2 className="text-sm font-medium text-slate-500">Your subjects</h2>
-            <Link to="/onboarding" className="text-sm text-slate-500 hover:text-slate-900">
-              Edit
-            </Link>
-          </div>
-          <ul className="divide-y divide-slate-200 border-y border-slate-200">
-            {subjects.map((id) => {
-              const last = lastQuiz(id)
-              return (
-                <li key={id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3.5">
-                  <div className="min-w-0 flex-1 basis-40">
-                    <h3 className="font-serif text-xl font-semibold text-slate-900">
-                      {subjectDisplayName(id)}
-                    </h3>
-                    <p className="text-sm text-slate-500">
-                      {id === 'mathematics' && mathsLevel
-                        ? `${mathsLevel === 'extended' ? 'Extended' : 'Standard'}. `
-                        : ''}
-                      {last ? `Last quiz: ${last.correct}/${last.total}` : 'No quizzes yet'}
-                    </p>
-                  </div>
-                  <div className="flex gap-2">
-                    <Link
-                      to={`/cheatsheets?subject=${id}`}
-                      className="rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 hover:border-slate-500"
-                    >
-                      Notes
-                    </Link>
-                    <Link
-                      to={`/practice?subject=${id}`}
-                      className="rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-indigo-700"
-                    >
-                      Practise
-                    </Link>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      )}
-
-      <section className="mb-10">
-        <h2 className="mb-2 text-sm font-medium text-slate-500">{hasSubjects ? 'Exam prep' : 'Revise'}</h2>
-        <div className="divide-y divide-slate-200 border-y border-slate-200">
-          {tools.map((f) => (
-            <Link key={f.to} to={f.to} className="group flex items-start gap-4 py-4">
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-3">
-                  <h3 className="font-serif text-xl font-semibold text-slate-900 group-hover:text-indigo-700">
-                    {f.title}
+      <section className="mb-12">
+        <div className="mb-2 flex items-baseline justify-between">
+          <h2 className="text-sm font-medium text-slate-500">{hasSubjects ? 'Your subjects' : 'Subjects'}</h2>
+          <Link to="/onboarding" className="text-sm text-slate-500 hover:text-slate-900">
+            Edit
+          </Link>
+        </div>
+        <ul className="divide-y divide-slate-200 border-y border-slate-200">
+          {shown.map((id) => {
+            const last = lastQuiz(id)
+            return (
+              <li key={id}>
+                <Link to={`/subject/${id}`} className="group flex items-center gap-4 py-4">
+                  <SubjectIcon id={id} className="h-6 w-6 text-slate-500 group-hover:text-indigo-700" />
+                  <h3 className="flex-1 font-serif text-2xl font-semibold text-slate-900 group-hover:text-indigo-700">
+                    {subjectDisplayName(id)}
                   </h3>
-                  <span className="font-mono text-xs text-slate-500">{f.meta}</span>
-                </div>
-                <p className="mt-0.5 text-[15px] text-slate-600">{f.desc}</p>
-              </div>
-              <span className="pt-1 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-600" aria-hidden>
-                →
-              </span>
-            </Link>
-          ))}
-        </div>
+                  <span className="text-sm tabular-nums text-slate-500">
+                    {last
+                      ? `Last quiz ${last.correct}/${last.total}`
+                      : `${NOTES[id].length} topics, ${counts[id]} questions`}
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
       </section>
 
-      <section className="mb-8">
-        <h2 className="mb-2 text-sm font-medium text-slate-500">Coursework</h2>
-        <div className="grid gap-x-8 sm:grid-cols-2">
-          {COURSEWORK.map((f) => (
-            <Link key={f.to} to={f.to} className="group border-b border-slate-200 py-3">
-              <h3 className="font-medium text-slate-900 group-hover:text-indigo-700">{f.title}</h3>
-              <p className="text-sm text-slate-500">{f.desc}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <div className="mb-8 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+        <LinkList title="Exam prep" items={EXAM_PREP} />
+        <LinkList title="Coursework" items={COURSEWORK} />
+      </div>
 
       {quizCount > 0 && (
         <p className="text-sm text-slate-500">
@@ -204,5 +130,19 @@ export default function Home() {
         </p>
       )}
     </div>
+  )
+}
+
+function LinkList({ title, items }) {
+  return (
+    <section>
+      <h2 className="mb-1 text-sm font-medium text-slate-500">{title}</h2>
+      {items.map((f) => (
+        <Link key={f.to} to={f.to} className="group block py-2.5">
+          <h3 className="font-medium text-slate-900 group-hover:text-indigo-700">{f.title}</h3>
+          <p className="text-sm text-slate-600">{f.desc}</p>
+        </Link>
+      ))}
+    </section>
   )
 }

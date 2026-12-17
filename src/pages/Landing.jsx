@@ -84,7 +84,6 @@ export default function Landing({ onBrowse }) {
         <Sample subject={chosen ?? 'biology'} setSubject={setChosen} />
       </div>
 
-      <Why56 />
       <Inside />
       <ForTeachers />
       </main>
@@ -99,29 +98,9 @@ export default function Landing({ onBrowse }) {
   )
 }
 
-// Where the name comes from: eight grades, each out of 7.
-function Why56() {
-  return (
-    <section className="bg-indigo-800 text-white">
-      <div className="mx-auto w-full max-w-6xl px-5 py-14 lg:px-10 lg:py-20">
-        <div className="flex items-baseline justify-between font-serif text-[2.1rem] font-semibold leading-none tabular-nums sm:text-6xl lg:text-8xl" aria-hidden>
-          {Array.from({ length: 8 }, (_, i) => (
-            <span key={i} className="text-indigo-300">7</span>
-          ))}
-          <span className="pl-2 text-highlight">56</span>
-        </div>
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-indigo-100">
-          Eight grades, seven points each. That&apos;s full marks in the MYP, and it&apos;s where the
-          name comes from.
-        </p>
-      </div>
-    </section>
-  )
-}
-
 function Inside() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-5 py-16 lg:px-10 lg:py-24">
+    <section className="mx-auto w-full max-w-6xl px-5 pb-16 pt-8 lg:px-10 lg:pb-24 lg:pt-12">
       <h2 className="max-w-xl font-serif text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl">
         {questionCount.toLocaleString()}+ questions, and everything around them.
       </h2>
@@ -143,7 +122,7 @@ function Inside() {
 
         <Preview
           title="Mock papers"
-          text="Full papers for maths and the sciences, with a timer and a markscheme."
+          text="Full papers for maths, the sciences, history and geography, with a timer and a markscheme."
         >
           <p className="text-sm text-slate-500">On-screen examination</p>
           <p className="mt-1 font-serif text-3xl font-semibold text-slate-900">Biology</p>
