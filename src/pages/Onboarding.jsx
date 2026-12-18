@@ -11,20 +11,22 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
   const { state } = useLocation()
   const [name, setName] = useState('')
   const [selected, setSelected] = useState([])
-  const [mathsLevel, setMathsLevel] = useState(null)
+  const [levels, setLevels] = useState({})
+  const setLevel = (key, id) => setLevels((l) => ({ ...l, [key]: id }))
   const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     Promise.all([
       getSetting('mySubjects', []),
       getSetting('mathsLevel', null),
+      getSetting('languagePhase', null),
       getSetting('name', ''),
-    ]).then(([subs, lvl, savedName]) => {
+    ]).then(([subs, lvl, phase, savedName]) => {
       const saved = Array.isArray(subs) ? subs : []
       // Coming from the landing page, start with the subject tried there.
       const start = saved.length || !state?.subject ? saved : [state.subject]
       setSelected(start)
-      setMathsLevel(lvl ?? (start.includes('mathematics') ? 'standard' : null))
+      setLevels({ mathsLevel: lvl, languagePhase: phase })
       setName(savedName ?? '')
       setLoaded(true)
     })
@@ -43,24 +45,23 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
       }
       return [...prev, id]
     })
-    // Picking Mathematics without a level yet defaults to Standard.
-    if (id === 'mathematics' && !selected.includes(id) && !mathsLevel) {
-      setMathsLevel('standard')
-    }
+    // A levelled subject starts on its default level until one is picked.
+    if (group?.levelled && !levels[group.levelKey]) setLevel(group.levelKey, group.defaultLevel)
   }
 
   async function complete() {
     await setSetting('name', name.trim())
     await setSetting('mySubjects', selected)
-    await setSetting('mathsLevel', selected.includes('mathematics') ? mathsLevel ?? 'standard' : null)
+    for (const g of SUBJECT_MODEL.filter((x) => x.levelled)) {
+      const chosen = g.subjects.some((s) => selected.includes(s.id))
+      await setSetting(g.levelKey, chosen ? levels[g.levelKey] ?? g.defaultLevel : null)
+    }
     await setSetting('onboarded', true)
     if (onComplete) onComplete()
     else navigate('/')
   }
 
   if (!loaded) return null
-
-  const mathsChosen = selected.includes('mathematics')
 
   return (
     <div className="pb-40 md:pb-28">
@@ -106,9 +107,9 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
                     }`}
                   >
                     {s.name}
-                    {s.id === 'mathematics' && on && mathsLevel && (
+                    {g.levelled && on && (
                       <span className="ml-2 text-xs font-normal text-slate-300">
-                        {mathsLevel === 'extended' ? 'Extended' : 'Standard'}
+                        {g.levels.find((l) => l.id === (levels[g.levelKey] ?? g.defaultLevel))?.name}
                       </span>
                     )}
                   </button>
@@ -116,21 +117,23 @@ export default function Onboarding({ onComplete, hideChrome = false }) {
               })}
             </div>
 
-            {/* Maths level picker appears once Mathematics is selected. */}
-            {g.levelled && mathsChosen && (
+            {/* Level picker appears once a subject in the group is selected. */}
+            {g.levelled && g.subjects.some((s) => selected.includes(s.id)) && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <span className="text-xs text-slate-500">Level:</span>
                 {g.levels.map((l) => (
                   <button
                     key={l.id}
-                    onClick={() => setMathsLevel(l.id)}
+                    onClick={() => setLevel(g.levelKey, l.id)}
+                    title={l.hint}
                     className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
-                      mathsLevel === l.id
+                      (levels[g.levelKey] ?? g.defaultLevel) === l.id
                         ? 'border-slate-900 bg-slate-900 font-medium text-white'
                         : 'border-slate-200 text-slate-600 hover:border-slate-400 hover:text-slate-900'
                     }`}
                   >
                     {l.name}
+                    {l.hint && <span className="ml-1.5 text-xs opacity-70">{l.hint}</span>}
                   </button>
                 ))}
               </div>

@@ -122,7 +122,7 @@ function Inside() {
 
         <Preview
           title="Mock papers"
-          text="Full papers for English, maths, the sciences, history and geography, with a timer and a markscheme."
+          text="Full papers for English, French, maths, the sciences, history and geography, with a timer and a markscheme."
         >
           <p className="text-sm text-slate-500">On-screen examination</p>
           <p className="mt-1 font-serif text-3xl font-semibold text-slate-900">Biology</p>

@@ -4,8 +4,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { NOTES, blockText } from '../data/notes'
 import { questionsFor, topicsFor } from '../data/quizzes'
 import { PRACTICE_CRITERIA } from '../data/practiceCriteria'
-import { PAPER_TARGETS } from '../data/mockGenerator'
-import { subjectDisplayName } from '../data/subjects'
+import { PAPER_TARGETS, duration } from '../data/mockGenerator'
+import { subjectDisplayName, levelLabel } from '../data/subjects'
 import { db, getSetting } from '../db'
 import SubjectIcon from '../components/SubjectIcon'
 import { EmptyState, formatDate, inputClass, PaperSplit } from '../components/ui'
@@ -152,12 +152,15 @@ export default function Subject() {
   const section = topic && NOTES[subject].find((s) => slug(s.title) === topic)
 
   const [mathsLevel, setMathsLevel] = useState('standard')
+  const [languagePhase, setLanguagePhase] = useState('capable')
   useEffect(() => {
     getSetting('mathsLevel', 'standard').then((l) => setMathsLevel(l ?? 'standard'))
+    getSetting('languagePhase', 'capable').then((p) => setLanguagePhase(p ?? 'capable'))
   }, [])
+  const level = levelLabel(subject, { mathsLevel, languagePhase })
 
   const name = subjectDisplayName(subject)
-  if (!tab) return <Overview subject={subject} mathsLevel={mathsLevel} />
+  if (!tab) return <Overview subject={subject} mathsLevel={mathsLevel} level={level} />
 
   return (
     <div>
@@ -185,12 +188,12 @@ export default function Subject() {
       {section && <Topic key={topic} subject={subject} section={section} />}
       {tab === 'notes' && !section && <NotesTab subject={subject} />}
       {tab === 'quizzes' && <QuizzesTab subject={subject} mathsLevel={mathsLevel} />}
-      {tab === 'mocks' && <MocksTab subject={subject} mathsLevel={mathsLevel} />}
+      {tab === 'mocks' && <MocksTab subject={subject} level={level} />}
     </div>
   )
 }
 
-function Overview({ subject, mathsLevel }) {
+function Overview({ subject, mathsLevel, level }) {
   const lastFor = useLastScores(subject)
   const spec = PAPER_TARGETS[subject]
   const topics = topicsFor({ subjects: [subject], mathsLevel })
@@ -207,7 +210,7 @@ function Overview({ subject, mathsLevel }) {
   const cards = [
     ['notes', 'Notes', `${NOTES[subject].length} topics`, <path key="i" d="M5 4.500h14M5 9.500h14M5 14.500h14M5 19.500h8" />],
     ['quizzes', 'Quizzes', `${questionsFor({ subjects: [subject], mathsLevel }).length} questions`, <path key="i" d="M4 12.500l5 5L20 6.500" />],
-    ['mocks', 'Mocks', spec ? `${spec.total} marks, ${spec.minutes / 60} hours` : 'None yet', <g key="i"><circle cx="12" cy="12" r="8.500" /><path d="M12 7v5l3.500 2" /></g>],
+    ['mocks', 'Mocks', spec ? `${spec.total} marks, ${duration(spec.minutes)}` : 'None yet', <g key="i"><circle cx="12" cy="12" r="8.500" /><path d="M12 7v5l3.500 2" /></g>],
   ]
 
   return (
@@ -217,9 +220,7 @@ function Overview({ subject, mathsLevel }) {
         <h1 className="font-serif text-[2.6rem] font-semibold leading-none tracking-tight text-slate-900">
           {subjectDisplayName(subject)}
         </h1>
-        {subject === 'mathematics' && (
-          <span className="self-end text-[15px] text-slate-600">{mathsLevel === 'extended' ? 'Extended' : 'Standard'}</span>
-        )}
+        {level && <span className="self-end text-[15px] text-slate-600">{level}</span>}
       </header>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -412,7 +413,7 @@ function QuizzesTab({ subject, mathsLevel }) {
   )
 }
 
-function MocksTab({ subject, mathsLevel }) {
+function MocksTab({ subject, level }) {
   const spec = PAPER_TARGETS[subject]
   const past = useLiveQuery(
     () => db.mockAttempts.where('subject').equals(subject).reverse().sortBy('date'),
@@ -423,7 +424,7 @@ function MocksTab({ subject, mathsLevel }) {
     return (
       <EmptyState
         title={`No ${subjectDisplayName(subject)} mocks yet`}
-        hint="There are papers for English, maths, the sciences, history and geography so far."
+        hint="There are papers for English, French, maths, the sciences, history and geography so far."
       />
     )
   }
@@ -432,8 +433,8 @@ function MocksTab({ subject, mathsLevel }) {
       <div className="rounded-xl border border-slate-200 bg-white p-5">
         <h2 className="font-serif text-xl font-semibold text-slate-900">On-screen examination</h2>
         <p className="mt-0.5 text-sm text-slate-600">
-          {subject === 'mathematics' && `${mathsLevel === 'extended' ? 'Extended' : 'Standard'}, `}
-          {spec.total} marks, {spec.minutes / 60} hours
+          {level && `${level}, `}
+          {spec.total} marks, {duration(spec.minutes)}
         </p>
         <PaperSplit perCriterion={spec.perCriterion} className="mt-5" />
         <Link to={`/subject/${subject}/mock`} className={`${primary} mt-6 inline-block`}>Start a new paper</Link>

@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { db, getSetting, setSetting } from '../db'
 import { VAR_CATEGORIES } from '../data/mockBlocks'
-import { generatePaper, PAPER_TARGETS } from '../data/mockGenerator'
-import { subjectDisplayName } from '../data/subjects'
+import { generatePaper, PAPER_TARGETS, duration } from '../data/mockGenerator'
+import { subjectDisplayName, levelLabel } from '../data/subjects'
+import { phaseName } from '../data/mockLanguages'
 import { mockAvailability, onScreenClassChange } from '../platform'
 import {
   PageHeader,
@@ -25,7 +26,7 @@ const paperTotalMarks = (paper) =>
 // Generated papers have no stored title, so build one from the subject.
 const paperTitle = (paper) =>
   `${subjectDisplayName(paper.subject)}${
-    paper.level ? ` (${paper.level === 'extended' ? 'Extended' : 'Standard'})` : ''
+    paper.level ? ` (${paper.subject === 'mathematics' ? (paper.level === 'extended' ? 'Extended' : 'Standard') : phaseName(paper.level)})` : ''
   } - On-screen examination`
 
 export default function Mocks() {
@@ -40,6 +41,7 @@ export default function Mocks() {
   const [marks, setMarks] = useState({})
   const [subjects, setSubjects] = useState([])
   const [mathsLevel, setMathsLevel] = useState('standard')
+  const [languagePhase, setLanguagePhase] = useState('capable')
 
   const started = useRef(false)
 
@@ -49,13 +51,15 @@ export default function Mocks() {
     Promise.all([
       getSetting('mySubjects', []),
       getSetting('mathsLevel', 'standard'),
-    ]).then(([s, l]) => {
+      getSetting('languagePhase', 'capable'),
+    ]).then(([s, l, ph]) => {
       setSubjects(Array.isArray(s) ? s : [])
       setMathsLevel(l ?? 'standard')
+      setLanguagePhase(ph ?? 'capable')
       // From a subject's page, go straight into a paper.
       if (from && !started.current && mockAvailability() === 'ok') {
         started.current = true
-        start(from, l ?? 'standard')
+        start(from, l ?? 'standard', ph ?? 'capable')
       }
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -107,10 +111,10 @@ export default function Mocks() {
   }
 
   // Build a brand new paper for this subject, avoiding blocks seen recently.
-  async function start(subject, level = mathsLevel) {
+  async function start(subject, level = mathsLevel, phase = languagePhase) {
     const history = await getSetting('recentBlocks', {})
     const recentIds = history?.[subject] ?? []
-    const p = generatePaper({ subject, mathsLevel: level, recentIds })
+    const p = generatePaper({ subject, mathsLevel: level, languagePhase: phase, recentIds })
     if (!p) return // pool cannot satisfy the spec
 
     // Remember these blocks so the next paper for this subject differs.
@@ -161,7 +165,7 @@ export default function Mocks() {
       {available.length === 0 ? (
         <EmptyState
           title="No papers for your subjects yet"
-          hint="Mock papers cover English, maths, the sciences, history and geography so far. More subjects are coming."
+          hint="Mock papers cover English, French, maths, the sciences, history and geography so far. More subjects are coming."
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -173,9 +177,8 @@ export default function Mocks() {
                   {subjectDisplayName(subject)}
                 </h2>
                 <p className="mt-0.5 text-sm text-slate-600">
-                  {subject === 'mathematics' &&
-                    `${mathsLevel === 'extended' ? 'Extended' : 'Standard'}, `}
-                  {spec.total} marks, {spec.minutes / 60} hours
+                  {levelLabel(subject, { mathsLevel, languagePhase }) && `${levelLabel(subject, { mathsLevel, languagePhase })}, `}
+                  {spec.total} marks, {duration(spec.minutes)}
                 </p>
                 <PaperSplit perCriterion={spec.perCriterion} className="mt-5" />
                 <Button onClick={() => start(subject)} className="mt-5 self-start">
@@ -327,7 +330,140 @@ function Prompt({ part }) {
   )
 }
 
-// What a section is based on: statement of inquiry, sources, film or images.
+// A YouTube video played the way the exam plays its listening: no subtitles.
+// YouTube's own controls are hidden (they carry the subtitles button), its
+// keyboard shortcuts are off (C turns subtitles on) and the captions module
+// is unloaded whenever playback starts. Our own controls replace them.
+let youtubeApi
+const loadYouTubeApi = () =>
+  (youtubeApi ??= new Promise((resolve) => {
+    if (window.YT?.Player) return resolve(window.YT)
+    const previous = window.onYouTubeIframeAPIReady
+    window.onYouTubeIframeAPIReady = () => {
+      previous?.()
+      resolve(window.YT)
+    }
+    const s = document.createElement('script')
+    s.src = 'https://www.youtube.com/iframe_api'
+    document.head.appendChild(s)
+  }))
+
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+
+function ExamVideo({ id, start = 0, end, title }) {
+  const host = useRef(null)
+  const player = useRef(null)
+  const [ready, setReady] = useState(false)
+  const [playing, setPlaying] = useState(false)
+  const [time, setTime] = useState(start)
+  const [stop, setStop] = useState(end ?? 0)
+
+  useEffect(() => {
+    let alive = true
+    const noCaptions = (p) => {
+      try {
+        p.unloadModule('captions')
+        p.unloadModule('cc')
+      } catch {
+        /* the module may not be loaded yet */
+      }
+    }
+    loadYouTubeApi().then((YT) => {
+      if (!alive || !host.current) return
+      player.current = new YT.Player(host.current, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: id,
+        playerVars: {
+          controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, cc_load_policy: 0,
+          playsinline: 1, hl: 'fr', start, ...(end && { end }),
+        },
+        events: {
+          onReady: (e) => {
+            if (!alive) return
+            noCaptions(e.target)
+            setStop(end ?? e.target.getDuration())
+            setReady(true)
+          },
+          onStateChange: (e) => {
+            if (!alive) return
+            setPlaying(e.data === YT.PlayerState.PLAYING)
+            if (e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING) noCaptions(e.target)
+          },
+          onApiChange: (e) => noCaptions(e.target),
+        },
+      })
+    })
+    const tick = setInterval(() => {
+      const p = player.current
+      if (p?.getCurrentTime) setTime(p.getCurrentTime())
+    }, 250)
+    return () => {
+      alive = false
+      clearInterval(tick)
+      player.current?.destroy?.()
+      player.current = null
+    }
+  }, [id, start, end])
+
+  const p = player.current
+  const seek = (s) => {
+    const to = Math.max(start, Math.min(stop, s))
+    p?.seekTo(to, true)
+    setTime(to)
+  }
+  const toggle = () => {
+    if (!p) return
+    if (playing) return p.pauseVideo()
+    if (time >= stop - 0.5) p.seekTo(start, true)
+    p.playVideo()
+  }
+  const length = Math.max(1, stop - start)
+
+  return (
+    <div>
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
+        <div ref={host} title={title} className="absolute inset-0 h-full w-full [&>iframe]:h-full [&>iframe]:w-full" />
+        {/* Clicks on the picture play and pause, and never reach YouTube's own menus. */}
+        <button type="button" aria-label={playing ? 'Pause' : 'Play'} onClick={toggle} className="absolute inset-0 cursor-pointer" />
+      </div>
+      <div className="mt-2 flex items-center gap-3">
+        <button
+          type="button"
+          onClick={toggle}
+          disabled={!ready}
+          className="w-20 rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-40"
+        >
+          {playing ? 'Pause' : 'Play'}
+        </button>
+        <button
+          type="button"
+          onClick={() => seek(time - 10)}
+          disabled={!ready}
+          className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-800 disabled:opacity-40"
+        >
+          Back 10 s
+        </button>
+        <input
+          type="range"
+          aria-label="Position in the video"
+          min={0}
+          max={length}
+          step={1}
+          value={Math.min(length, Math.max(0, time - start))}
+          onChange={(e) => seek(start + Number(e.target.value))}
+          disabled={!ready}
+          className="flex-1 accent-slate-900"
+        />
+        <span className="w-24 text-right text-sm tabular-nums text-slate-700">
+          {clock(Math.max(0, time - start))} / {clock(length)}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+// What a section is based on: statement of inquiry, sources, film, images,
+// a passage or a YouTube video.
 function QuestionContext({ q }) {
   if (!q.intro) return null
   return (
@@ -380,6 +516,14 @@ function QuestionContext({ q }) {
           <figcaption className="mt-2 text-xs text-slate-600">{q.video.cite}</figcaption>
         </figure>
       )}
+      {q.youtube && (
+        <figure className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <p className="font-serif text-base font-semibold text-slate-900">{q.youtube.title}</p>
+          <p className="mb-3 mt-1 text-sm text-slate-700">{q.youtube.info}</p>
+          <ExamVideo key={q.youtube.id} {...q.youtube} />
+          <figcaption className="mt-2 text-xs text-slate-600">{q.youtube.channel}, on YouTube. No subtitles, as in the real exam.</figcaption>
+        </figure>
+      )}
       {q.passage && (
         <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-5">
           <p className="font-serif text-base font-semibold text-slate-900">{q.passage.title}</p>
@@ -387,6 +531,9 @@ function QuestionContext({ q }) {
           <blockquote className="mt-4 max-w-[68ch] whitespace-pre-line font-serif text-[16px] leading-relaxed text-slate-900">
             {q.passage.body}
           </blockquote>
+          {(q.passage.cite || q.passage.written) && (
+            <p className="mt-3 text-xs text-slate-600">{q.passage.cite ?? 'Written for this practice paper.'}</p>
+          )}
         </div>
       )}
       {q.images && (

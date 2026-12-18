@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { db, getSetting, setSetting } from '../db'
 import { PageHeader, Card, Button, Chip, inputClass } from '../components/ui'
-import { subjectDisplayName } from '../data/subjects'
+import { subjectDisplayName, levelLabel } from '../data/subjects'
 
 const YEARS = ['MYP 1', 'MYP 2', 'MYP 3', 'MYP 4', 'MYP 5']
 
@@ -12,12 +12,14 @@ export default function Settings() {
   const [savedFlash, setSavedFlash] = useState(false)
   const [mySubjects, setMySubjects] = useState([])
   const [mathsLevel, setMathsLevel] = useState(null)
+  const [languagePhase, setLanguagePhase] = useState(null)
 
   useEffect(() => {
     getSetting('name', '').then(setName)
     getSetting('year', 'MYP 4').then(setYear)
     getSetting('mySubjects', []).then(setMySubjects)
     getSetting('mathsLevel', null).then(setMathsLevel)
+    getSetting('languagePhase', null).then(setLanguagePhase)
   }, [])
 
   async function save() {
@@ -104,10 +106,8 @@ export default function Settings() {
             {mySubjects.map((id) => (
               <Chip key={id} color="indigo">
                 {subjectDisplayName(id)}
-                {id === 'mathematics' && mathsLevel && (
-                  <span className="ml-1 opacity-70">
-                    ({mathsLevel === 'extended' ? 'Extended' : 'Standard'})
-                  </span>
+                {levelLabel(id, { mathsLevel, languagePhase }) && (
+                  <span className="ml-1 opacity-70">({levelLabel(id, { mathsLevel, languagePhase })})</span>
                 )}
               </Chip>
             ))}

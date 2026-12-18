@@ -12,10 +12,12 @@
 import { MOCK_BLOCKS } from './mockBlocks'
 import { buildHumanitiesPaper } from './mockHumanities'
 import { buildEnglishPaper } from './mockEnglish'
+import { buildLanguagePaper } from './mockLanguages'
 
 // Marks required per criterion, by subject.
 // `build` is set for papers made of whole sections instead of blocks.
 export const PAPER_TARGETS = {
+  french: { total: 96, minutes: 105, perCriterion: { A: 32, B: 32, D: 32 }, build: buildLanguagePaper, phased: true },
   english: { total: 80, minutes: 120, perCriterion: { A: 20, B: 20, C: 20, D: 20 }, build: buildEnglishPaper },
   biology: { total: 100, minutes: 120, perCriterion: { A: 25, B: 25, C: 25, D: 25 } },
   chemistry: { total: 100, minutes: 120, perCriterion: { A: 25, B: 25, C: 25, D: 25 } },
@@ -24,6 +26,10 @@ export const PAPER_TARGETS = {
   history: { total: 80, minutes: 120, perCriterion: { A: 14, B: 26, C: 20, D: 20 }, build: buildHumanitiesPaper },
   geography: { total: 80, minutes: 120, perCriterion: { A: 14, B: 26, C: 20, D: 20 }, build: buildHumanitiesPaper },
 }
+
+// 120 -> '2 hours', 105 -> '1 hour 45 minutes'.
+export const duration = (m) =>
+  [Math.floor(m / 60) && `${Math.floor(m / 60)} hour${m >= 120 ? 's' : ''}`, m % 60 && `${m % 60} minutes`].filter(Boolean).join(' ')
 
 // Deterministic pseudo-random generator so a given seed reproduces a paper.
 function makeRng(seed) {
@@ -94,6 +100,7 @@ function poolFor(subject, criterion, mathsLevel) {
 export function generatePaper({
   subject,
   mathsLevel = 'standard',
+  languagePhase = 'capable',
   recentIds = [],
   seed = null,
 } = {}) {
@@ -104,13 +111,15 @@ export function generatePaper({
   const recent = new Set(recentIds)
 
   if (spec.build) {
+    const built = spec.build({ subject, level: languagePhase, recent, shuffle: (list) => shuffle(list, rng) })
+    if (!built) return null
     return {
       id: `${subject}-generated-${Date.now()}`,
       subject,
       level: null,
       generated: true,
       timeMinutes: spec.minutes,
-      ...spec.build({ subject, recent, shuffle: (list) => shuffle(list, rng) }),
+      ...built,
     }
   }
 
