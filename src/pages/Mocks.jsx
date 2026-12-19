@@ -5,6 +5,7 @@ import { VAR_CATEGORIES } from '../data/mockBlocks'
 import { generatePaper, PAPER_TARGETS, duration } from '../data/mockGenerator'
 import { subjectDisplayName, levelLabel } from '../data/subjects'
 import { phaseName } from '../data/mockLanguages'
+import { savePaper, saveWork, loadDraft, clearDraft, draftSummary, okToReplace } from '../mockDraft'
 import { mockAvailability, onScreenClassChange } from '../platform'
 import {
   PageHeader,
@@ -30,7 +31,7 @@ const paperTitle = (paper) =>
   } - On-screen examination`
 
 export default function Mocks() {
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const { id: from } = useParams() // set when started from a subject's page
   const asked = from ?? params.get('subject')
@@ -44,6 +45,8 @@ export default function Mocks() {
   const [languagePhase, setLanguagePhase] = useState('capable')
 
   const started = useRef(false)
+  const secondsLeft = useRef(0)
+  const keep = useRef(false) // false once the result is saved or discarded
 
   useEffect(() => onScreenClassChange(setAvailability), [])
 
@@ -56,16 +59,41 @@ export default function Mocks() {
       setSubjects(Array.isArray(s) ? s : [])
       setMathsLevel(l ?? 'standard')
       setLanguagePhase(ph ?? 'capable')
-      // From a subject's page, go straight into a paper.
-      if (from && !started.current && mockAvailability() === 'ok') {
-        started.current = true
-        start(from, l ?? 'standard', ph ?? 'capable')
-      }
+      // On a subject's own mock page, go straight into a paper: a new one if
+      // that was asked for, otherwise the one in progress. "new" then leaves
+      // the address, so a refresh comes back to the same paper.
+      if (!from || started.current || mockAvailability() === 'device') return
+      started.current = true
+      const draft = params.has('new') ? null : loadDraft(from)
+      if (draft) return resume(draft)
+      if (!params.has('new')) return leave()
+      start(from, l ?? 'standard', ph ?? 'capable')
+      setParams({}, { replace: true })
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const leave = () => (from ? navigate(`/subject/${from}?tab=mocks`) : setPhase('pick'))
+  // Save after every change. The clock saves itself each second, below.
+  const saveNow = () => {
+    if (!paper || !keep.current) return
+    saveWork(paper.subject, { answers, marks, phase, secondsLeft: secondsLeft.current })
+  }
+  useEffect(saveNow)
+
+  const leave = () => navigate(from ? `/subject/${from}?tab=mocks` : '/mocks', { replace: true })
+  const forget = () => {
+    keep.current = false
+    clearDraft(paper.subject)
+  }
+
+  function resume(draft) {
+    secondsLeft.current = draft.secondsLeft
+    keep.current = true
+    setPaper(draft.paper)
+    setAnswers(draft.answers ?? {})
+    setMarks(draft.marks ?? {})
+    setPhase(draft.phase)
+  }
 
   // Subjects a paper can be generated for. If the student has not chosen
   // subjects yet, offer every subject that has a block pool.
@@ -124,10 +152,8 @@ export default function Mocks() {
     }
     await setSetting('recentBlocks', nextHistory)
 
-    setPaper(p)
-    setAnswers({})
-    setMarks({})
-    setPhase('sitting')
+    savePaper(p)
+    resume({ paper: p, phase: 'sitting', secondsLeft: p.timeMinutes * 60 })
   }
 
   if (phase === 'sitting' && paper) {
@@ -136,6 +162,11 @@ export default function Mocks() {
         paper={paper}
         answers={answers}
         setAnswers={setAnswers}
+        startAt={secondsLeft.current}
+        onTick={(s) => {
+          secondsLeft.current = s
+          saveNow()
+        }}
         onFinish={() => setPhase('review')}
         onQuit={leave}
       />
@@ -149,7 +180,11 @@ export default function Mocks() {
         answers={answers}
         marks={marks}
         setMarks={setMarks}
-        onDone={leave}
+        onSaved={forget}
+        onDone={() => {
+          forget()
+          leave()
+        }}
       />
     )
   }
@@ -171,6 +206,7 @@ export default function Mocks() {
         <div className="grid gap-4 sm:grid-cols-2">
           {available.map((subject) => {
             const spec = PAPER_TARGETS[subject]
+            const draft = loadDraft(subject)
             return (
               <section key={subject} className="flex flex-col rounded-xl border border-slate-200 bg-white p-5">
                 <h2 className="font-serif text-2xl font-semibold text-slate-900">
@@ -181,9 +217,16 @@ export default function Mocks() {
                   {spec.total} marks, {duration(spec.minutes)}
                 </p>
                 <PaperSplit perCriterion={spec.perCriterion} className="mt-5" />
-                <Button onClick={() => start(subject)} className="mt-5 self-start">
-                  Start a new paper
-                </Button>
+                {draft && <p className="mt-5 text-sm text-slate-700">Unfinished paper: {draftSummary(draft)}</p>}
+                <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                  {draft && <Button onClick={() => navigate(`/subject/${subject}/mock`)}>Continue</Button>}
+                  <Button
+                    variant={draft ? 'secondary' : 'primary'}
+                    onClick={() => okToReplace(draft) && navigate(`/subject/${subject}/mock?new`)}
+                  >
+                    Start a new paper
+                  </Button>
+                </div>
               </section>
             )
           })}
@@ -199,13 +242,18 @@ export default function Mocks() {
 
 /* ---------------- Sitting the paper ---------------- */
 
-function Sitting({ paper, answers, setAnswers, onFinish, onQuit }) {
-  const [secondsLeft, setSecondsLeft] = useState(paper.timeMinutes * 60)
+function Sitting({ paper, answers, setAnswers, startAt, onTick, onFinish, onQuit }) {
+  const [secondsLeft, setSecondsLeft] = useState(startAt)
 
   useEffect(() => {
     const t = setInterval(() => setSecondsLeft((s) => (s > 0 ? s - 1 : 0)), 1000)
     return () => clearInterval(t)
   }, [])
+
+  useEffect(() => {
+    onTick(secondsLeft)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [secondsLeft])
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0')
   const ss = String(secondsLeft % 60).padStart(2, '0')
@@ -224,7 +272,7 @@ function Sitting({ paper, answers, setAnswers, onFinish, onQuit }) {
               {paperTitle(paper)}
             </h1>
             <p className="text-xs text-slate-500">
-              {paperTotalMarks(paper)} marks · {paper.timeMinutes} minutes
+              {paperTotalMarks(paper)} marks, {paper.timeMinutes} minutes. Answers save as you type.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
@@ -234,7 +282,7 @@ function Sitting({ paper, answers, setAnswers, onFinish, onQuit }) {
               {mm}:{ss}
             </span>
             <Button variant="secondary" onClick={onQuit}>
-              Quit
+              Save and exit
             </Button>
             <Button onClick={onFinish}>Finish</Button>
           </div>
@@ -678,7 +726,7 @@ const markSlots = (part) =>
     ? Object.entries(part.split).map(([c, max]) => ({ key: `${part.id}:${c}`, criterion: c, max }))
     : [{ key: part.id, criterion: part.criterion, max: part.marks }]
 
-function Review({ paper, answers, marks, setMarks, onDone }) {
+function Review({ paper, answers, marks, setMarks, onSaved, onDone }) {
   const total = paperTotalMarks(paper)
   const [saved, setSaved] = useState(false)
 
@@ -704,6 +752,7 @@ function Review({ paper, answers, marks, setMarks, onDone }) {
       total,
       date: new Date().toISOString(),
     })
+    onSaved()
     setSaved(true)
   }
 

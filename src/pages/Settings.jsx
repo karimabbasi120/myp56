@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { db, getSetting, setSetting } from '../db'
 import { PageHeader, Card, Button, Chip, inputClass } from '../components/ui'
-import { subjectDisplayName, levelLabel } from '../data/subjects'
+import { clearDraft } from '../mockDraft'
+import { ALL_SUBJECT_IDS, subjectDisplayName, levelLabel } from '../data/subjects'
 
 const YEARS = ['MYP 1', 'MYP 2', 'MYP 3', 'MYP 4', 'MYP 5']
 
@@ -32,10 +33,11 @@ export default function Settings() {
   async function clearAll() {
     if (
       !window.confirm(
-        'Delete ALL your data - journal entries, milestones, ATL logs and SOI drafts? This cannot be undone.',
+        'Delete ALL your data - journal entries, milestones, ATL logs, SOI drafts and unfinished mocks? This cannot be undone.',
       )
     )
       return
+    ALL_SUBJECT_IDS.forEach(clearDraft)
     await Promise.all([
       db.soiDrafts.clear(),
       db.ppEntries.clear(),

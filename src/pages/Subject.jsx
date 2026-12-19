@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { NOTES, blockText } from '../data/notes'
 import { questionsFor, topicsFor } from '../data/quizzes'
@@ -7,8 +7,9 @@ import { PRACTICE_CRITERIA } from '../data/practiceCriteria'
 import { PAPER_TARGETS, duration } from '../data/mockGenerator'
 import { subjectDisplayName, levelLabel } from '../data/subjects'
 import { db, getSetting } from '../db'
+import { loadDraft, draftSummary, okToReplace } from '../mockDraft'
 import SubjectIcon from '../components/SubjectIcon'
-import { EmptyState, formatDate, inputClass, PaperSplit } from '../components/ui'
+import { Button, EmptyState, formatDate, inputClass, PaperSplit } from '../components/ui'
 
 function Block({ b }) {
   switch (b.type) {
@@ -414,6 +415,8 @@ function QuizzesTab({ subject, mathsLevel }) {
 }
 
 function MocksTab({ subject, level }) {
+  const navigate = useNavigate()
+  const draft = loadDraft(subject)
   const spec = PAPER_TARGETS[subject]
   const past = useLiveQuery(
     () => db.mockAttempts.where('subject').equals(subject).reverse().sortBy('date'),
@@ -437,7 +440,16 @@ function MocksTab({ subject, level }) {
           {spec.total} marks, {duration(spec.minutes)}
         </p>
         <PaperSplit perCriterion={spec.perCriterion} className="mt-5" />
-        <Link to={`/subject/${subject}/mock`} className={`${primary} mt-6 inline-block`}>Start a new paper</Link>
+        {draft && <p className="mt-6 text-sm text-slate-700">Unfinished paper: {draftSummary(draft)}</p>}
+        <div className={`${draft ? 'mt-3' : 'mt-6'} flex flex-wrap gap-2`}>
+          {draft && <Link to={`/subject/${subject}/mock`} className={primary}>Continue</Link>}
+          <Button
+            variant={draft ? 'secondary' : 'primary'}
+            onClick={() => okToReplace(draft) && navigate(`/subject/${subject}/mock?new`)}
+          >
+            Start a new paper
+          </Button>
+        </div>
       </div>
       <p className="mt-3 text-xs text-slate-500">
         Each paper is put together from a pool of questions, with a markscheme at the end. These are

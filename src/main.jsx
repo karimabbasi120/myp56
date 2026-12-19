@@ -26,11 +26,11 @@ const router = createHashRouter([
     children: [
       { path: '/', element: <Home /> },
       { path: '/practice', element: <Practice /> },
-      { path: '/mocks', element: <Mocks /> },
+      { path: '/mocks', element: <Mocks key="list" /> },
       { path: '/subject/:id', element: <Subject /> },
       { path: '/subject/:id/notes/:topic', element: <Subject /> },
       { path: '/subject/:id/quiz', element: <Practice /> },
-      { path: '/subject/:id/mock', element: <Mocks /> },
+      { path: '/subject/:id/mock', element: <Mocks key="paper" /> },
       { path: '/cheatsheets', element: <Subject /> },
       { path: '/onboarding', element: <Onboarding /> },
       { path: '/command-terms', element: <CommandTerms /> },
