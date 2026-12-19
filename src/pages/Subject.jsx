@@ -424,7 +424,7 @@ function MocksTab({ subject, level }) {
     return (
       <EmptyState
         title={`No ${subjectDisplayName(subject)} mocks yet`}
-        hint="There are papers for English, French, maths, the sciences, history and geography so far."
+        hint="There are papers for English, French, Spanish, maths, the sciences, history and geography so far."
       />
     )
   }

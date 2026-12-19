@@ -18,6 +18,7 @@ import { buildLanguagePaper } from './mockLanguages'
 // `build` is set for papers made of whole sections instead of blocks.
 export const PAPER_TARGETS = {
   french: { total: 96, minutes: 105, perCriterion: { A: 32, B: 32, D: 32 }, build: buildLanguagePaper, phased: true },
+  spanish: { total: 96, minutes: 105, perCriterion: { A: 32, B: 32, D: 32 }, build: buildLanguagePaper, phased: true },
   english: { total: 80, minutes: 120, perCriterion: { A: 20, B: 20, C: 20, D: 20 }, build: buildEnglishPaper },
   biology: { total: 100, minutes: 120, perCriterion: { A: 25, B: 25, C: 25, D: 25 } },
   chemistry: { total: 100, minutes: 120, perCriterion: { A: 25, B: 25, C: 25, D: 25 } },

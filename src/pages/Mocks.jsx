@@ -165,7 +165,7 @@ export default function Mocks() {
       {available.length === 0 ? (
         <EmptyState
           title="No papers for your subjects yet"
-          hint="Mock papers cover English, French, maths, the sciences, history and geography so far. More subjects are coming."
+          hint="Mock papers cover English, French, Spanish, maths, the sciences, history and geography so far. More subjects are coming."
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -350,7 +350,7 @@ const loadYouTubeApi = () =>
 
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
-function ExamVideo({ id, start = 0, end, title }) {
+function ExamVideo({ id, start = 0, end, lang = 'fr', title }) {
   const host = useRef(null)
   const player = useRef(null)
   const [ready, setReady] = useState(false)
@@ -375,7 +375,7 @@ function ExamVideo({ id, start = 0, end, title }) {
         videoId: id,
         playerVars: {
           controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, cc_load_policy: 0,
-          playsinline: 1, hl: 'fr', start, ...(end && { end }),
+          playsinline: 1, hl: lang, start, ...(end && { end }),
         },
         events: {
           onReady: (e) => {
@@ -403,7 +403,7 @@ function ExamVideo({ id, start = 0, end, title }) {
       player.current?.destroy?.()
       player.current = null
     }
-  }, [id, start, end])
+  }, [id, start, end, lang])
 
   const p = player.current
   const seek = (s) => {
