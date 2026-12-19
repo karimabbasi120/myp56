@@ -161,7 +161,7 @@ export default function Subject() {
   const level = levelLabel(subject, { mathsLevel, languagePhase })
 
   const name = subjectDisplayName(subject)
-  if (!tab) return <Overview subject={subject} mathsLevel={mathsLevel} level={level} />
+  if (!tab) return <Overview subject={subject} mathsLevel={mathsLevel} languagePhase={languagePhase} level={level} />
 
   return (
     <div>
@@ -186,18 +186,18 @@ export default function Subject() {
         </nav>
       </header>
 
-      {section && <Topic key={topic} subject={subject} section={section} />}
+      {section && <Topic key={topic} languagePhase={languagePhase} subject={subject} section={section} />}
       {tab === 'notes' && !section && <NotesTab subject={subject} />}
-      {tab === 'quizzes' && <QuizzesTab subject={subject} mathsLevel={mathsLevel} />}
+      {tab === 'quizzes' && <QuizzesTab subject={subject} mathsLevel={mathsLevel} languagePhase={languagePhase} level={level} />}
       {tab === 'mocks' && <MocksTab subject={subject} level={level} />}
     </div>
   )
 }
 
-function Overview({ subject, mathsLevel, level }) {
+function Overview({ subject, mathsLevel, languagePhase, level }) {
   const lastFor = useLastScores(subject)
   const spec = PAPER_TARGETS[subject]
-  const topics = topicsFor({ subjects: [subject], mathsLevel })
+  const topics = topicsFor({ subjects: [subject], mathsLevel, languagePhase })
   const order = NOTES[subject].map((s) => s.title)
   topics.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name))
 
@@ -210,7 +210,7 @@ function Overview({ subject, mathsLevel, level }) {
 
   const cards = [
     ['notes', 'Notes', `${NOTES[subject].length} topics`, <path key="i" d="M5 4.500h14M5 9.500h14M5 14.500h14M5 19.500h8" />],
-    ['quizzes', 'Quizzes', `${questionsFor({ subjects: [subject], mathsLevel }).length} questions`, <path key="i" d="M4 12.500l5 5L20 6.500" />],
+    ['quizzes', 'Quizzes', `${questionsFor({ subjects: [subject], mathsLevel, languagePhase }).length} questions`, <path key="i" d="M4 12.500l5 5L20 6.500" />],
     ['mocks', 'Mocks', spec ? `${spec.total} marks, ${duration(spec.minutes)}` : 'None yet', <g key="i"><circle cx="12" cy="12" r="8.500" /><path d="M12 7v5l3.500 2" /></g>],
   ]
 
@@ -310,10 +310,10 @@ function NotesTab({ subject }) {
 }
 
 // One topic's notes on a page of their own.
-function Topic({ subject, section }) {
+function Topic({ subject, section, languagePhase }) {
   const all = NOTES[subject]
   const next = all[all.indexOf(section) + 1]
-  const hasQuiz = topicsFor({ subjects: [subject], mathsLevel: 'extended' }).some((t) => t.name === section.title)
+  const hasQuiz = topicsFor({ subjects: [subject], mathsLevel: 'extended', languagePhase }).some((t) => t.name === section.title)
 
   return (
     <article>
@@ -346,10 +346,10 @@ function Topic({ subject, section }) {
   )
 }
 
-function QuizzesTab({ subject, mathsLevel }) {
+function QuizzesTab({ subject, mathsLevel, languagePhase, level }) {
   const lastFor = useLastScores(subject)
-  const total = questionsFor({ subjects: [subject], mathsLevel }).length
-  const topics = topicsFor({ subjects: [subject], mathsLevel })
+  const total = questionsFor({ subjects: [subject], mathsLevel, languagePhase }).length
+  const topics = topicsFor({ subjects: [subject], mathsLevel, languagePhase })
   // Same order as the notes, so students can work down both together.
   const order = NOTES[subject].map((s) => s.title)
   topics.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name))
@@ -359,7 +359,14 @@ function QuizzesTab({ subject, mathsLevel }) {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5">
         <div>
           <h2 className="font-serif text-xl font-semibold text-slate-900">Everything, mixed up</h2>
-          <p className="mt-0.5 text-sm text-slate-600">10 questions, picked from {total}</p>
+          <p className="mt-0.5 text-sm text-slate-600">10 questions, picked from {total}{level && ` at ${level} level`}.
+            {level && (
+              <>
+                {' '}
+                <Link to="/onboarding" className="underline underline-offset-2 hover:text-slate-900">Change level</Link>
+              </>
+            )}
+          </p>
         </div>
         <Link to={`/subject/${subject}/quiz`} className={primary}>Start</Link>
       </div>

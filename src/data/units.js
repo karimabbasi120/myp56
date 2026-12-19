@@ -84,10 +84,11 @@ const LANGUAGE_RULES = [
   ['Travel and culture', ['travel', 'culture']],
   ['Connectives and opinions', ['connective', 'opinion', 'register', 'future plans']],
   ['False friends', ['false']],
+  ['Reading', ['reading']],
   ['Past tenses', ['passé', 'imperfect', 'preterite', 'perfect']],
   ['Present and future', ['present', 'future', 'stem', 'reflexive', 'depuis', 'desde']],
   ['Conditional and subjunctive', ['conditional', 'subjunctive']],
-  ['Pronouns, adjectives and more', ['pronoun', 'adjective', 'comparative', 'article', 'negative', 'preposition', 'infinitive', 'ser and estar', 'por and para', 'gustar']],
+  ['Pronouns, adjectives and more', ['pronoun', 'adjective', 'comparative', 'article', 'negative', 'preposition', 'infinitive', 'ser and estar', 'por and para', 'gustar', 'passive']],
 ]
 RULES.french = LANGUAGE_RULES
 RULES.spanish = LANGUAGE_RULES

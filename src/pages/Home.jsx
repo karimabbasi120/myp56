@@ -38,6 +38,7 @@ export default function Home() {
   const attempts = useLiveQuery(() => db.quizAttempts.orderBy('date').reverse().toArray(), [])
   const subjects = useLiveQuery(() => getSetting('mySubjects', []), [])
   const mathsLevel = useLiveQuery(() => getSetting('mathsLevel', null), [])
+  const languagePhase = useLiveQuery(() => getSetting('languagePhase', null), [])
   const quizCount = attempts?.length ?? 0
   const hasSubjects = subjects?.length > 0
 
@@ -53,7 +54,7 @@ export default function Home() {
   if (subjects === undefined) return null
 
   const shown = hasSubjects ? ALL_SUBJECT_IDS.filter((s) => subjects.includes(s)) : ALL_SUBJECT_IDS
-  const counts = countBySubject(mathsLevel ?? 'standard')
+  const counts = countBySubject(mathsLevel ?? 'standard', languagePhase ?? 'capable')
 
   return (
     <div>

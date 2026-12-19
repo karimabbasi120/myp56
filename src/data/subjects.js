@@ -92,8 +92,10 @@ export const groupNameOf = (id) =>
 
 // A question is available to the student if it carries no level restriction, or
 // if its levels include the level the student is studying. Standard students
-// never see Extended-only content; Extended students see everything.
-export function questionMatchesLevel(question, mathsLevel) {
+// never see Extended-only content; Extended students see everything. French and
+// Spanish questions belong to one level each (Emergent, Capable, Proficient).
+export function questionMatchesLevel(question, mathsLevel, languagePhase) {
+  if (question.phase) return question.phase === (languagePhase ?? 'capable')
   if (question.subject !== 'mathematics') return true
   if (!question.levels) return true
   return question.levels.includes(mathsLevel ?? 'standard')

@@ -8,7 +8,7 @@ import {
   topicsFor,
   countBySubject,
 } from '../data/quizzes'
-import { subjectDisplayName } from '../data/subjects'
+import { subjectDisplayName, levelLabel } from '../data/subjects'
 import { PRACTICE_CRITERIA } from '../data/practiceCriteria'
 import { PageHeader, Button, formatDate } from '../components/ui'
 
@@ -47,11 +47,12 @@ export default function Practice() {
   const [isRetry, setIsRetry] = useState(false)
   const [mySubjects, setMySubjects] = useState([])
   const [mathsLevel, setMathsLevel] = useState('standard')
+  const [languagePhase, setLanguagePhase] = useState('capable')
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const { id: from } = useParams() // set when started from a subject's page
 
-  const counts = useMemo(() => countBySubject(mathsLevel), [mathsLevel])
+  const counts = useMemo(() => countBySubject(mathsLevel, languagePhase), [mathsLevel, languagePhase])
   const attempts = useLiveQuery(
     () => db.quizAttempts.orderBy('date').reverse().limit(5).toArray(),
     [],
@@ -63,9 +64,11 @@ export default function Practice() {
       getSetting('quizSubjects', []),
       getSetting('mySubjects', []),
       getSetting('mathsLevel', 'standard'),
-    ]).then(([last, mine, lvl]) => {
+      getSetting('languagePhase', 'capable'),
+    ]).then(([last, mine, lvl, ph]) => {
       setMySubjects(Array.isArray(mine) ? mine : [])
       setMathsLevel(lvl ?? 'standard')
+      setLanguagePhase(ph ?? 'capable')
       // A quiz on a subject's own page starts straight away. An older link
       // (?subject=biology&topic=Biotechnology) only fills in the choices.
       const linkSubject = from ?? params.get('subject')
@@ -80,6 +83,7 @@ export default function Practice() {
           criterion: linkCriterion,
           topic: linkTopic,
           mathsLevel: lvl ?? 'standard',
+          languagePhase: ph ?? 'capable',
         })
         if (from && matching.length) {
           setQuiz(prepare(matching, 10))
@@ -116,9 +120,9 @@ export default function Practice() {
   const topicOptions = useMemo(
     () =>
       selected.length === 1
-        ? topicsFor({ subjects: selected, criterion, mathsLevel })
+        ? topicsFor({ subjects: selected, criterion, mathsLevel, languagePhase })
         : [],
-    [selected, criterion, mathsLevel],
+    [selected, criterion, mathsLevel, languagePhase],
   )
 
   // Criteria offered are the union of those for the selected subjects.
@@ -137,12 +141,13 @@ export default function Practice() {
     criterion,
     topic,
     mathsLevel,
+    languagePhase,
   }).length
 
   function startQuiz() {
     setSetting('quizSubjects', selected)
     setQuiz(
-      prepare(questionsFor({ subjects: selected, criterion, topic, mathsLevel }), length),
+      prepare(questionsFor({ subjects: selected, criterion, topic, mathsLevel, languagePhase }), length),
     )
     setIsRetry(false)
     setPhase('active')
@@ -208,6 +213,7 @@ export default function Practice() {
           topic={topic}
           setTopic={setTopic}
           mathsLevel={mathsLevel}
+          languagePhase={languagePhase}
         />
       )}
 
@@ -245,6 +251,7 @@ function Setup({
   topic,
   setTopic,
   mathsLevel,
+  languagePhase,
 }) {
   // Show only the subjects the student actually takes, once they've chosen.
   const pool = mySubjects.length
@@ -261,7 +268,7 @@ function Setup({
           {pool.map((s) => (
             <Choice key={s.id} on={selected.includes(s.id)} onClick={() => toggleSubject(s.id)} count={counts[s.id]}>
               {subjectDisplayName(s.id)}
-              {s.id === 'mathematics' && (mathsLevel === 'extended' ? ' Extended' : ' Standard')}
+              {levelLabel(s.id, { mathsLevel, languagePhase }) && ` ${levelLabel(s.id, { mathsLevel, languagePhase })}`}
             </Choice>
           ))}
         </Row>
@@ -551,7 +558,7 @@ function Results({ results, quiz, onRestart, onRetry, doneLabel }) {
                 <p className="text-sm text-slate-500">
                   {subjectDisplayName(a.q.subject)}, {a.q.topic}
                 </p>
-                <p className="mt-1 font-serif text-lg font-semibold leading-snug text-slate-900">{a.q.prompt}</p>
+                <p className="mt-1 font-serif text-lg font-semibold leading-snug whitespace-pre-line text-slate-900">{a.q.prompt}</p>
                 <p className="mt-2 text-[15px] text-rose-700">You said: {a.q.shuffled[a.chosen]}</p>
                 <p className="text-[15px] font-medium text-indigo-700">Answer: {a.q.shuffled[a.q.answerIndex]}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-slate-700">{a.q.explanation}</p>

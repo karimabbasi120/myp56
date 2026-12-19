@@ -23,6 +23,7 @@ import { PHYSICS_BANK_2 } from './bank/physics2'
 import { MATHEMATICS_BANK_2 } from './bank/mathematics2'
 import { HISTORY_BANK_2 } from './bank/history2'
 import { GEOGRAPHY_BANK_2 } from './bank/geography2'
+import { levelled, LEVEL_QUESTIONS } from './langQuiz'
 import { questionMatchesLevel } from './subjects'
 import { unitOf } from './units'
 
@@ -55,7 +56,8 @@ export const subjectGroupName = (subjectId) => {
 export const QUESTIONS = [
   ...SCIENCE_QUESTIONS,
   ...OTHER_QUESTIONS,
-  ...LANGUAGE_QUESTIONS,
+  ...levelled([...LANGUAGE_QUESTIONS, ...FRENCH_BANK, ...SPANISH_BANK]),
+  ...LEVEL_QUESTIONS,
   ...EXPANSION_QUESTIONS,
   ...BIOLOGY_BANK,
   ...CHEMISTRY_BANK,
@@ -64,8 +66,6 @@ export const QUESTIONS = [
   ...HISTORY_BANK,
   ...GEOGRAPHY_BANK,
   ...ENGLISH_BANK,
-  ...FRENCH_BANK,
-  ...SPANISH_BANK,
   ...BIOLOGY_BANK_2,
   ...CHEMISTRY_BANK_2,
   ...PHYSICS_BANK_2,
@@ -75,40 +75,41 @@ export const QUESTIONS = [
 ]
 
 // Filter by subject, optionally by criterion, and always respect the student's
-// Mathematics level so Standard students never see Extended-only content.
+// level in Mathematics and in French or Spanish.
 export function questionsFor({
   subjects = [],
   criterion = null,
   topic = null,
   mathsLevel = 'standard',
+  languagePhase = 'capable',
 } = {}) {
   return QUESTIONS.filter((q) => {
     if (!subjects.includes(q.subject)) return false
     if (criterion && q.criterion !== criterion) return false
     if (topic && unitOf(q) !== topic) return false
-    return questionMatchesLevel(q, mathsLevel)
+    return questionMatchesLevel(q, mathsLevel, languagePhase)
   })
 }
 
-export function questionsForSubjects(subjectIds, mathsLevel = 'standard') {
-  return questionsFor({ subjects: subjectIds, mathsLevel })
+export function questionsForSubjects(subjectIds, mathsLevel = 'standard', languagePhase = 'capable') {
+  return questionsFor({ subjects: subjectIds, mathsLevel, languagePhase })
 }
 
-export function countBySubject(mathsLevel = 'standard') {
+export function countBySubject(mathsLevel = 'standard', languagePhase = 'capable') {
   const counts = {}
   for (const q of QUESTIONS) {
-    if (!questionMatchesLevel(q, mathsLevel)) continue
+    if (!questionMatchesLevel(q, mathsLevel, languagePhase)) continue
     counts[q.subject] = (counts[q.subject] ?? 0) + 1
   }
   return counts
 }
 
 // How many questions exist for one subject + criterion pair.
-export function countByCriterion(subjectId, mathsLevel = 'standard') {
+export function countByCriterion(subjectId, mathsLevel = 'standard', languagePhase = 'capable') {
   const counts = {}
   for (const q of QUESTIONS) {
     if (q.subject !== subjectId) continue
-    if (!questionMatchesLevel(q, mathsLevel)) continue
+    if (!questionMatchesLevel(q, mathsLevel, languagePhase)) continue
     counts[q.criterion] = (counts[q.criterion] ?? 0) + 1
   }
   return counts
@@ -116,9 +117,9 @@ export function countByCriterion(subjectId, mathsLevel = 'standard') {
 
 // Revision units available for the current subject/criterion choice, biggest
 // first, so students can drill one area (e.g. just "Electricity").
-export function topicsFor({ subjects = [], criterion = null, mathsLevel = 'standard' } = {}) {
+export function topicsFor({ subjects = [], criterion = null, mathsLevel = 'standard', languagePhase = 'capable' } = {}) {
   const counts = new Map()
-  for (const q of questionsFor({ subjects, criterion, mathsLevel })) {
+  for (const q of questionsFor({ subjects, criterion, mathsLevel, languagePhase })) {
     const unit = unitOf(q)
     counts.set(unit, (counts.get(unit) ?? 0) + 1)
   }
