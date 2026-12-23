@@ -67,6 +67,31 @@
   --shadow-sm: none;
 }
 
+/* Each subject has a colour of its own. Anything inside [data-subject] swaps the
+   house green for it; right and wrong answers keep their usual colours. */
+[data-subject] {
+  --s: #1f5b3d;
+  --color-indigo-50: color-mix(in oklab, var(--s) 7%, #fffdf8);
+  --color-indigo-100: color-mix(in oklab, var(--s) 16%, #fffdf8);
+  --color-indigo-200: color-mix(in oklab, var(--s) 32%, #fffdf8);
+  --color-indigo-300: color-mix(in oklab, var(--s) 52%, #fffdf8);
+  --color-indigo-400: color-mix(in oklab, var(--s) 74%, #fffdf8);
+  --color-indigo-500: color-mix(in oklab, var(--s) 88%, #fffdf8);
+  --color-indigo-600: var(--s);
+  --color-indigo-700: color-mix(in oklab, var(--s) 88%, #000);
+  --color-indigo-800: color-mix(in oklab, var(--s) 74%, #000);
+  --color-indigo-900: color-mix(in oklab, var(--s) 60%, #000);
+}
+[data-subject="biology"] { --s: #2f7535; }
+[data-subject="chemistry"] { --s: #6843b0; }
+[data-subject="physics"] { --s: #12659c; }
+[data-subject="mathematics"] { --s: #b52f4e; }
+[data-subject="english"] { --s: #8a2f7c; }
+[data-subject="history"] { --s: #85530c; }
+[data-subject="geography"] { --s: #0b6e70; }
+[data-subject="french"] { --s: #2d4eb3; }
+[data-subject="spanish"] { --s: #b1450c; }
+
 h1, h2, h3 {
   text-wrap: balance;
 }

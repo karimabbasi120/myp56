@@ -102,9 +102,9 @@ export default function Home() {
           {shown.map((id) => {
             const last = lastQuiz(id)
             return (
-              <li key={id}>
+              <li key={id} data-subject={id}>
                 <Link to={`/subject/${id}`} className="group flex items-center gap-4 py-4">
-                  <SubjectIcon id={id} className="h-6 w-6 text-slate-500 group-hover:text-indigo-700" />
+                  <SubjectIcon id={id} className="h-6 w-6 text-indigo-600" />
                   <h3 className="flex-1 font-serif text-2xl font-semibold text-slate-900 group-hover:text-indigo-700">
                     {subjectDisplayName(id)}
                   </h3>

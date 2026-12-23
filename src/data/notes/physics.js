@@ -1,8 +1,14 @@
-import { section, p, list, terms, formulas, example, table, watch, tip } from './blocks'
+import { section, p, list, terms, formulas, example, table, watch, tip, brief, flow, tree, chart, fig } from './blocks'
 import { scienceSkills } from './scienceSkills'
 
 export const PHYSICS_NOTES = [
   section('Forces and motion', [
+    brief([
+      'Scalars have size. Vectors have size and direction.',
+      'Balanced forces: no change in motion. Unbalanced forces: acceleration, F = ma.',
+      'Distance-time gradient is speed. Velocity-time gradient is acceleration, and the area is distance.',
+      'Momentum before a collision equals momentum after it.',
+    ]),
     p('Physics marks are often lost on units, not ideas. Write the equation, substitute, then give the answer with its unit.'),
     terms([
       ['Scalar', 'Size only: distance, speed, mass, time, energy.'],
@@ -25,6 +31,7 @@ export const PHYSICS_NOTES = [
     ]),
     example('A car speeds up from 10 m/s to 25 m/s in 3 s. Find its acceleration.', ['a = (v − u) ÷ t', 'a = (25 − 10) ÷ 3 = 15 ÷ 3'], '5 m/s²'),
     example('A 2 kg trolley at 3 m/s hits and sticks to a stationary 1 kg trolley. How fast do they move?', ['Momentum before = 2 × 3 = 6 kg m/s', 'Momentum after = 6 kg m/s (conserved)', 'v = 6 ÷ (2 + 1)'], '2 m/s'),
+    fig('freebody', 'Forces on a car', 'Weight and the normal force cancel out. Thrust is bigger than drag, so the car speeds up.'),
     table(
       ['Newton\'s law', 'In words', 'Example'],
       [
@@ -33,22 +40,40 @@ export const PHYSICS_NOTES = [
         ['Third', 'When A pushes B, B pushes A back with an equal and opposite force', 'A rocket pushes gas down; gas pushes rocket up'],
       ],
     ),
+    chart('Distance-time graph', { x: 'time', y: 'distance', lines: [{ p: [[0, 0], [30, 48], [58, 48], [74, 96]], c: 'main' }], notes: [['steady speed', 12, 40], ['stopped', 44, 56], ['faster:', 72, 70, 'start'], ['steeper line', 72, 60, 'start']] }),
+    chart('Velocity-time graph', { x: 'time', y: 'velocity', lines: [{ p: [[0, 0], [30, 72], [66, 72], [90, 0]], c: 'main', fill: true }], notes: [['speeding up', 2, 62, 'start'], ['steady speed', 48, 81], ['slowing down', 88, 52], ['area = distance', 48, 32]] }),
     list('Motion graphs', [
       'Distance-time: gradient = speed. Flat line = stationary. Curve = accelerating.',
       'Velocity-time: gradient = acceleration. Area under the line = distance travelled.',
     ]),
+    chart('Falling with a parachute', { x: 'time', y: 'speed', lines: [{ p: [[0, 0], [8, 38], [20, 66], [34, 78], [50, 80], [54, 80], [57, 34], [64, 22], [98, 20]], c: 'main' }], notes: [['terminal velocity', 30, 89], ['parachute opens', 58, 72, 'start'], ['new, slower terminal velocity', 78, 10]] }, 'Terminal velocity is reached when air resistance equals weight, so the resultant force is zero.'),
     list('Falling and terminal velocity', [
       'At first, weight is much bigger than air resistance, so the object accelerates.',
       'As speed increases, air resistance increases.',
       'When air resistance equals weight, the resultant force is zero and it falls at a constant speed: terminal velocity.',
       'Opening a parachute increases air resistance, so the skydiver slows to a new, lower terminal velocity.',
     ]),
+    fig('moments', 'Balancing a seesaw', 'Use the distance from the pivot, measured at right angles to the force.'),
+    tree('What makes you stop later?', 'Stopping distance', [
+      ['Thinking distance', ['Tired', 'Alcohol or drugs', 'Phone or other distraction', 'Going faster']],
+      ['Braking distance', ['Wet or icy road', 'Worn tyres or brakes', 'Heavier car', 'Going faster: double the speed, four times the distance']],
+    ]),
     p('Stopping distance = thinking distance + braking distance. Thinking distance increases with speed, tiredness, alcohol and distractions. Braking distance increases with speed, wet or icy roads and worn tyres or brakes.'),
     watch('Mass (kg) and weight (N) are different. Your mass is the same on the Moon; your weight is about a sixth.'),
   ]),
 
   section('Energy', [
+    brief([
+      'Energy is never made or destroyed. It moves between stores.',
+      'Kinetic energy depends on speed squared, so double the speed means four times the energy.',
+      'Efficiency = useful output ÷ total input.',
+      'Wasted energy ends up spread out as heat.',
+    ]),
     p('Energy is never used up. It is transferred from one store to another, and some always ends up spread out as heat in the surroundings.'),
+    tree('Where energy is stored and how it moves', 'Energy', [
+      ['Stores', ['Kinetic: moving', 'Gravitational: lifted up', 'Elastic: stretched', 'Chemical: food, fuel', 'Thermal: hot', 'Nuclear, magnetic, electrostatic']],
+      ['Transfers', ['Mechanically: a force moves something', 'Electrically: a current flows', 'By heating', 'By radiation: light and sound']],
+    ]),
     list('Energy stores', [
       'Kinetic (moving things), gravitational potential (raised objects), elastic (stretched springs), chemical (fuel, food, batteries), thermal (hot objects), nuclear, magnetic and electrostatic.',
       'Energy moves between stores by pathways: mechanical work, electrical work, heating and radiation (light and sound).',
@@ -64,7 +89,9 @@ export const PHYSICS_NOTES = [
     example('A 2 kg ball rolls at 3 m/s. Find its kinetic energy.', ['Eₖ = ½ × 2 × 3²', '= ½ × 2 × 9'], '9 J'),
     example('A motor is supplied 500 J and does 400 J of useful work. Find its efficiency.', ['400 ÷ 500 × 100'], '80%'),
     example('A 1.5 kg book is lifted 2 m. Find the gain in GPE (g = 10 N/kg).', ['Eₚ = 1.5 × 10 × 2'], '30 J'),
+    chart('A roller coaster', { x: 'along the track', y: 'height', lines: [{ p: [[2, 90], [10, 88], [28, 12], [36, 10], [54, 62], [62, 62], [80, 14], [96, 12]], smooth: true, c: 'main' }], notes: [['most GPE', 16, 97], ['most KE', 33, 26], ['some of each', 58, 74]] }, 'The second hill must be lower than the first, because some energy has already been wasted as heat and sound.'),
     p('A falling object turns gravitational potential energy into kinetic energy. Ignoring air resistance, the GPE lost equals the KE gained, so mgh = ½mv².'),
+    fig('sankey', 'Sankey diagram for a lamp'),
     p('In a Sankey diagram, arrow width shows the amount of energy. The input arrow splits into useful and wasted arrows, which must add up to the input.'),
     list('Reducing wasted energy', [
       'Lubrication reduces friction in machines.',
@@ -87,6 +114,13 @@ export const PHYSICS_NOTES = [
   ]),
 
   section('Particle model of matter', [
+    brief([
+      'Solids: fixed pattern. Liquids: touching but moving. Gases: far apart and fast.',
+      'Density = mass ÷ volume.',
+      'Temperature stays the same during melting and boiling.',
+      'Gas pressure comes from particles hitting the walls.',
+    ]),
+    fig('states', 'Solid, liquid and gas'),
     p('The particle model explains density, changes of state, heating and gas pressure with one idea: everything is made of tiny moving particles.'),
     formulas([
       ['Density = mass ÷ volume', 'ρ = m ÷ V (kg/m³ or g/cm³)'],
@@ -105,7 +139,9 @@ export const PHYSICS_NOTES = [
       ['Latent heat of fusion', 'Solid ↔ liquid.'],
       ['Latent heat of vaporisation', 'Liquid ↔ gas.'],
     ]),
+    chart('Heating ice until it is steam', { x: 'time', y: 'temperature', lines: [{ p: [[0, 6], [14, 26], [34, 26], [58, 68], [84, 68], [98, 94]], c: 'red' }], notes: [['ice', 5, 28], ['melting, 0 °C', 25, 18], ['water', 40, 52], ['boiling, 100 °C', 70, 60], ['steam', 89, 90, 'end']] }),
     p('On a heating graph, the flat sections are changes of state. The temperature stays the same because the energy is breaking bonds between particles (increasing potential energy) instead of speeding them up.'),
+    chart('Squash a gas and its pressure rises', { x: 'volume', y: 'pressure', lines: [{ p: [[8, 98], [12, 66], [20, 40], [32, 25], [50, 16], [72, 11], [98, 8]], smooth: true, c: 'main' }], notes: [['half the volume,', 52, 62], ['double the pressure', 52, 52]] }, 'Only true if the temperature stays the same.'),
     list('Gas pressure', [
       'Gas particles hit the walls of the container. Each collision pushes on the wall, and that is pressure.',
       'Heat a gas in a sealed container: particles move faster, hit harder and more often, so pressure rises.',
@@ -117,6 +153,12 @@ export const PHYSICS_NOTES = [
   ]),
 
   section('Electricity and magnetism', [
+    brief([
+      'V = IR and P = IV answer most questions.',
+      'Series: same current, voltage shared. Parallel: same voltage, current shared.',
+      'Ammeters go in series, voltmeters in parallel.',
+      'A current makes a magnetic field. That is how motors and electromagnets work.',
+    ]),
     p('Current is the flow of charge. Potential difference is the push. Resistance is what gets in the way.'),
     formulas([
       ['Charge = current × time', 'Q = It (C, A, s)'],
@@ -130,6 +172,7 @@ export const PHYSICS_NOTES = [
     example('A 3 A current flows through a 4 Ω resistor. Find the p.d.', ['V = IR = 3 × 4'], '12 V'),
     example('A 60 W bulb runs on a 12 V supply. Find the current.', ['I = P ÷ V = 60 ÷ 12'], '5 A'),
     example('A 2 kW heater runs for 3 hours at 0.30 per kWh. Find the cost.', ['Energy = 2 × 3 = 6 kWh', 'Cost = 6 × 0.30'], '1.80'),
+    fig('circuits', 'Series and parallel circuits', 'In a series circuit one broken bulb turns everything off. In parallel the other branch still works, which is why houses are wired this way.'),
     table(
       ['', 'Series', 'Parallel'],
       [
@@ -146,11 +189,15 @@ export const PHYSICS_NOTES = [
       'Diode: lets current flow one way only.',
       'Thermistor: resistance falls as temperature rises. LDR: resistance falls as light increases.',
     ]),
+    chart('Resistor', { x: 'V', y: 'I', cross: [50, 50], lines: [{ p: [[8, 12], [92, 88]], c: 'main' }] }, 'A straight line through zero: resistance is constant.'),
+    chart('Filament lamp', { x: 'V', y: 'I', cross: [50, 50], lines: [{ p: [[6, 14], [22, 20], [38, 32], [50, 50], [62, 68], [78, 80], [94, 86]], smooth: true, c: 'orange' }] }, 'It curves because the lamp heats up, so its resistance rises.'),
+    chart('Diode', { x: 'V', y: 'I', cross: [50, 50], lines: [{ p: [[6, 50], [60, 50], [66, 54], [72, 96]], c: 'purple' }] }, 'Current flows one way only.'),
     list('Mains electricity and safety', [
       'Live wire (brown) carries 230 V (UK) or 220 V (UAE). Neutral (blue) completes the circuit. Earth (green and yellow) is a safety wire.',
       'A fuse melts if the current is too high, cutting off the live wire.',
       'Static electricity: rubbing transfers electrons. The object that gains electrons becomes negative.',
     ]),
+    fig('magnet', 'Field around a bar magnet', 'Arrows go from north to south. Lines close together mean a stronger field.'),
     list('Magnetism', [
       'Like poles repel, unlike poles attract. Field lines go from north to south.',
       'A current in a wire makes a magnetic field. A coil (solenoid) with an iron core makes an electromagnet.',
@@ -158,11 +205,19 @@ export const PHYSICS_NOTES = [
       'Generators: moving a wire in a magnetic field induces a p.d.',
       'Transformers change the voltage of AC. Step-up transformers raise voltage for the National Grid, cutting current and so heat loss in cables.',
     ]),
+    fig('transformer', 'Step-up transformer', 'Transformers only work with alternating current. The National Grid steps the voltage up so that less energy is wasted as heat in the cables.'),
     formulas([['Vp ÷ Vs = Np ÷ Ns', 'Transformer equation (p = primary, s = secondary)']]),
   ]),
 
   section('Waves and light', [
+    brief([
+      'Waves carry energy, not matter.',
+      'Transverse waves vibrate across. Longitudinal waves vibrate along.',
+      'Wave speed = frequency × wavelength.',
+      'Light bends towards the normal when it slows down.',
+    ]),
     p('Waves transfer energy without transferring matter.'),
+    fig('waves', 'Two types of wave', 'In both, the energy moves along but the particles only vibrate on the spot.'),
     terms([
       ['Amplitude', 'Maximum displacement from the rest position.'],
       ['Wavelength (λ)', 'Distance from one crest to the next (m).'],
@@ -176,6 +231,7 @@ export const PHYSICS_NOTES = [
       ['Period = 1 ÷ frequency', 'T = 1 ÷ f'],
     ]),
     example('A wave has a frequency of 50 Hz and a wavelength of 4 m. Find its speed.', ['v = fλ = 50 × 4'], '200 m/s'),
+    fig('spectrum', 'The electromagnetic spectrum', 'From left to right the frequency goes up, and so does the danger to living cells.'),
     table(
       ['EM wave (long λ → short λ)', 'Use', 'Danger'],
       [
@@ -189,6 +245,7 @@ export const PHYSICS_NOTES = [
       ],
     ),
     p('All EM waves travel at the same speed in a vacuum: 3 × 10⁸ m/s. Sound is much slower (about 340 m/s in air) and cannot travel through a vacuum.'),
+    fig('refraction', 'Reflection and refraction', 'Always measure angles from the normal, the dashed line at 90° to the surface.'),
     list('Light', [
       'Reflection: angle of incidence = angle of reflection, measured from the normal.',
       'Refraction: light changes speed and direction when it enters a new material. Going into glass, it slows and bends towards the normal.',
@@ -199,7 +256,14 @@ export const PHYSICS_NOTES = [
   ]),
 
   section('Atoms, radiation and space', [
+    brief([
+      'Alpha is stopped by paper, beta by aluminium, gamma only reduced by thick lead.',
+      'Alpha ionises most, so it is most dangerous inside the body.',
+      'Half-life is the time for half the nuclei to decay.',
+      'Fission splits big nuclei. Fusion joins small ones.',
+    ]),
     p('Some nuclei are unstable and give out radiation to become more stable. This is random: you cannot predict when one nucleus will decay, but you can predict how a large sample behaves.'),
+    fig('penetration', 'What stops each type of radiation'),
     table(
       ['Radiation', 'What it is', 'Stopped by', 'Ionising'],
       [
@@ -215,6 +279,7 @@ export const PHYSICS_NOTES = [
       ['Irradiation', 'Being exposed to radiation from outside. Stops when you move away.'],
       ['Contamination', 'Radioactive material getting on or inside you. Continues until removed.'],
     ]),
+    chart('Half-life', { x: 'time (hours)', y: 'activity (Bq)', lines: [{ p: [[0, 96], [12.5, 67.9], [25, 48], [37.5, 33.9], [50, 24], [75, 12], [98, 6.3]], smooth: true, c: 'main' }], guides: [[0, 48, 25, 48], [25, 48, 25, 0], [0, 24, 50, 24], [50, 24, 50, 0]], notes: [['800 at the start', 24, 94], ['400 after 2 hours', 44, 54], ['200 after 4 hours', 69, 31]] }, 'The activity halves every 2 hours, whatever it starts at.'),
     example('A sample has an activity of 800 Bq and a half-life of 2 hours. What is the activity after 6 hours?', ['6 hours = 3 half-lives', '800 → 400 → 200 → 100'], '100 Bq'),
     list('Nuclear equations', [
       'Alpha decay: mass number goes down by 4, atomic number by 2.',
@@ -230,6 +295,14 @@ export const PHYSICS_NOTES = [
       ],
     ),
     p('Rutherford fired alpha particles at gold foil. Most went straight through, but a few bounced back. This showed atoms are mostly empty space with a tiny, dense, positive nucleus, replacing the "plum pudding" model.'),
+    fig('solar', 'The Solar System (not to scale)'),
+    flow('The life of a star like the Sun', [
+      ['Nebula', 'a cloud of dust and gas pulled together by gravity.'],
+      ['Protostar', 'it gets hot as it is squashed.'],
+      ['Main sequence star', 'fusion pushes out, gravity pulls in, and the star is stable. The Sun is here.'],
+      ['Red giant', 'hydrogen runs out and the star swells.'],
+      ['White dwarf', 'the outer layers drift off and a small hot core is left.'],
+    ], 'Much bigger stars become red supergiants, explode as a supernova, and leave a neutron star or a black hole.'),
     list('Space', [
       'The Solar System: the Sun, eight planets, dwarf planets, moons, asteroids and comets. Gravity keeps planets and satellites in orbit.',
       'Stars form from clouds of dust and gas (nebulae) pulled together by gravity, then shine by nuclear fusion.',

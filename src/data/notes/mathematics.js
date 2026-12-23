@@ -1,7 +1,13 @@
-import { section, p, list, terms, formulas, example, table, watch, tip } from './blocks'
+import { section, p, list, terms, formulas, example, table, watch, tip, brief, flow, tree, cycle, chart, fig } from './blocks'
 
 export const MATHEMATICS_NOTES = [
   section('Number', [
+    brief([
+      'Multiply powers: add them. Divide: subtract. Power of a power: multiply.',
+      'Percentage change is always out of the original.',
+      'To reverse a percentage, divide by the multiplier.',
+      'Bounds are half a unit either side.',
+    ]),
     p('Most of these are quick marks if you know the rules, and expensive to lose if you rush.'),
     formulas([
       ['aᵐ × aⁿ = aᵐ⁺ⁿ', 'Multiply → add the powers'],
@@ -26,10 +32,15 @@ export const MATHEMATICS_NOTES = [
     ]),
     example('After a 20% discount, a jacket costs 64. What was the original price?', ['Multiplier = 0.8', '64 ÷ 0.8'], '80'),
     example('500 is invested at 4% compound interest for 3 years. Find the total.', ['500 × 1.04³', '= 500 × 1.124864'], '562.43 (2 d.p.)'),
+    fig('bounds', '8 cm to the nearest cm'),
     list('Bounds', [
       'A length of 8 cm to the nearest cm lies between 7.5 cm and 8.5 cm.',
       'Biggest possible answer for a + b: upper + upper. For a − b: upper − lower. For a ÷ b: upper ÷ lower.',
     ]),
+    tree('Factor tree for 60', '60', [
+      ['6', ['2 (prime)', '3 (prime)']],
+      ['10', ['2 (prime)', '5 (prime)']],
+    ], 'Collect the primes at the ends: 60 = 2² × 3 × 5.'),
     list('Other bits', [
       'Prime factors: 60 = 2² × 3 × 5. HCF uses shared primes; LCM uses the highest power of each.',
       'Recurring decimals to fractions: x = 0.444..., 10x = 4.444..., so 9x = 4 and x = 4/9.',
@@ -38,6 +49,13 @@ export const MATHEMATICS_NOTES = [
   ]),
 
   section('Algebra and graphs', [
+    brief([
+      'Expand: multiply everything by everything.',
+      'Factorise x² + bx + c: find two numbers that multiply to c and add to b.',
+      'y = mx + c: m is the gradient, c is where it crosses the y-axis.',
+      'Flip the inequality sign when you multiply or divide by a negative.',
+    ]),
+    fig('expand', 'Expanding brackets with a grid'),
     p('Algebra is just arithmetic with letters. Most mistakes are sign errors, so slow down on negatives.'),
     list('Expanding and factorising', [
       '(x + 3)(x − 5) = x² − 5x + 3x − 15 = x² − 2x − 15.',
@@ -49,6 +67,12 @@ export const MATHEMATICS_NOTES = [
       ['Quadratic formula: x = (−b ± √(b² − 4ac)) ÷ 2a', 'For ax² + bx + c = 0'],
       ['Discriminant: b² − 4ac', '> 0: two roots; = 0: one root; < 0: no real roots'],
       ['Completing the square: x² + bx + c = (x + b/2)² − (b/2)² + c', 'Turning point at (−b/2, c − (b/2)²)'],
+    ]),
+    tree('Solving a quadratic', 'ax² + bx + c = 0', [
+      ['Does it factorise?', ['Yes: factorise', 'Set each bracket to 0']],
+      ['Not easily?', ['Use the quadratic formula']],
+      ['Need the turning point?', ['Complete the square']],
+      ['How many answers?', ['b² − 4ac > 0: two', '= 0: one', '< 0: none']],
     ]),
     example('Solve x² − 5x + 6 = 0.', ['Numbers that multiply to 6 and add to −5: −2 and −3', '(x − 2)(x − 3) = 0'], 'x = 2 or x = 3'),
     example('Solve the simultaneous equations 2x + y = 11 and x − y = 1.', ['Add them: 3x = 12, so x = 4', 'Substitute: 4 − y = 1'], 'x = 4, y = 3'),
@@ -64,6 +88,8 @@ export const MATHEMATICS_NOTES = [
       ['Distance = √((x₂ − x₁)² + (y₂ − y₁)²)', 'Pythagoras on a grid'],
       ['Perpendicular lines: m₁ × m₂ = −1', 'Negative reciprocal: 2 → −1/2'],
     ]),
+    chart('Straight line: y = 2x + 1', { x: 'x', y: 'y', cross: [40, 30], lines: [{ p: [[20.5, 6], [66.5, 98]], c: 'main' }], guides: [[48, 61, 63, 61], [63, 61, 63, 91]], dots: [[40, 45]], notes: [['crosses at c = 1', 22, 54], ['along 1', 56, 54], ['up 2', 66, 74, 'start']] }, 'Gradient = up ÷ along = 2.'),
+    chart('Quadratic: y = x² − 5x + 6', { x: 'x', y: 'y', cross: [20, 30], lines: [{ p: [[14, 98], [20, 78], [26, 60], [32, 46], [38, 36], [44, 30], [50, 27], [53, 26], [56, 27], [62, 30], [68, 36], [74, 46], [80, 60], [86, 78], [92, 98]], smooth: true, c: 'red' }], dots: [[44, 30], [62, 30], [20, 78], [53, 26]], notes: [['roots: x = 2 and x = 3', 53, 48], ['turning point', 53, 15], ['c = 6', 30, 80]] }, 'The roots are where y = 0. The turning point is exactly halfway between them.'),
     list('Functions', [
       'f(x) = 3x − 2 means "multiply by 3, subtract 2". f(4) = 10.',
       'Inverse: swap x and y and rearrange. f⁻¹(x) = (x + 2) ÷ 3.',
@@ -78,7 +104,14 @@ export const MATHEMATICS_NOTES = [
   ]),
 
   section('Logarithms', [
+    brief([
+      'A log asks: what power do I need?',
+      'Adding logs multiplies the numbers. Subtracting divides.',
+      'If x is in the power, take logs of both sides.',
+      'You cannot take the log of zero or a negative number.',
+    ]),
     p('Extended only. A logarithm answers the question "what power do I need?". log₂ 8 = 3 because 2³ = 8.'),
+    chart('A log is a power backwards', { x: 'x', y: 'y', cross: [40, 40], lines: [{ p: [[4, 40.8], [20, 42.5], [30, 45], [40, 50], [50, 60], [57, 72.5], [60, 80], [64, 92]], smooth: true, c: 'red', label: ['y = 2ˣ', 67, 88] }, { p: [[40.8, 4], [42.5, 20], [45, 30], [50, 40], [60, 50], [72.5, 57], [80, 60], [98, 65]], smooth: true, c: 'blue', label: ['y = log₂ x', 78, 52] }, { p: [[6, 6], [96, 96]], c: 'grey', dash: true }] }, 'Each graph is the other one reflected in the line y = x.'),
     formulas([
       ['aˣ = b ⇔ logₐ b = x', 'The base stays the base'],
       ['log a + log b = log (ab)', ''],
@@ -95,12 +128,20 @@ export const MATHEMATICS_NOTES = [
   ], { level: 'extended' }),
 
   section('Geometry and trigonometry', [
+    brief([
+      'Quote the angle rule by name when it says "give a reason".',
+      'Right-angled triangle: Pythagoras for sides, SOH CAH TOA with an angle.',
+      'Any other triangle: sine rule or cosine rule.',
+      'If lengths scale by k, areas scale by k² and volumes by k³.',
+    ]),
+    fig('angles', 'Angles to know'),
     p('Learn the angle facts by name, because "give a reason" questions need the exact wording.'),
     list('Angle facts', [
       'Angles on a straight line add to 180°; around a point, 360°; in a triangle, 180°; in a quadrilateral, 360°.',
       'Interior angles of a polygon add to (n − 2) × 180°. Exterior angles add to 360°.',
       'Parallel lines: alternate angles are equal, corresponding angles are equal, co-interior angles add to 180°.',
     ]),
+    fig('circleTheorems', 'Circle theorems'),
     list('Circle theorems', [
       'The angle in a semicircle is 90°.',
       'The angle at the centre is twice the angle at the circumference.',
@@ -108,6 +149,11 @@ export const MATHEMATICS_NOTES = [
       'Opposite angles in a cyclic quadrilateral add to 180°.',
       'A tangent meets a radius at 90°.',
       'Tangents from an external point are equal in length.',
+    ]),
+    fig('trig', 'Labelling a right-angled triangle'),
+    tree('Which rule for a triangle?', 'Is there a right angle?', [
+      ['Yes', ['Two sides known: Pythagoras', 'A side and an angle: SOH CAH TOA']],
+      ['No', ['A side and its opposite angle: sine rule', 'Three sides, or two sides and the angle between: cosine rule']],
     ]),
     formulas([
       ['Pythagoras: a² + b² = c²', 'c is the hypotenuse (longest side)'],
@@ -118,6 +164,7 @@ export const MATHEMATICS_NOTES = [
       ['Circle: C = 2πr, A = πr²', ''],
       ['Arc length = (θ/360) × 2πr; sector area = (θ/360) × πr²', ''],
     ]),
+    fig('solids', 'Volumes'),
     table(
       ['Shape', 'Volume', 'Surface area'],
       [
@@ -129,6 +176,7 @@ export const MATHEMATICS_NOTES = [
       ],
     ),
     example('Find the volume of a cone with radius 3 cm and height 10 cm.', ['V = ⅓ × π × 3² × 10', '= 30π'], '94.2 cm³ (3 s.f.)'),
+    fig('transform', 'Transformations'),
     list('Transformations', [
       'Reflection: give the mirror line (e.g. y = x swaps the coordinates).',
       'Rotation: give the angle, direction and centre. 90° clockwise about the origin: (x, y) → (y, −x).',
@@ -136,6 +184,7 @@ export const MATHEMATICS_NOTES = [
       'Enlargement (dilation): give the scale factor and centre. Negative scale factors put the image on the other side, upside down.',
       'Reflections, rotations and translations give congruent shapes. Enlargements give similar ones.',
     ]),
+    fig('similar', 'Why area scales by k²'),
     list('Congruence and similarity', [
       'Congruent triangle tests: SSS, SAS, ASA, RHS. Not AAA (that only proves similar).',
       'Similar shapes with length scale factor k: areas scale by k², volumes by k³.',
@@ -145,7 +194,14 @@ export const MATHEMATICS_NOTES = [
   ]),
 
   section('Vectors and networks', [
+    brief([
+      'Add vectors by adding the parts.',
+      'Length comes from Pythagoras.',
+      'Dot product of 0 means perpendicular.',
+      'You can cross every edge once only if 0 or 2 points have an odd degree.',
+    ]),
     p('Extended only. Vectors have size and direction; networks are about connections.'),
+    fig('vectors', 'Adding vectors'),
     formulas([
       ['Magnitude of (x, y) = √(x² + y²)', ''],
       ['AB = b − a', 'Vector from A to B'],
@@ -169,10 +225,17 @@ export const MATHEMATICS_NOTES = [
       ['Hamiltonian', 'Visits every vertex exactly once.'],
       ['Weighted network', 'Edges have values like distance, time or cost.'],
     ]),
+    fig('konigsberg', 'The bridges of Königsberg'),
     tip('The "Bridges of Königsberg" problem is a classic example: four land masses all with an odd degree, so no route crosses every bridge once.'),
   ], { level: 'extended' }),
 
   section('Sets and probability', [
+    brief([
+      'All probabilities add up to 1.',
+      'And: multiply. Or: add (if they cannot both happen).',
+      'In a Venn diagram, fill in the middle first.',
+      'Without replacement, the second fractions change.',
+    ]),
     p('Probability is always between 0 (impossible) and 1 (certain). The probabilities of all possible outcomes add up to 1.'),
     terms([
       ['A ∩ B', 'Intersection: in A AND B.'],
@@ -190,12 +253,14 @@ export const MATHEMATICS_NOTES = [
       ['Addition rule: P(A ∪ B) = P(A) + P(B) − P(A ∩ B)', 'Extended'],
       ['Conditional: P(A | B) = P(A ∩ B) ÷ P(B)', 'Extended'],
     ]),
+    fig('venn', 'Venn diagram: football and tennis'),
     example('In a class of 30, 18 play football, 12 play tennis and 5 play both. How many play neither?', ['Football or tennis = 18 + 12 − 5 = 25', '30 − 25'], '5'),
     list('Tree diagrams', [
       'Multiply along the branches; add the end results for "or".',
       'With replacement, the probabilities stay the same on the second set of branches.',
       'Without replacement, the denominator goes down by one, and so does the numerator for the colour already taken.',
     ]),
+    fig('probTree', 'Tree diagram: two balls, no replacement', 'P(one of each) = 6/20 + 6/20 = 12/20 = 3/5.'),
     example('A bag has 3 red and 2 blue balls. Two are taken without replacement. Find P(both red).', ['P(red first) = 3/5', 'P(red second) = 2/4', '3/5 × 2/4 = 6/20'], '3/10'),
     list('Two-way tables and sample spaces', [
       'Two dice give 36 equally likely outcomes. List them in a 6 × 6 grid.',
@@ -205,6 +270,12 @@ export const MATHEMATICS_NOTES = [
   ]),
 
   section('Statistics', [
+    brief([
+      'Mean uses all the data. Median ignores outliers.',
+      'Compare an average AND a spread, in context.',
+      'In a histogram, area shows frequency.',
+      'Correlation does not prove cause.',
+    ]),
     p('Statistics questions reward clear comparisons. When comparing two data sets, always comment on an average AND a measure of spread, in context.'),
     table(
       ['Measure', 'How', 'Good for'],
@@ -221,12 +292,15 @@ export const MATHEMATICS_NOTES = [
       ['Estimated mean from grouped data = Σ(midpoint × frequency) ÷ Σfrequency', 'Only an estimate: you do not know the exact values'],
       ['Frequency density = frequency ÷ class width', 'For histograms with unequal widths'],
     ]),
+    fig('boxplot', 'Reading a box plot'),
+    chart('Cumulative frequency', { x: 'mark', y: 'cumulative frequency', lines: [{ p: [[4, 2], [18, 8], [32, 25], [44, 50], [60, 75], [76, 93], [96, 100]], smooth: true, c: 'main' }], guides: [[0, 50, 44, 50], [44, 50, 44, 0], [0, 25, 32, 25], [32, 25, 32, 0], [0, 75, 60, 75], [60, 75, 60, 0]], notes: [['LQ', 28, 6], ['median', 45, 12, 'start'], ['UQ', 62, 6, 'start']] }, 'Read across from a quarter, half and three quarters of the total, then down.'),
     list('Graphs', [
       'Cumulative frequency: plot at the upper end of each class. Median at n/2, quartiles at n/4 and 3n/4.',
       'Box plot: minimum, lower quartile, median, upper quartile, maximum.',
       'Histogram: the AREA of each bar shows the frequency.',
       'Scatter graph: shows correlation. Draw the line of best fit through the mean point (x̄, ȳ).',
     ]),
+    chart('Positive correlation', { x: 'hours revised', y: 'mark', lines: [{ p: [[6, 16], [94, 90]], c: 'red' }], dots: [[10, 24], [18, 20], [26, 38], [34, 36], [42, 52], [50, 48], [60, 66], [68, 60], [78, 80], [88, 82]] }),
     list('Correlation', [
       'Positive: both increase. Negative: one increases as the other decreases.',
       'Correlation does not mean causation. A third factor might cause both.',
@@ -244,6 +318,12 @@ export const MATHEMATICS_NOTES = [
   ]),
 
   section('Patterns and sequences', [
+    brief([
+      'Make a table, spot the pattern, write a rule.',
+      'Same first difference: linear. Same second difference: quadratic.',
+      'Verify with a new case. Then prove it with algebra.',
+      'Explain why the rule works, not just that it does.',
+    ]),
     p('Criterion B is the investigating task: you find a pattern, describe it as a rule, test it, then justify why it works. Questions get harder as they go, so show working all the way through.'),
     formulas([
       ['Linear (arithmetic) nth term: an + b', 'a = common difference. 5, 8, 11, 14 → 3n + 2'],
@@ -252,6 +332,14 @@ export const MATHEMATICS_NOTES = [
       ['Quadratic nth term: an² + bn + c', 'a = half the second difference'],
     ]),
     example('Find the nth term of 2, 7, 14, 23, 34.', ['First differences: 5, 7, 9, 11', 'Second difference: 2, so a = 1 and the sequence starts n²', 'n²: 1, 4, 9, 16, 25. Subtract: 1, 3, 5, 7, 9 = 2n − 1'], 'n² + 2n − 1'),
+    fig('dotPattern', 'See the rule in the picture', 'The picture is the reason: a rectangle n high and n + 1 wide always has n(n + 1) dots.'),
+    flow('The route to full marks', [
+      ['Try simple cases', 'n = 1, 2, 3, 4 in a table.'],
+      ['Describe the pattern', 'in words.'],
+      ['Write the general rule', 'using n.'],
+      ['Verify', 'with a case you have not used.'],
+      ['Justify or prove', 'why it must always work.'],
+    ]),
     list('What gets the top marks', [
       'Organise your results in a table so the pattern is clear.',
       'Describe the pattern in words, then as a general rule in algebra.',
@@ -263,6 +351,12 @@ export const MATHEMATICS_NOTES = [
   ]),
 
   section('Maths in real life', [
+    brief([
+      'State your assumptions.',
+      'Choose a model, use it, then ask if the answer makes sense.',
+      'Convert units before you calculate.',
+      'Round to suit the situation.',
+    ]),
     p('Criterion D is about applying maths to a real situation: choosing a method, making a model, and judging whether the answer makes sense.'),
     formulas([
       ['Speed = distance ÷ time', 'Convert units: 1 m/s = 3.6 km/h'],
@@ -273,6 +367,8 @@ export const MATHEMATICS_NOTES = [
     ]),
     example('A car travels 150 km in 2 hours 30 minutes. Find its average speed.', ['2 h 30 min = 2.5 hours', '150 ÷ 2.5'], '60 km/h'),
     example('Which is better value: 500 g for 3.20 or 750 g for 4.50?', ['3.20 ÷ 500 = 0.0064 per g', '4.50 ÷ 750 = 0.0060 per g'], '750 g is better value'),
+    cycle('The modelling cycle', ['Real problem', 'Make\nassumptions', 'Choose a model\nand calculate', 'Compare with\nreal life'], 'Improve\nand repeat'),
+    chart('Linear or exponential?', { x: 'time', y: 'amount', lines: [{ p: [[0, 14], [98, 62]], c: 'blue', label: ['linear: adds the same', 20, 38, 'middle'] }, { p: [[0, 8], [24, 12], [44, 20], [62, 36], [76, 58], [88, 86], [92, 97]], smooth: true, c: 'red', label: ['exponential: multiplies', 82, 90, 'end'] }] }),
     list('Modelling', [
       'State your assumptions (e.g. "the car travels at constant speed").',
       'Choose a model that fits: linear, quadratic, exponential.',

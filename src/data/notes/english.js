@@ -1,7 +1,13 @@
-import { section, p, list, terms, table, watch, tip, example } from './blocks'
+import { section, p, list, terms, example, table, watch, tip, brief, flow, tree, chart } from './blocks'
 
 export const ENGLISH_NOTES = [
   section('The exam', [
+    brief([
+      'Three tasks, 80 marks, 20 for each criterion.',
+      'Task 1 is analysis. Tasks 2 and 3 are writing.',
+      'The writing is worth 50 marks, so save time for it.',
+      'Plan for five minutes before each long answer.',
+    ]),
     p('The Language and Literature on-screen exam has three tasks and is worth 80 marks, 20 for each criterion. Knowing the structure helps you plan your time.'),
     table(
       ['Task', 'What you do', 'Criteria', 'Marks'],
@@ -24,7 +30,19 @@ export const ENGLISH_NOTES = [
   ]),
 
   section('Language techniques', [
+    brief([
+      'Name it, quote it, explain the effect.',
+      'The effect is where the marks are.',
+      'Zoom in on one word and say what it suggests.',
+      'Link it to what the writer wants.',
+    ]),
     p('Naming a technique gets very few marks on its own. What matters is the effect: what it makes the reader think, feel or imagine, and why the writer wanted that.'),
+    tree('Families of technique', 'Language techniques', [
+      ['Comparing', ['Simile', 'Metaphor', 'Personification']],
+      ['Sound', ['Alliteration', 'Sibilance', 'Onomatopoeia']],
+      ['Contrast', ['Juxtaposition', 'Oxymoron', 'Irony']],
+      ['Meaning', ['Symbolism', 'Hyperbole', 'Pathetic fallacy']],
+    ]),
     table(
       ['Technique', 'What it is', 'Example'],
       [
@@ -49,6 +67,12 @@ export const ENGLISH_NOTES = [
       'Say what it suggests (its connotations).',
       'Explain the effect on the reader and link it to the writer\'s purpose.',
     ]),
+    flow('From quotation to analysis', [
+      ['Pick one word', '"shuffled"'],
+      ['What does it suggest?', 'slow, tired, feet barely lifting.'],
+      ['What does the reader feel?', 'pity, or worry that he is weak.'],
+      ['Why did the writer want that?', 'to make us care about him before anything happens.'],
+    ]),
     example('Analyse: "The old man shuffled into the room."', ['Pick out "shuffled".', 'It suggests slow, dragging, effortful movement.', 'It makes the reader see him as frail and tired, creating sympathy.'], '"The verb \'shuffled\' suggests a slow, dragging walk, which presents the man as frail and makes the reader pity him."'),
     terms([
       ['Tone', 'The writer\'s attitude: bitter, nostalgic, sarcastic, hopeful, urgent, detached.'],
@@ -60,6 +84,12 @@ export const ENGLISH_NOTES = [
   ]),
 
   section('Narrative and structure', [
+    brief([
+      'Structure is the order in which you find things out.',
+      'Ask why it opens and ends where it does.',
+      'Notice shifts in time, place, focus or mood.',
+      'Who tells the story changes what we trust.',
+    ]),
     p('Structure is about how a text is put together and the order in which information is revealed. It is often the least-answered part of analysis, so it is an easy way to stand out.'),
     terms([
       ['First person', '"I". Intimate, but limited to one view and possibly unreliable.'],
@@ -73,6 +103,7 @@ export const ENGLISH_NOTES = [
       ['Climax', 'The point of greatest tension.'],
       ['Characterisation', 'How a writer builds a character: speech, actions, appearance, and others\' reactions.'],
     ]),
+    chart('The shape of a story', { x: 'time', y: 'tension', lines: [{ p: [[0, 12], [18, 16], [30, 34], [46, 60], [60, 92], [66, 94], [78, 52], [98, 22]], smooth: true, c: 'main' }], notes: [['opening', 8, 26], ['rising action', 26, 58], ['climax', 63, 101], ['falling action', 86, 54], ['ending', 93, 12]] }, 'Many good stories break this on purpose, for example by starting at the climax.'),
     list('Structural features to comment on', [
       'How the text opens and why (setting, character, action, a question).',
       'Shifts in focus: from a wide view to a close detail, from outside to inside.',
@@ -92,6 +123,12 @@ export const ENGLISH_NOTES = [
   ]),
 
   section('Purpose, persuasion and context', [
+    brief([
+      'Always ask: who is it for, and what does it want them to do?',
+      'Ethos is trust, pathos is emotion, logos is logic.',
+      'In images, look at colour, layout, camera angle and faces.',
+      'Use context only when it explains a choice.',
+    ]),
     p('Every text has a purpose (to inform, persuade, entertain, argue, advise, describe) and an audience. Analysis should always come back to these.'),
     table(
       ['Device', 'Effect', 'Example'],
@@ -108,6 +145,11 @@ export const ENGLISH_NOTES = [
         ['Counterargument', 'Shows fairness, then dismisses the other side', 'Some argue... however...'],
       ],
     ),
+    tree('Three ways to persuade', 'Persuasion', [
+      ['Ethos: trust me', ['Expert opinion', 'My experience', 'Calm, fair tone']],
+      ['Pathos: feel this', ['Emotive words', 'A personal story', 'Powerful image']],
+      ['Logos: think about it', ['Statistics', 'Reasons', 'Cause and effect']],
+    ]),
     list('Ethos, pathos, logos', [
       'Ethos: appeal to credibility and trust.',
       'Pathos: appeal to emotion.',
@@ -124,7 +166,19 @@ export const ENGLISH_NOTES = [
   ]),
 
   section('Organising writing', [
+    brief([
+      'One idea per paragraph.',
+      'Point, evidence, analysis, link.',
+      'Keep quotations short and inside your own sentence.',
+      'Compare both texts in the same paragraph.',
+    ]),
     p('Criterion B is about structure: logical organisation, clear paragraphs, smooth links between ideas, and following the conventions of the form. It also covers referencing.'),
+    flow('A PEEL paragraph', [
+      ['Point', 'The writer presents the city as threatening.'],
+      ['Evidence', 'The towers "leaned in" over the street.'],
+      ['Explain', '"Leaned in" makes the buildings seem alive, like people crowding round someone smaller, so the reader feels trapped too.'],
+      ['Link', 'This prepares us for the narrator\'s decision to leave.'],
+    ], 'Notice that the explanation is the longest part.'),
     list('Analytical paragraph (PEEL or PETAL)', [
       'Point: a clear statement answering the question.',
       'Evidence: a short, embedded quotation.',
@@ -159,6 +213,12 @@ export const ENGLISH_NOTES = [
   ]),
 
   section('Grammar and style', [
+    brief([
+      'Check its and it\'s, their and there, could have.',
+      'Mix short and long sentences on purpose.',
+      'Start sentences in different ways.',
+      'Match the register to the audience.',
+    ]),
     p('Criterion D is "using language": accuracy, variety and the right register. It is assessed in both exam tasks, so it affects a big share of your marks.'),
     list('Accuracy checklist', [
       'Its (belonging to it) vs it\'s (it is).',
@@ -195,11 +255,23 @@ export const ENGLISH_NOTES = [
   ]),
 
   section('Creative writing', [
+    brief([
+      'Plan first: hook, build-up, turning point, ending.',
+      'Show it, do not tell it.',
+      'One moment in detail beats a whole adventure.',
+      'Leave five minutes to check.',
+    ]),
     p('Worth 50 marks: the biggest single chunk of the exam. Examiners want writing that engages the reader, is well organised and uses language with control.'),
     list('Before you write (5 minutes)', [
       'Choose the prompt you have the clearest idea for.',
       'Decide your narrator, the key moment, and how it ends.',
       'Plan a simple structure: hook, build-up, turning point, ending.',
+    ]),
+    flow('Telling into showing', [
+      ['Telling', '"Sam was nervous."'],
+      ['Add the body', 'Sam wiped both palms on his jeans.'],
+      ['Add the senses', 'The clock ticked louder than it should have.'],
+      ['Add a detail that means something', 'He had folded the letter so many times it was starting to tear.'],
     ]),
     list('Techniques that lift a piece', [
       'Start in the middle of the action or with a striking detail, not "One day...".',

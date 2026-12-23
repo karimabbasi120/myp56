@@ -1,8 +1,15 @@
-import { section, p, list, terms, formulas, example, table, watch, tip } from './blocks'
+import { section, p, list, terms, formulas, example, table, watch, tip, brief, flow, tree, cycle, chart, fig } from './blocks'
 import { scienceSkills } from './scienceSkills'
 
 export const BIOLOGY_NOTES = [
   section('Cells and transport', [
+    brief([
+      'Animal and plant cells share a nucleus, membrane, cytoplasm, mitochondria and ribosomes.',
+      'Only plant cells have a cell wall, chloroplasts and a large vacuole.',
+      'Diffusion and osmosis are free. Active transport needs energy.',
+      'Small things have a large surface area for their volume.',
+    ]),
+    fig('cellsPair', 'Animal and plant cells'),
     p('Everything alive is made of cells, and most of biology comes back to what goes in and out of them. Learn the organelles, then the three ways substances cross the membrane.'),
     table(
       ['Structure', 'Job', 'Found in'],
@@ -23,6 +30,11 @@ export const BIOLOGY_NOTES = [
       'Prokaryotes have no mitochondria or chloroplasts, but they do have ribosomes, a membrane and a cell wall.',
     ]),
     p('Levels of organisation: cell → tissue → organ → organ system → organism. For example, muscle cells form muscle tissue, which is part of the heart, which is part of the circulatory system.'),
+    tree('Three ways across a membrane', 'Transport', [
+      ['Diffusion', ['High to low concentration', 'No energy', 'Oxygen, carbon dioxide']],
+      ['Osmosis', ['Water only', 'Dilute to concentrated', 'No energy']],
+      ['Active transport', ['Low to high concentration', 'Needs energy from respiration', 'Minerals into roots']],
+    ]),
     terms([
       ['Diffusion', 'Net movement of particles from high to low concentration. Passive (no energy needed).'],
       ['Osmosis', 'Diffusion of water across a partially permeable membrane, from a dilute solution to a more concentrated one.'],
@@ -31,6 +43,7 @@ export const BIOLOGY_NOTES = [
       ['Plasmolysed', 'A plant cell that has lost so much water the membrane pulls away from the wall.'],
       ['Stem cell', 'An unspecialised cell that can divide and become other cell types.'],
     ]),
+    fig('osmosis', 'Osmosis', 'Water moves towards the side with more dissolved sugar, because there is less water there.'),
     list('Examples to quote', [
       'Diffusion: oxygen from the alveoli into the blood; CO₂ into a leaf.',
       'Osmosis: water entering root hair cells from the soil.',
@@ -49,6 +62,12 @@ export const BIOLOGY_NOTES = [
   ]),
 
   section('Nutrition, enzymes and digestion', [
+    brief([
+      'Digestion makes big molecules small enough to absorb.',
+      'Amylase: starch. Protease: protein. Lipase: fats.',
+      'Enzymes have an active site that fits one substrate.',
+      'Too hot or the wrong pH and they are denatured for good.',
+    ]),
     p('Digestion breaks big insoluble molecules into small soluble ones that can be absorbed into the blood. Enzymes do this, so this topic is really a topic about enzymes.'),
     table(
       ['Nutrient', 'Used for', 'Good sources'],
@@ -70,6 +89,13 @@ export const BIOLOGY_NOTES = [
         ['Lipase', 'Lipids', 'Fatty acids + glycerol', 'Pancreas'],
       ],
     ),
+    flow('Where food goes', [
+      ['Mouth', 'teeth chop it and amylase starts on starch.'],
+      ['Stomach', 'acid kills microbes and pepsin digests protein.'],
+      ['Small intestine', 'bile and enzymes finish the job. Villi absorb the food.'],
+      ['Large intestine', 'water is absorbed.'],
+      ['Rectum and anus', 'store and pass out what is left.'],
+    ]),
     list('The journey through the gut', [
       'Mouth: teeth break food up, amylase starts digesting starch.',
       'Stomach: hydrochloric acid kills microbes and gives pepsin the acidic pH it needs. Muscles churn the food.',
@@ -78,12 +104,14 @@ export const BIOLOGY_NOTES = [
       'Large intestine: water is absorbed. What is left leaves as faeces.',
     ]),
     p('Villi are adapted for absorption: a huge surface area (plus microvilli), walls one cell thick, and a dense network of capillaries that carries absorbed food away to keep the concentration gradient steep.'),
+    fig('lockkey', 'Lock and key'),
     list('How enzymes work', [
       'Enzymes are biological catalysts: proteins that speed up reactions without being used up.',
       'Each has an active site with a specific shape. Only one substrate fits (the lock-and-key model).',
       'Temperature: activity rises up to the optimum (about 37 °C for human enzymes), then drops fast as the enzyme denatures. The active site changes shape and the substrate no longer fits.',
       'pH: each enzyme has its own optimum. Pepsin works best at pH 2, most others near pH 7 to 8.',
     ]),
+    chart('Enzymes and temperature', { x: 'temperature (°C)', y: 'rate', lines: [{ p: [[2, 6], [20, 18], [36, 42], [50, 76], [58, 90], [65, 84], [72, 40], [80, 6], [88, 2]], smooth: true, c: 'red' }], guides: [[59, 90, 59, 0]], notes: [['more collisions', 24, 44], ['optimum, about 37', 52, 98], ['denatured', 88, 40]] }, 'The curve climbs slowly, then drops fast. The optimum shown is for enzymes in the human body.'),
     table(
       ['Food test', 'Reagent', 'Positive result'],
       [
@@ -100,6 +128,12 @@ export const BIOLOGY_NOTES = [
   ]),
 
   section('Transport and gas exchange', [
+    brief([
+      'Alveoli have thin walls, a huge area and a good blood supply.',
+      'The right side of the heart pumps to the lungs, the left side to the body.',
+      'Arteries carry blood away, veins bring it back, capillaries exchange.',
+      'Xylem moves water up. Phloem moves sugar both ways.',
+    ]),
     p('Large animals and plants need transport systems because diffusion alone is too slow over long distances. In humans that means the lungs, heart, blood and blood vessels. In plants it means xylem and phloem.'),
     list('Breathing in (inhalation)', [
       'Intercostal muscles contract, lifting the ribs up and out.',
@@ -107,6 +141,7 @@ export const BIOLOGY_NOTES = [
       'Volume of the chest increases, so pressure falls below air pressure.',
       'Air rushes in. Breathing out is the reverse, with muscles relaxing.',
     ]),
+    fig('alveolus', 'Gas exchange in an alveolus', 'Oxygen diffuses into the blood and carbon dioxide diffuses out, each from high to low concentration.'),
     p('Air path: nose/mouth → trachea → bronchi → bronchioles → alveoli. Alveoli are adapted with a huge surface area, walls one cell thick, a moist lining and a rich blood supply. Breathing and blood flow keep the concentration gradient steep.'),
     p('Smoking damages this system. Tar damages cilia (so mucus builds up and causes infections) and breaks down alveoli walls (emphysema), reducing the surface area. Carbon monoxide binds to haemoglobin, so blood carries less oxygen. Smoking also causes lung cancer and heart disease.'),
     list('The heart', [
@@ -116,6 +151,8 @@ export const BIOLOGY_NOTES = [
       'Valves stop blood flowing backwards.',
       'Double circulation: blood goes through the heart twice per full circuit (body → heart → lungs → heart → body). This keeps pressure high for the body.',
     ]),
+    fig('heart', 'The heart'),
+    fig('vessels', 'Three blood vessels, cut across'),
     table(
       ['Vessel', 'Carries blood', 'Structure'],
       [
@@ -130,6 +167,7 @@ export const BIOLOGY_NOTES = [
       ['Platelets', 'Cell fragments that help blood clot.'],
       ['Plasma', 'Liquid that carries dissolved food, CO₂, urea, hormones and heat.'],
     ]),
+    fig('plant', 'Transport in a plant'),
     list('Plants', [
       'Xylem: dead, hollow tubes that carry water and minerals up from the roots. One way only.',
       'Phloem: living cells that carry dissolved sugars around the plant, up or down. This is translocation.',
@@ -140,6 +178,12 @@ export const BIOLOGY_NOTES = [
   ]),
 
   section('Respiration and photosynthesis', [
+    brief([
+      'Photosynthesis takes in energy from light and makes glucose.',
+      'Respiration releases the energy from glucose in every living cell.',
+      'Light, carbon dioxide and temperature can each limit photosynthesis.',
+      'Without oxygen: lactic acid in animals, ethanol and carbon dioxide in yeast.',
+    ]),
     p('These two reactions are almost mirror images. Photosynthesis stores energy in glucose. Respiration releases it. Both come up in nearly every biology paper.'),
     formulas([
       ['Photosynthesis: carbon dioxide + water → glucose + oxygen', '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (needs light and chlorophyll)'],
@@ -147,6 +191,7 @@ export const BIOLOGY_NOTES = [
       ['Anaerobic, animals: glucose → lactic acid', 'In muscles when oxygen runs short'],
       ['Anaerobic, yeast and plants: glucose → ethanol + carbon dioxide', 'Fermentation, used for bread and alcohol'],
     ]),
+    fig('leaf', 'Inside a leaf', 'A leaf is thin and wide, so light gets in and gases do not have far to go.'),
     list('Photosynthesis', [
       'Happens in chloroplasts. Chlorophyll absorbs light.',
       'It is endothermic: energy is taken in from light.',
@@ -154,6 +199,7 @@ export const BIOLOGY_NOTES = [
       'On a graph, a flat section means something other than the factor on the x-axis is now limiting.',
       'Glucose is used for respiration, stored as starch, made into cellulose for cell walls, or combined with nitrates to make proteins.',
     ]),
+    chart('Limiting factors', { x: 'light intensity', y: 'rate of photosynthesis', lines: [{ p: [[0, 0], [16, 30], [28, 44], [42, 50], [98, 50]], smooth: true, c: 'main', label: ['low CO₂', 72, 42] }, { p: [[0, 0], [16, 34], [32, 64], [48, 80], [66, 86], [98, 86]], smooth: true, c: 'orange', label: ['high CO₂', 70, 94] }], notes: [['light is limiting', 24, 12, 'start'], ]}, 'Where the line is rising, light is the limit. Where it is flat, something else is, such as carbon dioxide or temperature.'),
     list('Respiration', [
       'Happens all the time in every living cell, plants included, day and night.',
       'Releases energy for muscle contraction, building molecules, active transport and keeping warm.',
@@ -174,6 +220,12 @@ export const BIOLOGY_NOTES = [
   ]),
 
   section('Coordination and control', [
+    brief([
+      'Nerves are fast and short. Hormones are slow and long-lasting.',
+      'Reflexes skip the thinking part of the brain, so they are quick.',
+      'Insulin lowers blood glucose. Glucagon raises it.',
+      'Negative feedback brings the body back to normal.',
+    ]),
     p('Your body responds to changes using two systems: nerves (fast, short-lived) and hormones (slower, longer-lasting). Homeostasis uses both to keep conditions inside you steady.'),
     list('The nervous system', [
       'Central nervous system (CNS) = brain + spinal cord.',
@@ -181,6 +233,7 @@ export const BIOLOGY_NOTES = [
       'Sensory neurones carry impulses to the CNS. Motor neurones carry them to effectors (muscles or glands).',
       'Neurones meet at synapses. A chemical diffuses across the gap to pass the signal on.',
     ]),
+    fig('reflex', 'A reflex arc'),
     p('Reflex arc: stimulus → receptor → sensory neurone → relay neurone (spinal cord) → motor neurone → effector → response. It skips the conscious part of the brain, so it is fast and automatic, like pulling your hand off something hot.'),
     terms([
       ['Retina', 'Light-sensitive layer at the back of the eye (rods and cones).'],
@@ -208,6 +261,7 @@ export const BIOLOGY_NOTES = [
       ],
     ),
     p('Type 1 diabetes: the pancreas makes little or no insulin, treated with insulin injections. Type 2: cells stop responding properly to insulin, linked to obesity and treated with diet, exercise and medication.'),
+    cycle('Controlling blood glucose', ['You eat:\nglucose rises', 'Pancreas releases\ninsulin', 'Liver stores it\nas glycogen', 'Glucose falls\nto normal'], 'Negative\nfeedback', 'If glucose falls too low, the pancreas releases glucagon and the liver turns glycogen back into glucose.'),
     list('Homeostasis', [
       'Keeps temperature, blood glucose and water levels steady so enzymes and cells work properly.',
       'Uses negative feedback: if something goes up, the body brings it down, and vice versa.',
@@ -219,6 +273,12 @@ export const BIOLOGY_NOTES = [
   ]),
 
   section('Immunity and disease', [
+    brief([
+      'Pathogens are viruses, bacteria, fungi or protists.',
+      'Skin and acid keep them out. White blood cells deal with the rest.',
+      'Antibodies fit one antigen only. Memory cells make the next response faster.',
+      'Antibiotics kill bacteria, never viruses.',
+    ]),
     p('Communicable diseases are caused by pathogens and can spread. Non-communicable diseases (heart disease, most cancers, type 2 diabetes) cannot be caught.'),
     table(
       ['Pathogen', 'Example disease', 'Notes'],
@@ -229,12 +289,18 @@ export const BIOLOGY_NOTES = [
         ['Protist', 'Malaria', 'Spread by mosquitoes (a vector).'],
       ],
     ),
+    tree('Three lines of defence', 'Your body', [
+      ['1. Keep them out', ['Skin', 'Mucus and cilia', 'Stomach acid', 'Tears']],
+      ['2. Attack anything', ['Phagocytes swallow and digest pathogens']],
+      ['3. Attack that one', ['Lymphocytes make antibodies', 'Memory cells stay behind']],
+    ]),
     p('Diseases spread through the air (coughs and sneezes), water, food, direct contact, body fluids and vectors like mosquitoes. Washing hands, vaccination, clean water and controlling vectors all reduce spread.'),
     list('Three lines of defence', [
       'First line, barriers: skin, mucus and cilia in the airways (physical), and stomach acid and enzymes in tears (chemical).',
       'Second line, non-specific: phagocytes engulf and digest any pathogen.',
       'Third line, specific: lymphocytes recognise antigens on a particular pathogen. B cells make antibodies that fit it, and some become memory cells.',
     ]),
+    chart('Why vaccines work', { x: 'time', y: 'antibodies in blood', lines: [{ p: [[0, 3], [12, 4], [22, 26], [30, 32], [42, 18], [54, 12], [60, 14], [66, 62], [74, 92], [84, 82], [98, 66]], smooth: true, c: 'main' }], guides: [[10, 0, 10, 90], [58, 0, 58, 90]], notes: [['vaccine', 10, 96], ['real infection', 52, 96], ['slow, small', 28, 44], ['fast, large', 90, 95]] }, 'Memory cells from the vaccine make the second response quicker and bigger, so you do not get ill.'),
     terms([
       ['Antigen', 'A molecule on the surface of a pathogen that the immune system recognises.'],
       ['Antibody', 'A protein made by B lymphocytes that fits one specific antigen.'],
@@ -258,11 +324,24 @@ export const BIOLOGY_NOTES = [
       'Clinical trials: small groups of healthy volunteers first, then patients, then large trials.',
       'Double-blind trials with a placebo group: neither patients nor doctors know who gets the real drug, so expectations cannot bias the results.',
     ]),
+    flow('How bacteria become resistant', [
+      ['Random mutation', 'makes one bacterium resistant.'],
+      ['An antibiotic is used', 'and kills all the others.'],
+      ['The resistant one survives', 'with no competition.'],
+      ['It multiplies', 'and soon most of them are resistant.'],
+    ]),
     p('Antibiotic resistance: random mutations make some bacteria resistant. When antibiotics kill the rest, the resistant ones survive and multiply. Overuse and not finishing courses make this worse. MRSA is the classic example.'),
     watch('Vaccines do not contain antibodies. They make your body produce its own.'),
   ]),
 
   section('Genetics, evolution and reproduction', [
+    brief([
+      'DNA is a double helix. A gene is a section that codes for a protein.',
+      'Dominant alleles show with one copy. Recessive ones need two.',
+      'Mitosis makes 2 identical cells. Meiosis makes 4 different sex cells.',
+      'Natural selection: the best adapted survive, breed and pass on their alleles.',
+    ]),
+    fig('dna', 'The structure of DNA'),
     p('This topic links small (DNA) to big (how species change over millions of years).'),
     list('DNA', [
       'DNA is a double helix made of two strands joined by base pairs: A with T, C with G.',
@@ -278,7 +357,9 @@ export const BIOLOGY_NOTES = [
       ['Genotype', 'The alleles an organism has.'],
       ['Phenotype', 'The characteristic you can see.'],
     ]),
+    fig('punnett', 'Punnett square: Bb × Bb', 'Real eye colour involves many genes. Exams use a single gene to keep it simple.'),
     example('Two parents are both Bb (B = brown eyes, dominant). What are the chances of a blue-eyed child?', ['Gametes from each parent: B or b', 'Punnett square gives BB, Bb, Bb, bb', 'Only bb shows the recessive blue eyes'], '1 in 4, so 25% (ratio 3 brown : 1 blue)'),
+    fig('division', 'Mitosis and meiosis'),
     table(
       ['', 'Mitosis', 'Meiosis'],
       [
@@ -295,6 +376,13 @@ export const BIOLOGY_NOTES = [
         ['Advantage', 'Fast, no mate needed', 'Variation helps survival when things change'],
       ],
     ),
+    flow('Natural selection', [
+      ['Variation', 'some individuals are different because of mutations.'],
+      ['Competition', 'there is not enough food, space or mates for all.'],
+      ['Survival', 'the best adapted are more likely to live.'],
+      ['Reproduction', 'they pass on the useful alleles.'],
+      ['Over many generations', 'that allele becomes common.'],
+    ]),
     list('Natural selection', [
       'Individuals in a population vary, partly because of mutations.',
       'There is competition for food, mates and space.',
@@ -303,11 +391,24 @@ export const BIOLOGY_NOTES = [
       'Over many generations, this is evolution. If populations are isolated and become too different to breed, a new species forms (speciation).',
     ]),
     p('Evidence for evolution includes fossils, antibiotic resistance in bacteria and similarities in DNA. Extinction happens when a species cannot adapt fast enough to new predators, diseases, competition or environmental change.'),
+    tree('Classifying living things', 'Five kingdoms', [
+      ['Animals', ['Eat others', 'No cell wall']],
+      ['Plants', ['Photosynthesise', 'Cellulose wall']],
+      ['Fungi', ['Feed on dead things', 'Chitin wall']],
+      ['Protists', ['Mostly one cell', 'Has a nucleus']],
+      ['Prokaryotes', ['Bacteria', 'No nucleus']],
+    ]),
     p('Classification groups living things. The five kingdoms are animals, plants, fungi, protists and prokaryotes. All living things share the MRS GREN features: Movement, Respiration, Sensitivity, Growth, Reproduction, Excretion, Nutrition.'),
     watch('Organisms do not "choose" or "try" to adapt. Variation already exists and the environment selects.'),
   ]),
 
   section('Ecology and human impact', [
+    brief([
+      'Producers make food. Consumers eat it. Decomposers recycle it.',
+      'Only about 10% of energy passes to each level.',
+      'Photosynthesis takes carbon out of the air. Respiration and burning put it back.',
+      'More biodiversity makes an ecosystem more stable.',
+    ]),
     p('Ecology is about how organisms interact with each other and their environment, and how humans are changing that balance.'),
     terms([
       ['Habitat', 'The place an organism lives.'],
@@ -327,11 +428,14 @@ export const BIOLOGY_NOTES = [
       ],
     ),
     p('Competition within a species is intraspecific; between different species it is interspecific. In predator-prey cycles, the predator population rises after the prey population, then falls after it.'),
+    fig('energyPyramid', 'Energy in a food chain'),
+    chart('Predators and prey', { x: 'time', y: 'population', lines: [{ p: [[0, 40], [12, 82], [24, 46], [36, 34], [50, 84], [62, 46], [74, 36], [88, 84], [98, 52]], smooth: true, c: 'green', label: ['prey', 14, 90] }, { p: [[0, 18], [12, 26], [22, 50], [34, 28], [48, 24], [60, 52], [72, 28], [86, 26], [98, 50]], smooth: true, c: 'red', label: ['predator', 24, 12] }] }, 'The predator line follows the prey line, a little later and a little lower.'),
     list('Energy and food chains', [
       'Producers (plants) make food by photosynthesis. Then come primary, secondary and tertiary consumers.',
       'Only about 10% of energy passes to the next trophic level. The rest is lost as heat from respiration, in waste and in parts that are not eaten.',
       'This is why food chains rarely have more than five links, and why pyramids of biomass get narrower at the top.',
     ]),
+    fig('carbonCycle', 'The carbon cycle'),
     list('Cycles', [
       'Carbon cycle: photosynthesis removes CO₂; respiration, decomposition and combustion return it.',
       'Nitrogen cycle: bacteria in soil and root nodules fix nitrogen into nitrates; decomposers turn waste into ammonia; denitrifying bacteria return nitrogen to the air.',
@@ -352,7 +456,14 @@ export const BIOLOGY_NOTES = [
   ]),
 
   section('Biotechnology', [
+    brief([
+      'Genetic modification moves a gene from one organism to another.',
+      'Bacteria with the human insulin gene make insulin for people with diabetes.',
+      'Clones are genetically identical.',
+      'Every use needs a balanced argument: who gains, who is at risk?',
+    ]),
     p('Biotechnology uses living things or their parts to make products or solve problems. It is a favourite for Criterion D questions because it raises so many ethical arguments.'),
+    fig('gm', 'Making human insulin'),
     list('Genetic modification (GM): how human insulin is made', [
       'Cut the insulin gene out of human DNA using restriction enzymes.',
       'Cut open a bacterial plasmid with the same enzyme.',
@@ -368,6 +479,12 @@ export const BIOLOGY_NOTES = [
         ['Herbicide resistance', 'Crops sprayed without being killed', 'More weedkiller use, resistant weeds'],
       ],
     ),
+    flow('Cloning Dolly the sheep', [
+      ['Take an egg cell', 'and remove its nucleus.'],
+      ['Take a body cell', 'from the sheep you want to copy.'],
+      ['Put its nucleus into the egg', 'and give a small electric shock so it divides.'],
+      ['Put the embryo into a third sheep', 'who gives birth to the clone.'],
+    ]),
     list('Cloning', [
       'Plant cuttings and tissue culture: cheap, quick, identical plants.',
       'Adult cell cloning (Dolly the sheep, 1996): take the nucleus from a body cell, put it into an egg cell with its nucleus removed, give an electric shock to start division, implant the embryo into a surrogate.',

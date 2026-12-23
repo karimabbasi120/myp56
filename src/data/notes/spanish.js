@@ -1,7 +1,13 @@
-import { section, p, list, table, watch, tip, formulas } from './blocks'
+import { section, p, list, formulas, table, watch, tip, brief, flow, tree } from './blocks'
 
 export const SPANISH_NOTES = [
   section('The exam', [
+    brief([
+      'Four skills: listening, reading, speaking and writing.',
+      'Use three tenses, opinions and reasons in everything you write.',
+      'Watch for negatives and changes of mind.',
+      'Match tú or usted to the person.',
+    ]),
     p('Language acquisition is assessed in all four skills. Three are in the on-screen exam and speaking is done in school.'),
     table(
       ['Criterion', 'Skill', 'Marks', 'Where'],
@@ -24,6 +30,18 @@ export const SPANISH_NOTES = [
   ]),
 
   section('Present and future', [
+    brief([
+      'Remove -ar, -er or -ir and add the ending.',
+      'Learn ser, estar, ir and tener by heart.',
+      'Near future: voy a comer. Simple future: comeré.',
+      'Desde hace + present means "have been doing".',
+    ]),
+    tree('Which tense do I need?', 'When does it happen?', [
+      ['Before now', ['Finished: preterite', 'Description or habit: imperfect', 'Have done: perfect']],
+      ['Now', ['Present', 'Como']],
+      ['Later', ['Going to: ir a + infinitive', 'Will: simple future']],
+      ['Only if', ['Would: conditional']],
+    ]),
     table(
       ['', '-ar (hablar)', '-er (comer)', '-ir (vivir)'],
       [
@@ -60,6 +78,12 @@ export const SPANISH_NOTES = [
   ]),
 
   section('Past tenses', [
+    brief([
+      'Preterite: one finished action.',
+      'Imperfect: how things were, or used to be.',
+      'Perfect: he comido, I have eaten.',
+      'Fui means both "I went" and "I was".',
+    ]),
     p('Spanish has two main past tenses: the preterite for completed actions and the imperfect for descriptions and habits. There is also the perfect tense.'),
     table(
       ['', '-ar (hablar)', '-er/-ir (comer)'],
@@ -92,10 +116,24 @@ export const SPANISH_NOTES = [
         ['', 'Habits: "Cuando era pequeño, jugaba al fútbol."'],
       ],
     ),
+    flow('Both past tenses in one sentence', [
+      ['Set the scene', 'Estaba viendo la tele (imperfect: it was going on)'],
+      ['Something happens', 'cuando sonó el teléfono (preterite: it happened once).'],
+    ]),
     tip('"Estaba viendo la tele cuando mi hermano llegó" uses both tenses in one sentence. Examiners like it.'),
   ]),
 
   section('Conditional and subjunctive', [
+    brief([
+      'Conditional means would: me gustaría, sería.',
+      'Subjunctive: take the yo form and swap the vowel.',
+      'Quiero que, es importante que and para que need the subjunctive.',
+      'One correct subjunctive can lift your writing.',
+    ]),
+    tree('If sentences', 'Si...', [
+      ['Likely', ['Si + present, future', 'Si llueve, me quedaré en casa']],
+      ['Imagined', ['Si + imperfect subjunctive, conditional', 'Si fuera rico, viajaría']],
+    ]),
     formulas([
       ['Conditional: infinitive (or irregular future stem) + -ía endings', 'Me gustaría, sería, tendría, podría'],
       ['Si + imperfect subjunctive, conditional', 'Si tuviera dinero, viajaría por el mundo.'],
@@ -131,6 +169,16 @@ export const SPANISH_NOTES = [
   ]),
 
   section('Pronouns, adjectives and more', [
+    brief([
+      'Ser: what something is. Estar: how or where it is.',
+      'Por: cause or exchange. Para: purpose or destination.',
+      'Me gusta + one thing. Me gustan + several.',
+      'Adjectives agree with the noun.',
+    ]),
+    tree('Ser or estar?', 'To be', [
+      ['Ser', ['Identity: soy estudiante', 'Origin: es de Perú', 'Personality: es amable', 'Time: son las dos']],
+      ['Estar', ['Place: está en Madrid', 'Feelings: estoy triste', 'State: está abierto', 'Right now: estoy leyendo']],
+    ]),
     list('Ser vs estar', [
       'Ser: permanent things like identity, nationality, personality, time. Soy alto. Es médico.',
       'Estar: location, temporary states, feelings. Estoy cansado. Madrid está en España.',
@@ -162,6 +210,17 @@ export const SPANISH_NOTES = [
   ]),
 
   section('Connectives and opinions', [
+    brief([
+      'Opinion + reason + contrast makes a strong sentence.',
+      'Swap pero for sin embargo to sound more formal.',
+      'Learn one opening and one ending for a formal letter.',
+    ]),
+    flow('Build a better sentence', [
+      ['Opinion', 'En mi opinión, el deporte es importante'],
+      ['Reason', 'porque es bueno para la salud;'],
+      ['Contrast', 'sin embargo, no siempre tengo tiempo'],
+      ['Result', 'así que entreno los fines de semana.'],
+    ]),
     table(
       ['Use', 'Spanish'],
       [
@@ -186,6 +245,11 @@ export const SPANISH_NOTES = [
   ]),
 
   section('People and relationships', [
+    brief([
+      'Me llevo bien con... : I get on well with...',
+      'Discuto con... : I argue with...',
+      'Always say why: porque es testarudo.',
+    ]),
     table(
       ['Spanish', 'English'],
       [
@@ -204,6 +268,11 @@ export const SPANISH_NOTES = [
   ]),
 
   section('School and work', [
+    brief([
+      'Mi asignatura preferida es... porque...',
+      'En el futuro me gustaría ser...',
+      'Hice unas prácticas en... gives you an easy past tense.',
+    ]),
     table(
       ['Spanish', 'English'],
       [
@@ -223,6 +292,11 @@ export const SPANISH_NOTES = [
   ]),
 
   section('Health and lifestyle', [
+    brief([
+      'Me duele la cabeza: I have a headache.',
+      'Hay que comer bien: one must eat well.',
+      'Debería dormir más: I should sleep more.',
+    ]),
     table(
       ['Spanish', 'English'],
       [
@@ -240,6 +314,11 @@ export const SPANISH_NOTES = [
   ]),
 
   section('Technology and media', [
+    brief([
+      'Paso demasiado tiempo con el móvil.',
+      'Una ventaja es que... Una desventaja es que...',
+      'Give one good side and one risk in every answer.',
+    ]),
     table(
       ['Spanish', 'English'],
       [
@@ -257,6 +336,16 @@ export const SPANISH_NOTES = [
   ]),
 
   section('Global issues and environment', [
+    brief([
+      'Es importante que protejamos el planeta.',
+      'Deberíamos reciclar más: we should recycle more.',
+      'Name a problem, a cause and a solution.',
+    ]),
+    tree('Talking about the environment', 'El medio ambiente', [
+      ['Los problemas', ['el calentamiento global', 'la contaminación', 'la basura']],
+      ['Las causas', ['los coches', 'las fábricas', 'el plástico']],
+      ['Las soluciones', ['reciclar', 'usar el autobús', 'ahorrar agua']],
+    ]),
     table(
       ['Spanish', 'English'],
       [
@@ -275,6 +364,11 @@ export const SPANISH_NOTES = [
   ]),
 
   section('Travel and culture', [
+    brief([
+      'El año pasado fui a...',
+      'Fue genial porque...',
+      'El verano que viene me gustaría visitar...',
+    ]),
     table(
       ['Spanish', 'English'],
       [
@@ -292,6 +386,11 @@ export const SPANISH_NOTES = [
   ]),
 
   section('False friends', [
+    brief([
+      'Some Spanish words look English but mean something else.',
+      'Embarazada is pregnant. Una librería sells books.',
+      'If a sentence sounds odd, suspect a false friend.',
+    ]),
     table(
       ['Spanish', 'Means', 'Not'],
       [

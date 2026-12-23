@@ -23,6 +23,7 @@ import { PHYSICS_BANK_2 } from './bank/physics2'
 import { MATHEMATICS_BANK_2 } from './bank/mathematics2'
 import { HISTORY_BANK_2 } from './bank/history2'
 import { GEOGRAPHY_BANK_2 } from './bank/geography2'
+import { GEOGRAPHY_BANK_3 } from './bank/geography3'
 import { levelled, LEVEL_QUESTIONS } from './langQuiz'
 import { questionMatchesLevel } from './subjects'
 import { unitOf } from './units'
@@ -71,7 +72,7 @@ export const QUESTIONS = [
   ...PHYSICS_BANK_2,
   ...MATHEMATICS_BANK_2,
   ...HISTORY_BANK_2,
-  ...GEOGRAPHY_BANK_2,
+  ...GEOGRAPHY_BANK_2, ...GEOGRAPHY_BANK_3,
 ]
 
 // Filter by subject, optionally by criterion, and always respect the student's

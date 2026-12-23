@@ -9,30 +9,77 @@ import { subjectDisplayName, levelLabel } from '../data/subjects'
 import { db, getSetting } from '../db'
 import { loadDraft, draftSummary, okToReplace } from '../mockDraft'
 import SubjectIcon from '../components/SubjectIcon'
+import { Summary, Flow, Tree, Timeline, Cycle, Chart, Figure } from '../components/notes/Visuals'
 import { Button, EmptyState, formatDate, inputClass, PaperSplit } from '../components/ui'
+
+// Bullets like "Abrasion: rocks wear away the bed" get their first words picked out.
+function Lead({ text }) {
+  const m = text.match(/^([^.:"?]{2,42}):\s(.+)$/s)
+  return m ? <><strong className="font-semibold text-slate-900">{m[1]}:</strong> {m[2]}</> : text
+}
+
+// Wide tables would run off a phone, so there each row becomes a small card.
+function Table({ b }) {
+  const cells = b.rows.flat()
+  const wordy = cells.reduce((n, c) => n + c.length, 0) / cells.length > 11
+  const cards = b.head.length > 2 && wordy
+  return (
+    <>
+      {cards && (
+        <div className="space-y-2.5 sm:hidden">
+          {b.rows.map((r, i) => (
+            <div key={i} className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+              <div className="bg-indigo-100 px-4 py-2 text-[15px] font-semibold text-indigo-900">{r[0]}</div>
+              <dl className="space-y-1.5 px-4 py-2.5 text-[15px] leading-snug">
+                {r.slice(1).map((c, j) => c && (
+                  <div key={j}>
+                    <dt className="text-[13px] text-slate-500">{b.head[j + 1]}</dt>
+                    <dd className="text-slate-800">{c}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className={`overflow-x-auto rounded-lg border border-slate-200 bg-white ${cards ? 'hidden sm:block' : ''}`}>
+        <table className={`w-full text-left sm:text-[15px] ${b.head.length > 4 ? 'text-sm' : 'text-[15px]'}`}>
+          <thead className="bg-indigo-100 text-indigo-900">
+            <tr>{b.head.map((h, i) => <th key={i} className="px-1.5 py-2 first:pl-2.5 font-semibold sm:px-4">{h}</th>)}</tr>
+          </thead>
+          <tbody className="divide-y divide-slate-200 text-slate-700">
+            {b.rows.map((r, i) => (
+              <tr key={i}>{r.map((c, j) => <td key={j} className={`px-1.5 py-2 first:pl-2.5 align-top sm:px-4 ${j ? '' : 'font-medium text-slate-900'}`}>{c}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
 
 function Block({ b }) {
   switch (b.type) {
     case 'text':
-      return <p className="text-[15px] leading-relaxed text-slate-700">{b.text}</p>
+      return <p className="text-base leading-relaxed text-slate-700">{b.text}</p>
 
     case 'list':
       return (
         <div>
-          {b.heading && <h4 className="mb-1.5 text-sm font-semibold text-slate-900">{b.heading}</h4>}
-          <ul className="list-disc space-y-1 pl-5 text-[15px] leading-relaxed text-slate-700 marker:text-slate-400">
-            {b.items.map((it, i) => <li key={i}>{it}</li>)}
+          {b.heading && <h3 className="mb-2 font-serif text-xl font-semibold leading-snug text-indigo-700">{b.heading}</h3>}
+          <ul className="list-disc space-y-1.5 pl-5 text-base leading-relaxed text-slate-700 marker:text-indigo-400">
+            {b.items.map((it, i) => <li key={i}><Lead text={it} /></li>)}
           </ul>
         </div>
       )
 
     case 'terms':
       return (
-        <dl className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+        <dl className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
           {b.items.map(([t, d]) => (
-            <div key={t} className="grid gap-0.5 px-3 py-2 sm:grid-cols-[11rem_1fr] sm:gap-3">
-              <dt className="text-sm font-semibold text-slate-900">{t}</dt>
-              <dd className="text-sm leading-relaxed text-slate-700">{d}</dd>
+            <div key={t} className="grid gap-0.5 px-4 py-2.5 sm:grid-cols-[11rem_1fr] sm:gap-3">
+              <dt className="text-[15px] font-semibold text-indigo-700">{t}</dt>
+              <dd className="text-[15px] leading-relaxed text-slate-700">{d}</dd>
             </div>
           ))}
         </dl>
@@ -40,15 +87,13 @@ function Block({ b }) {
 
     case 'formulas':
       return (
-        <div className="rounded-lg border border-slate-200 bg-slate-50">
-          <div className="border-b border-slate-200 px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Formulas
-          </div>
-          <ul className="divide-y divide-slate-200/70">
+        <div className="overflow-hidden rounded-lg border border-indigo-200 bg-indigo-50">
+          <div className="bg-indigo-100 px-4 py-2 text-sm font-semibold text-indigo-900">Formulas</div>
+          <ul className="divide-y divide-indigo-100">
             {b.items.map(([f, note]) => (
-              <li key={f} className="px-3 py-2">
-                <div className="text-[15px] font-medium leading-snug text-slate-900">{f}</div>
-                {note && <div className="mt-0.5 text-[13px] leading-snug text-slate-500">{note}</div>}
+              <li key={f} className="px-4 py-2.5">
+                <div className="text-base font-medium leading-snug text-slate-900">{f}</div>
+                {note && <div className="mt-0.5 text-sm leading-snug text-slate-600">{note}</div>}
               </li>
             ))}
           </ul>
@@ -57,35 +102,30 @@ function Block({ b }) {
 
     case 'example':
       return (
-        <div className="rounded-lg border-l-4 border-indigo-300 bg-indigo-50/50 px-3 py-2 text-sm">
-          <div className="font-semibold text-slate-900">Worked example</div>
-          <p className="mt-0.5 text-slate-800">{b.question}</p>
-          <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-slate-700">
+        <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-[15px]">
+          <div className="font-semibold text-indigo-700">Worked example</div>
+          <p className="mt-0.5 text-slate-900">{b.question}</p>
+          <ol className="mt-1.5 list-decimal space-y-0.5 pl-5 text-slate-700">
             {b.steps.map((s, i) => <li key={i}>{s}</li>)}
           </ol>
-          {b.answer && <p className="mt-1 font-medium text-slate-900">Answer: {b.answer}</p>}
+          {b.answer && <p className="mt-2 font-semibold text-slate-900">Answer: {b.answer}</p>}
         </div>
       )
 
     case 'table':
-      return (
-        <div className="overflow-x-auto rounded-lg border border-slate-200">
-          <table className="w-full min-w-[28rem] text-left text-sm">
-            <thead className="bg-slate-50 text-slate-900">
-              <tr>{b.head.map((h, i) => <th key={i} className="px-3 py-2 font-semibold">{h}</th>)}</tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
-              {b.rows.map((r, i) => (
-                <tr key={i}>{r.map((c, j) => <td key={j} className="px-3 py-1.5 align-top">{c}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )
+      return <Table b={b} />
+
+    case 'summary': return <Summary b={b} />
+    case 'flow': return <Flow b={b} />
+    case 'tree': return <Tree b={b} />
+    case 'timeline': return <Timeline b={b} />
+    case 'cycle': return <Cycle b={b} />
+    case 'chart': return <Chart b={b} />
+    case 'figure': return <Figure b={b} />
 
     case 'watch':
       return (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-[15px] leading-relaxed text-amber-950">
           <div className="font-semibold">Watch out</div>
           <ul className="mt-0.5 list-disc space-y-0.5 pl-5">
             {b.items.map((it, i) => <li key={i}>{it}</li>)}
@@ -95,7 +135,7 @@ function Block({ b }) {
 
     case 'tip':
       return (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-950">
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[15px] leading-relaxed text-emerald-950">
           <span className="font-semibold">Exam tip: </span>
           {b.text}
         </div>
@@ -167,7 +207,7 @@ export default function Subject() {
     <div>
       <header className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
         <Link to={`/subject/${subject}`} className="flex items-center gap-3 text-slate-900 hover:text-indigo-700">
-          <SubjectIcon id={subject} className="h-6 w-6" />
+          <SubjectIcon id={subject} className="h-6 w-6 text-indigo-600" />
           <span className="font-serif text-2xl font-semibold tracking-tight">{name}</span>
         </Link>
         <nav className="flex rounded-lg border border-slate-200 bg-white p-1" aria-label={`${name} sections`}>
@@ -227,7 +267,7 @@ function Overview({ subject, mathsLevel, languagePhase, level }) {
       <div className="grid gap-3 sm:grid-cols-3">
         {cards.map(([t, title, meta, art]) => (
           <Link key={t} to={`/subject/${subject}?tab=${t}`} className={`${tile} sm:min-h-44`}>
-            <svg viewBox="0 0 24 24" className="h-6 w-6 text-slate-500 group-hover:text-indigo-700" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="h-6 w-6 text-indigo-600" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               {art}
             </svg>
             <h2 className="mt-auto pt-6 font-serif text-2xl font-semibold text-slate-900">{title}</h2>
@@ -295,7 +335,7 @@ function NotesTab({ subject }) {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {list.map(({ sec, snippet }) => (
               <Link key={sec.title} to={`/subject/${subject}/notes/${slug(sec.title)}`} className={`${tile} sm:min-h-24`}>
-                <h3 className="font-serif text-lg font-semibold leading-snug text-slate-900 group-hover:text-indigo-700">
+                <h3 className="font-serif text-lg font-semibold leading-snug text-indigo-700">
                   {sec.title}
                 </h3>
                 {sec.level === 'extended' && <p className="mt-1 text-sm text-slate-500">Extended</p>}
@@ -323,7 +363,7 @@ function Topic({ subject, section, languagePhase }) {
       <h1 className="mb-6 mt-1.5 font-serif text-[2.1rem] font-semibold leading-tight tracking-tight text-slate-900">
         {section.title}
       </h1>
-      <div className="space-y-5">
+      <div className="space-y-7">
         {section.blocks.map((b, i) => <Block key={i} b={b} />)}
       </div>
       <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
@@ -383,7 +423,7 @@ function QuizzesTab({ subject, mathsLevel, languagePhase, level }) {
                   to={`/subject/${subject}/quiz?topic=${encodeURIComponent(t.name)}`}
                   className={`${tile} sm:min-h-28`}
                 >
-                  <h3 className="font-serif text-lg font-semibold leading-snug text-slate-900 group-hover:text-indigo-700">
+                  <h3 className="font-serif text-lg font-semibold leading-snug text-indigo-700">
                     {t.name}
                   </h3>
                   <div className="mt-auto pt-3">

@@ -1,7 +1,13 @@
-import { section, p, list, terms, table, watch, tip } from './blocks'
+import { section, p, list, terms, table, watch, tip, brief, flow, tree, timeline, chart } from './blocks'
 
 export const HISTORY_NOTES = [
   section('Historical concepts', [
+    brief([
+      'Explain why, not only what.',
+      'Sort causes into long-term, short-term and trigger.',
+      'Significance: how many, how deeply, how long, still relevant?',
+      'Historians disagree. Show you know why.',
+    ]),
     p('The eAssessment is built around concepts, not just dates. You get marks for explaining why things happened, how much they mattered and how things changed, using the right vocabulary.'),
     terms([
       ['Causation', 'Why something happened. Separate long-term causes, short-term causes and triggers.'],
@@ -13,6 +19,11 @@ export const HISTORY_NOTES = [
       ['Primary source', 'Created at the time (letters, photos, speeches, laws).'],
       ['Secondary source', 'Created later, usually interpreting primary sources (textbooks, documentaries).'],
     ]),
+    tree('Sorting causes', 'Why did it happen?', [
+      ['Long-term', ['Built up over years', 'Example: rivalry between empires']],
+      ['Short-term', ['Months or weeks before', 'Example: a crisis in the Balkans']],
+      ['Trigger', ['The spark', 'Example: the assassination in Sarajevo']],
+    ], 'The trigger only works because the longer causes are already there.'),
     p('The MYP Individuals and Societies key concepts are change, global interactions, time, place and space, and systems. Every eAssessment question links to at least one of them.'),
     list('The 12 history topic areas', [
       'Superpowers, empires and supranational organisations',
@@ -38,7 +49,19 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Empires and organisations', [
+    brief([
+      'Empires grew for money, power and ideology, helped by better technology.',
+      'Africa was divided by Europeans at Berlin with no Africans present.',
+      'After 1945 weak empires met strong independence movements.',
+      'The UN replaced the League of Nations and has more power to act.',
+    ]),
     p('From the 1800s, European powers built huge empires. In the 20th century, those empires collapsed and new international organisations tried to keep the peace.'),
+    tree('Why empires grew', 'Imperialism', [
+      ['Economic', ['Raw materials', 'New markets']],
+      ['Political', ['Power and prestige', 'Rivalry']],
+      ['Ideological', ['"Civilising mission"', 'Religion']],
+      ['Technological', ['Steamships', 'Quinine against malaria', 'Modern guns']],
+    ]),
     list('Why empires grew', [
       'Economic: raw materials (cotton, rubber, oil) and new markets for factory goods.',
       'Political: power and prestige; rivalry between European nations.',
@@ -63,6 +86,15 @@ export const HISTORY_NOTES = [
       'Africa: Ghana was first (1957). Algeria won independence from France after a brutal war (1954 to 1962). Kenya after the Mau Mau uprising (1963).',
       'UAE: formed on 2 December 1971 when British protection ended. Six emirates united under Sheikh Zayed, with Ras Al Khaimah joining in 1972.',
     ]),
+    timeline('From empire to independence', [
+      ['1884 to 1885', 'Berlin Conference divides Africa'],
+      ['1914', 'Only Ethiopia and Liberia are independent in Africa'],
+      ['1945', 'United Nations founded. European empires are weak and in debt'],
+      ['1947', 'India and Pakistan become independent'],
+      ['1957', 'Ghana becomes independent'],
+      ['1960', '"Year of Africa": 17 countries gain independence'],
+      ['1971', 'The United Arab Emirates is formed'],
+    ]),
     terms([
       ['Nationalism', 'Strong loyalty to one\'s nation and belief in its right to govern itself.'],
       ['Imperialism', 'Building an empire by taking control of other territories.'],
@@ -71,7 +103,20 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Industry, trade and labour', [
+    brief([
+      'It began in Britain because of coal, colonies, money and inventions.',
+      'People moved from farms to crowded cities.',
+      'Workers fought back with unions, strikes and new laws.',
+      'Living standards rose in the end, but only after decades of hardship.',
+    ]),
     p('The Industrial Revolution began in Britain around 1750 and changed how people worked, lived and traded more than anything since farming began.'),
+    flow('How one invention led to another', [
+      ['Faster spinning', 'made more thread than weavers could use.'],
+      ['Powered looms', 'were invented to keep up.'],
+      ['Steam engines', 'drove the machines, so factories could be built anywhere.'],
+      ['More coal and iron', 'were needed for the engines.'],
+      ['Canals and railways', 'were built to move it all.'],
+    ]),
     list('Why Britain first', [
       'Plenty of coal and iron.',
       'Colonies supplied raw materials and bought goods.',
@@ -100,6 +145,12 @@ export const HISTORY_NOTES = [
   ]),
 
   section('First World War', [
+    brief([
+      'MAIN: militarism, alliances, imperialism, nationalism.',
+      'The trigger was the assassination at Sarajevo in June 1914.',
+      'Machine guns and trenches led to stalemate in the west.',
+      'The Treaty of Versailles left Germany angry.',
+    ]),
     p('Remember MAIN for the long-term causes: Militarism, Alliances, Imperialism, Nationalism. The trigger was the assassination of Archduke Franz Ferdinand in Sarajevo on 28 June 1914.'),
     list('Causes', [
       'Militarism: a naval arms race between Britain and Germany, and huge armies.',
@@ -107,8 +158,14 @@ export const HISTORY_NOTES = [
       'Imperialism: rivalry over colonies, for example in Morocco.',
       'Nationalism: Serbian nationalism threatened Austria-Hungary; pride made backing down hard.',
     ]),
-    table(
-      ['Date', 'Event'],
+    flow('From one murder to a world war in 1914', [
+      ['28 June', 'Franz Ferdinand is shot in Sarajevo.'],
+      ['28 July', 'Austria-Hungary declares war on Serbia, backed by Germany.'],
+      ['30 July', 'Russia gets its army ready to support Serbia.'],
+      ['1 and 3 August', 'Germany declares war on Russia, then France.'],
+      ['4 August', 'Germany invades Belgium, so Britain joins the war.'],
+    ], 'This is why alliances matter: each step pulled in another country.'),
+    timeline('Timeline: the First World War',
       [
         ['Aug 1914', 'Germany invades Belgium (Schlieffen Plan). Britain declares war.'],
         ['1914', 'Schlieffen Plan fails. Trenches dug along the Western Front.'],
@@ -119,6 +176,12 @@ export const HISTORY_NOTES = [
       ],
     ),
     p('Why stalemate? Machine guns, barbed wire and artillery made defending far easier than attacking. Generals kept trying large offensives that failed.'),
+    tree('The Treaty of Versailles: BRAT', 'Terms for Germany', [
+      ['Blame', ['Article 231', 'Germany accepts guilt']],
+      ['Reparations', ['£6.6 billion', 'Set in 1921']],
+      ['Army', ['100 000 men', 'No air force or submarines']],
+      ['Territory', ['All colonies lost', 'Alsace-Lorraine to France', 'Polish Corridor']],
+    ]),
     list('The Treaty of Versailles (1919)', [
       'War Guilt Clause (Article 231): Germany accepted blame for the war.',
       'Reparations: £6.6 billion.',
@@ -130,12 +193,27 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Between the wars', [
+    brief([
+      'Lenin took Russia in 1917. Stalin turned it into a dictatorship.',
+      'Weimar Germany was weak, then the Depression hit.',
+      'Hitler became Chancellor legally in January 1933, then removed all opposition.',
+      'Appeasement gave Hitler what he asked for and bought time.',
+    ]),
     p('The 1920s and 1930s saw democracy fail in many countries as dictators took power.'),
     list('Russia', [
       'February 1917: the Tsar abdicates. A Provisional Government takes over.',
       'October 1917: Lenin\'s Bolsheviks seize power, promising "peace, land and bread".',
       'Civil war until 1921. The USSR is created in 1922.',
       'Stalin takes over after Lenin dies (1924). Five-Year Plans industrialise the USSR fast; collectivised farming causes famine; the purges kill or imprison millions.',
+    ]),
+    timeline('How Hitler came to power', [
+      ['1919', 'Weimar Republic starts, blamed for Versailles'],
+      ['1923', 'Hyperinflation, and Hitler\'s failed putsch in Munich'],
+      ['1929', 'Wall Street Crash. Unemployment climbs towards 6 million'],
+      ['1932', 'Nazis become the largest party'],
+      ['Jan 1933', 'Hitler is made Chancellor'],
+      ['Mar 1933', 'Enabling Act lets him rule without parliament'],
+      ['Aug 1934', 'President Hindenburg dies and Hitler becomes Führer'],
     ]),
     list('Germany', [
       'Weimar Republic (1919): democratic but weak, blamed for Versailles.',
@@ -151,6 +229,14 @@ export const HISTORY_NOTES = [
       'Appeasement: Britain and France gave in to his demands to avoid war. They were unprepared and many felt Versailles had been too harsh.',
       'The Nazi-Soviet Pact (August 1939) cleared the way to invade Poland.',
     ]),
+    flow('Steps to war', [
+      ['1936', 'troops enter the Rhineland. No one stops them.'],
+      ['March 1938', 'union with Austria.'],
+      ['September 1938', 'Munich Agreement gives him the Sudetenland.'],
+      ['March 1939', 'he takes the rest of the Czech lands. Appeasement has failed.'],
+      ['August 1939', 'Nazi-Soviet Pact.'],
+      ['1 September 1939', 'Germany invades Poland.'],
+    ]),
     terms([
       ['Fascism', 'Extreme nationalism, one all-powerful leader, no opposition allowed (Mussolini, Hitler).'],
       ['Communism', 'The state owns industry and land on behalf of everyone; aims for a classless society.'],
@@ -160,8 +246,13 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Second World War', [
-    table(
-      ['Date', 'Event'],
+    brief([
+      'It began when Germany invaded Poland in September 1939.',
+      'Stalingrad, Midway and D-Day turned the war.',
+      'About six million Jews were murdered in the Holocaust.',
+      'It ended with atomic bombs, a divided Germany and the United Nations.',
+    ]),
+    timeline('Timeline: the Second World War',
       [
         ['Sept 1939', 'Germany invades Poland. Britain and France declare war.'],
         ['1940', 'Blitzkrieg: France falls. Dunkirk evacuation. Battle of Britain.'],
@@ -173,6 +264,12 @@ export const HISTORY_NOTES = [
         ['Aug 1945', 'Atomic bombs on Hiroshima and Nagasaki. Japan surrenders.'],
       ],
     ),
+    tree('Why the Allies won', 'Reasons', [
+      ['Resources', ['American factories', 'Soviet numbers', 'Access to oil']],
+      ['German mistakes', ['Invading the USSR', 'Fighting on two fronts']],
+      ['Technology', ['Radar', 'Code-breaking', 'Atomic bomb']],
+      ['People', ['Resistance groups', 'Women in war work']],
+    ]),
     list('Turning points', [
       'Battle of Britain (1940): stopped a German invasion of Britain.',
       'Stalingrad (1942 to 1943): an entire German army destroyed; the Red Army began pushing west.',
@@ -195,6 +292,16 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Cold War and peacekeeping', [
+    brief([
+      'USA against USSR: capitalism against communism.',
+      'They never fought directly. They used proxy wars, spies and an arms race.',
+      'Cuba in 1962 was the closest it came to nuclear war.',
+      'It ended in 1989 to 1991 when communism collapsed in Eastern Europe.',
+    ]),
+    tree('Two superpowers', 'The Cold War', [
+      ['USA', ['Capitalist: private business', 'Free elections', 'NATO', 'Marshall Plan']],
+      ['USSR', ['Communist: state owns industry', 'One party', 'Warsaw Pact', 'Comecon']],
+    ]),
     p('A Cold War is a conflict without direct fighting between the main powers. The USA (capitalist democracy) and USSR (communist) competed for influence from 1945 to 1991.'),
     table(
       ['Date', 'Event', 'Why it matters'],
@@ -210,6 +317,7 @@ export const HISTORY_NOTES = [
         ['1991', 'USSR collapses', 'End of the Cold War'],
       ],
     ),
+    chart('How close to war?', { x: '1945 to 1991', y: 'tension', lines: [{ p: [[2, 24], [8, 60], [16, 74], [26, 48], [34, 78], [38, 97], [44, 58], [58, 30], [68, 28], [76, 62], [84, 66], [90, 30], [98, 4]], smooth: true, c: 'red', fill: true }], notes: [['Berlin', 8, 70], ['Korea', 17, 84], ['Cuba 1962', 54, 93], ['Détente', 63, 18], ['Afghanistan', 80, 76], ['Wall falls', 90, 44, 'start']] }, 'A sketch to show the pattern, not exact data.'),
     terms([
       ['Containment', 'US policy of stopping communism spreading to new countries.'],
       ['Iron Curtain', 'Churchill\'s phrase (1946) for the divide between East and West Europe.'],
@@ -217,6 +325,12 @@ export const HISTORY_NOTES = [
       ['Arms race', 'Competition to build more and better weapons.'],
       ['MAD', 'Mutually assured destruction: both sides could destroy each other, so neither attacked.'],
       ['Détente', 'Easing of tensions in the 1970s.'],
+    ]),
+    flow('The Cuban Missile Crisis, October 1962', [
+      ['Spy plane photos', 'show Soviet missile sites in Cuba, about 150 km from the USA.'],
+      ['Kennedy blockades Cuba', 'instead of attacking.'],
+      ['Soviet ships turn back', 'and secret talks begin.'],
+      ['A deal is made', 'the USSR removes its missiles. The USA promises not to invade Cuba and quietly removes missiles from Turkey.'],
     ]),
     list('Peacekeeping and peacemaking', [
       'Peacekeeping: UN forces ("blue helmets") monitor a ceasefire both sides have agreed to.',
@@ -226,7 +340,22 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Rights and protest', [
+    brief([
+      'Successful movements had leaders, organisation, media and clear aims.',
+      'US civil rights: buses, sit-ins, marches, then new laws in 1964 and 1965.',
+      'Gandhi and Mandela show different routes to change.',
+      'Laws change faster than attitudes.',
+    ]),
     p('Protest movements are a favourite eAssessment topic. Be ready to compare methods and explain why some movements succeeded.'),
+    timeline('US civil rights', [
+      ['1954', 'Brown v. Board of Education: segregated schools are unconstitutional'],
+      ['1955', 'Rosa Parks and the Montgomery Bus Boycott'],
+      ['1960', 'Student sit-ins at lunch counters'],
+      ['1963', 'March on Washington: "I have a dream"'],
+      ['1964', 'Civil Rights Act bans segregation in public places'],
+      ['1965', 'Selma marches and the Voting Rights Act'],
+      ['1968', 'Martin Luther King is assassinated'],
+    ]),
     list('US civil rights movement', [
       'Background: segregation laws ("Jim Crow") in the South, barriers to voting, and racist violence.',
       'Brown v. Board of Education (1954): segregated schools ruled unconstitutional.',
@@ -236,6 +365,11 @@ export const HISTORY_NOTES = [
       'Civil Rights Act (1964) banned discrimination. Voting Rights Act (1965) removed voting barriers.',
       'Malcolm X and Black Power offered a more radical alternative to King\'s non-violence.',
     ]),
+    tree('Ways to protest', 'Methods', [
+      ['Legal', ['Court cases', 'Petitions', 'Voting']],
+      ['Peaceful direct action', ['Boycotts', 'Marches', 'Sit-ins']],
+      ['Militant', ['Damage to property', 'Armed struggle']],
+    ], 'Compare them by asking who joined in, how the media showed it, and how the government reacted.'),
     list('Other movements', [
       'Suffragettes (direct action, led by Emmeline Pankhurst) and suffragists (peaceful campaigning) fought for women\'s votes in Britain. Some women got the vote in 1918, all in 1928.',
       'Gandhi\'s Salt March (1930): non-violent civil disobedience against British rule in India.',
@@ -255,12 +389,29 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Ideas, people and medicine', [
+    brief([
+      'Enlightenment ideas about rights inspired revolutions in America and France.',
+      'Ideologies disagree about who should own things and hold power.',
+      'Germ theory (Pasteur, 1861) is the turning point in medicine.',
+      'Progress needs people, technology, governments and often war.',
+    ]),
     list('Ideologies', [
       'Enlightenment (1700s): reason, science and individual rights. Thinkers like Locke, Voltaire and Rousseau inspired the American (1776) and French (1789) Revolutions.',
       'Liberal democracy: free elections, rule of law, protected rights.',
       'Communism: Marx\'s idea of a classless society with shared ownership. Put into practice by Lenin and Stalin.',
       'Fascism: extreme nationalism under one leader, with no opposition.',
       'Nationalism: drove both independence movements and wars.',
+    ]),
+    timeline('Medicine through time', [
+      ['1340s', 'Black Death. People blame bad air and God\'s anger'],
+      ['1543', 'Vesalius draws the body accurately'],
+      ['1628', 'Harvey shows that blood circulates'],
+      ['1796', 'Jenner tests the smallpox vaccine'],
+      ['1861', 'Pasteur publishes germ theory'],
+      ['1867', 'Lister describes antiseptic surgery'],
+      ['1928', 'Fleming discovers penicillin'],
+      ['1948', 'Britain starts the National Health Service'],
+      ['1980', 'Smallpox is declared wiped out'],
     ]),
     table(
       ['Pioneer', 'When', 'Significance'],
@@ -287,6 +438,12 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Investigating', [
+    brief([
+      'One issue, one place, one time.',
+      'Make it open to argument: "To what extent".',
+      'Name exact sources, not types of source.',
+      'Say what could go wrong and how you will deal with it.',
+    ]),
     p('Criterion B asks you to plan an investigation and evaluate someone else\'s. Specific is everything.'),
     list('A strong research question is', [
       'Focused on one specific issue, place and time.',
@@ -302,6 +459,12 @@ export const HISTORY_NOTES = [
         ['"Gandhi"', '"How effective was non-violent protest in gaining Indian independence by 1947?"'],
       ],
     ),
+    flow('From topic to research question', [
+      ['Topic', 'civil rights.'],
+      ['Place and time', 'Montgomery, 1955 to 1956.'],
+      ['Issue', 'how important was the boycott?'],
+      ['Question', '"To what extent was the Montgomery Bus Boycott the turning point of the US civil rights movement?"'],
+    ]),
     list('Action plan', [
       'Sub-questions that each answer part of the main question.',
       'Specific sources for each: who, what, when, where it is held.',
@@ -314,6 +477,12 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Communicating', [
+    brief([
+      'Use the features of the format you are given.',
+      'Write for the audience in the question.',
+      'Facts, dates and names still matter.',
+      'Answer the question in the first and last paragraphs.',
+    ]),
     p('The communicating task (18 marks) asks you to write in a specific format: a speech, article, diary, letter, podcast script, exhibition panel or school website page. You are marked on knowledge AND on using the format properly.'),
     table(
       ['Text type', 'Features to include'],
@@ -341,6 +510,18 @@ export const HISTORY_NOTES = [
   ]),
 
   section('Working with sources', [
+    brief([
+      'OPVL: origin, purpose, value, limitation.',
+      'Every source is useful for something, even a biased one.',
+      'Use the content of the source AND your own knowledge.',
+      'Weigh up several views, then decide.',
+    ]),
+    tree('Evaluating a source', 'OPVL', [
+      ['Origin', ['Who made it?', 'When and where?']],
+      ['Purpose', ['Why was it made?', 'For whom?']],
+      ['Value', ['What does it tell us?', 'Were they there?']],
+      ['Limitation', ['What is missing?', 'Why might it mislead?']],
+    ]),
     p('Criterion D questions test whether you can judge sources, not just read them. Always ask: who made this, when, why, and for whom?'),
     table(
       ['OPVL', 'Ask yourself'],

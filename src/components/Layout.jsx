@@ -134,7 +134,7 @@ export default function Layout() {
                 .filter((id) => open || pathname.split('/')[2] === id)
                 .map((id) => (
                   <SideLink key={id} to={`/subject/${id}`}>
-                    <SubjectIcon id={id} />
+                    <span data-subject={id} className="text-indigo-600"><SubjectIcon id={id} /></span>
                     {subjectDisplayName(id)}
                   </SideLink>
                 ))
@@ -156,7 +156,7 @@ export default function Layout() {
       {/* Main content. min-w-0 is essential: without it this flex item refuses
           to shrink below its content's intrinsic width, so on narrower iPads
           the page overflows horizontally and the right edge gets cut off. */}
-      <main className="min-w-0 flex-1 pb-8">
+      <main data-subject={pathname.match(/^\/subject\/(\w+)/)?.[1]} className="min-w-0 flex-1 pb-8">
         <div className="mx-auto w-full max-w-3xl px-4 pb-6 pt-6 sm:px-6 lg:max-w-4xl lg:px-8">
           <div key={`${pathname}:${state?.fresh ?? 0}`} className="fade">
             <Outlet />

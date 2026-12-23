@@ -1,10 +1,16 @@
-import { section, p, list, terms, table, watch, tip, example, formulas } from './blocks'
+import { section, p, list, terms, formulas, example, table, watch, tip, brief, flow, tree, chart } from './blocks'
 
 // Criteria B, C and D work the same way in biology, chemistry and physics.
 // Each science passes in its own example so the notes don't feel copy-pasted.
 export function scienceSkills({ hypothesisExample, variablesExample, dExample }) {
   return [
     section('Planning investigations', [
+      brief([
+        'Change one thing, measure one thing, keep the rest the same.',
+        'Hypothesis = prediction + scientific reason.',
+        'At least five values, three repeats each.',
+        'Name the equipment, the amounts and the safety risks.',
+      ]),
       p('Criterion B is worth a quarter of your grade and half of the "investigation skills" task in the eAssessment, along with Criterion C. Most marks are lost by being vague. Every part of your plan should be specific enough that someone else could follow it and get the same results.'),
       list('What a full plan needs', [
         'A focused research question that names both variables, e.g. "How does X affect Y?"',
@@ -23,6 +29,11 @@ export function scienceSkills({ hypothesisExample, variablesExample, dExample })
         ['Range', 'The lowest and highest values of the independent variable you test.'],
         ['Interval', 'The gap between the values you test (e.g. every 10 °C).'],
         ['Control experiment', 'A version with no independent variable (e.g. boiled enzyme) to show the effect is real.'],
+      ]),
+      tree('Sort your variables', 'Variables', [
+        ['Independent', ['What I change', 'Goes on the x-axis']],
+        ['Dependent', ['What I measure', 'Goes on the y-axis']],
+        ['Control', ['What I keep the same', 'Say HOW for each one']],
       ]),
       p(hypothesisExample),
       p(variablesExample),
@@ -44,6 +55,12 @@ export function scienceSkills({ hypothesisExample, variablesExample, dExample })
     ]),
 
     section('Data and evaluation', [
+      brief([
+        'Independent variable on x, dependent on y, with units.',
+        'Quote numbers when you describe a trend.',
+        'Repeats reduce random error but not systematic error.',
+        'Weakness, effect, improvement: say all three.',
+      ]),
       p('Criterion C is about what you do with the numbers: presenting them, spotting patterns, explaining them with science, and judging how good the method was. The eAssessment almost always gives you a table and asks you to graph it, so get the graph rules automatic.'),
       list('Graph checklist', [
         'Independent variable on the x-axis, dependent on the y-axis.',
@@ -53,6 +70,7 @@ export function scienceSkills({ hypothesisExample, variablesExample, dExample })
         'A line or smooth curve of best fit, not dot-to-dot.',
         'Bar chart if the independent variable is categoric (types of drug, metals). Line graph if it is continuous (temperature, time).',
       ]),
+      chart('What a good graph looks like', { x: 'temperature (°C)', y: 'rate (cm³ per minute)', lines: [{ p: [[6, 10], [96, 88]], c: 'main' }], dots: [[14, 18], [28, 28], [42, 43], [56, 34], [70, 66], [84, 77]], notes: [['anomaly: ignore it when you draw the line', 63, 22]] }, 'Points spread evenly on both sides of one smooth line. Never join them dot to dot.'),
       formulas([
         ['Mean = sum of values ÷ number of values', 'Leave out anomalies first.'],
         ['% change = (new − original) ÷ original × 100', 'Always divide by the starting value.'],
@@ -88,12 +106,24 @@ export function scienceSkills({ hypothesisExample, variablesExample, dExample })
     ]),
 
     section('Impacts of science', [
+      brief([
+        'Explain the science first, then its effects.',
+        'Give both sides, using different factors.',
+        'End with a clear judgement and a reason.',
+        'Reference any source you use.',
+      ]),
       p('Criterion D is the "applying science" task: a long written answer about how a scientific idea affects people and the world. It is marked for the science you explain, how well you weigh up both sides, and whether you reach a justified conclusion. You also need to reference your sources if you used any.'),
       list('A structure that works', [
         'Explain the science clearly first. Examiners want the actual biology, chemistry or physics, not general knowledge.',
         'Give advantages and disadvantages across different factors.',
         'Use specific facts and figures where you can.',
         'Finish with your own judgement, linked back to the evidence.',
+      ]),
+      flow('A plan for the long answer', [
+        ['Science', 'explain how it works, using correct terms.'],
+        ['Benefits', 'at least two, from different factors.'],
+        ['Problems', 'at least two, linked to who is affected.'],
+        ['Judgement', 'which side is stronger, and why.'],
       ]),
       table(
         ['Factor', 'Questions to ask'],

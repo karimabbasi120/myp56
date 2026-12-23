@@ -31,6 +31,18 @@ export const watch = (items) => ({ type: 'watch', items: Array.isArray(items) ? 
 // Exam advice.
 export const tip = (text) => ({ type: 'tip', text })
 
+// The "In 60 seconds" box at the top of a topic.
+export const brief = (items) => ({ type: 'summary', items })
+
+// Pictures. The first three are built from words; a chart from points on a
+// 0 to 100 grid; and fig() shows a drawing from components/notes/figures.
+export const flow = (title, items, caption) => ({ type: 'flow', title, items, caption })
+export const tree = (title, root, items, caption) => ({ type: 'tree', title, root, items, caption })
+export const timeline = (title, items, caption) => ({ type: 'timeline', title, items, caption })
+export const cycle = (title, items, centre, caption) => ({ type: 'cycle', title, items, centre, caption })
+export const chart = (title, graph, caption) => ({ type: 'chart', title, caption, ...graph })
+export const fig = (name, title, caption) => ({ type: 'figure', name, title, caption })
+
 // Pull every bit of text out of a block, for search.
 export function blockText(b) {
   switch (b.type) {
@@ -40,7 +52,17 @@ export function blockText(b) {
     case 'list':
       return [b.heading ?? '', ...b.items].join(' ')
     case 'watch':
+    case 'summary':
       return b.items.join(' ')
+    case 'flow':
+    case 'timeline':
+    case 'cycle':
+      return [b.title, ...b.items.flat(), b.caption ?? ''].join(' ').replaceAll('\n', ' ')
+    case 'tree':
+      return [b.title, b.root, ...b.items.flat(2), b.caption ?? ''].join(' ')
+    case 'chart':
+    case 'figure':
+      return [b.title, b.caption ?? ''].join(' ')
     case 'terms':
     case 'formulas':
       return b.items.flat().join(' ')

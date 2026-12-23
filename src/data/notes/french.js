@@ -1,7 +1,13 @@
-import { section, p, list, table, watch, tip, formulas } from './blocks'
+import { section, p, list, formulas, table, watch, tip, brief, flow, tree } from './blocks'
 
 export const FRENCH_NOTES = [
   section('The exam', [
+    brief([
+      'Four skills: listening, reading, speaking and writing.',
+      'Use three tenses, opinions and reasons in everything you write.',
+      'Watch for negatives and changes of mind.',
+      'Match tu or vous to the person.',
+    ]),
     p('Language acquisition is assessed in all four skills. Three are in the on-screen exam and speaking is done in school.'),
     table(
       ['Criterion', 'Skill', 'Marks', 'Where'],
@@ -24,6 +30,18 @@ export const FRENCH_NOTES = [
   ]),
 
   section('Present and future', [
+    brief([
+      'Remove -er, -ir or -re and add the ending.',
+      'Learn être, avoir, aller and faire by heart.',
+      'Near future: je vais manger. Simple future: je mangerai.',
+      'Depuis + present means "have been doing".',
+    ]),
+    tree('Which tense do I need?', 'When does it happen?', [
+      ['Before now', ['Finished: passé composé', 'Description or habit: imperfect']],
+      ['Now', ['Present', 'Je mange']],
+      ['Later', ['Going to: aller + infinitive', 'Will: simple future']],
+      ['Only if', ['Would: conditional']],
+    ]),
     table(
       ['', '-er (parler)', '-ir (finir)', '-re (vendre)'],
       [
@@ -59,11 +77,23 @@ export const FRENCH_NOTES = [
   ]),
 
   section('Past tenses', [
+    brief([
+      'Passé composé: one finished action.',
+      'Imperfect: how things were, or used to be.',
+      'Most verbs take avoir. Movement and reflexive verbs take être.',
+      'With être, the participle agrees with the person.',
+    ]),
     p('French uses two main past tenses. The passé composé is for completed actions; the imperfect is for descriptions and habits.'),
     formulas([
       ['Passé composé: avoir/être (present) + past participle', 'J\'ai mangé. Je suis allé(e).'],
       ['Past participles: -er → -é, -ir → -i, -re → -u', 'parlé, fini, vendu'],
       ['Imperfect: nous form, remove -ons, add -ais, -ais, -ait, -ions, -iez, -aient', 'nous jouons → je jouais'],
+    ]),
+    tree('Verbs with être', 'Je suis...', [
+      ['Coming and going', ['allé(e), venu(e)', 'arrivé(e), parti(e)', 'entré(e), sorti(e)']],
+      ['Up and down', ['monté(e)', 'descendu(e)', 'tombé(e)']],
+      ['Life', ['né(e)', 'mort(e)', 'devenu(e)']],
+      ['Staying and returning', ['resté(e)', 'retourné(e)', 'revenu(e)']],
     ]),
     list('Verbs that take être (MRS VANDERTRAMP)', [
       'Movement verbs: aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, devenir, revenir.',
@@ -80,11 +110,25 @@ export const FRENCH_NOTES = [
         ['', 'Habits: "Quand j\'étais petit, je jouais au foot."'],
       ],
     ),
+    flow('Both past tenses in one sentence', [
+      ['Set the scene', 'Je regardais la télé (imperfect: it was going on)'],
+      ['Something happens', 'quand le téléphone a sonné (passé composé: it happened once).'],
+    ]),
     p('The only irregular imperfect stem is être → ét-: j\'étais.'),
     tip('"Je regardais la télé quand mon frère est arrivé" uses both tenses in one sentence. That kind of sentence impresses examiners.'),
   ]),
 
   section('Conditional and subjunctive', [
+    brief([
+      'Conditional means would: je voudrais, ce serait.',
+      'It is the future stem with imperfect endings.',
+      'Il faut que, bien que and pour que need the subjunctive.',
+      'One correct subjunctive can lift your writing.',
+    ]),
+    tree('If sentences', 'Si...', [
+      ['Likely', ['Si + present, future', 'S\'il pleut, je resterai chez moi']],
+      ['Imagined', ['Si + imperfect, conditional', 'Si j\'étais riche, je voyagerais']],
+    ]),
     formulas([
       ['Conditional: future stem + imperfect endings', 'Je voudrais, j\'aimerais, ce serait, il faudrait'],
       ['Si + imperfect, conditional', 'Si j\'étais riche, je voyagerais autour du monde.'],
@@ -120,6 +164,12 @@ export const FRENCH_NOTES = [
   ]),
 
   section('Pronouns, adjectives and more', [
+    brief([
+      'Adjectives agree with the noun, and most come after it.',
+      'Pronouns go before the verb: je le vois.',
+      'Negatives wrap around the verb.',
+      'En, au, aux or à depends on the place.',
+    ]),
     list('Adjectives', [
       'Agree with the noun: petit / petite / petits / petites.',
       'Most go after the noun: une voiture rouge.',
@@ -146,6 +196,12 @@ export const FRENCH_NOTES = [
       'In the passé composé, wrap around avoir/être: je n\'ai jamais vu...',
       'After a negative, un/une/des becomes de: je n\'ai pas de frères.',
     ]),
+    tree('Which word for "to" or "in"?', 'Where?', [
+      ['Feminine country', ['en', 'en France']],
+      ['Masculine country', ['au', 'au Maroc']],
+      ['Plural country', ['aux', 'aux Émirats arabes unis']],
+      ['City', ['à', 'à Paris']],
+    ]),
     list('Prepositions with places', [
       'en + feminine countries: en France. au + masculine: au Japon. aux + plural: aux États-Unis.',
       'à + towns: à Paris, à Dubaï.',
@@ -153,6 +209,17 @@ export const FRENCH_NOTES = [
   ]),
 
   section('Connectives and opinions', [
+    brief([
+      'Opinion + reason + contrast makes a strong sentence.',
+      'Swap mais for cependant to sound more formal.',
+      'Learn one opening and one ending for a formal letter.',
+    ]),
+    flow('Build a better sentence', [
+      ['Opinion', 'À mon avis, le sport est important'],
+      ['Reason', 'parce que c\'est bon pour la santé;'],
+      ['Contrast', 'cependant, je n\'ai pas toujours le temps'],
+      ['Result', 'donc je m\'entraîne le week-end.'],
+    ]),
     table(
       ['Use', 'French'],
       [
@@ -178,6 +245,11 @@ export const FRENCH_NOTES = [
   ]),
 
   section('People and relationships', [
+    brief([
+      'Je m\'entends bien avec... : I get on well with...',
+      'Je me dispute avec... : I argue with...',
+      'Always say why: parce qu\'il est têtu.',
+    ]),
     table(
       ['French', 'English'],
       [
@@ -196,6 +268,11 @@ export const FRENCH_NOTES = [
   ]),
 
   section('School and work', [
+    brief([
+      'Ma matière préférée est... car...',
+      'Plus tard, j\'aimerais devenir...',
+      'J\'ai fait un stage dans... gives you an easy past tense.',
+    ]),
     table(
       ['French', 'English'],
       [
@@ -215,6 +292,11 @@ export const FRENCH_NOTES = [
   ]),
 
   section('Health and lifestyle', [
+    brief([
+      'J\'ai mal à la tête: I have a headache.',
+      'Il faut manger équilibré: one must eat well.',
+      'Je devrais dormir plus: I should sleep more.',
+    ]),
     table(
       ['French', 'English'],
       [
@@ -232,6 +314,11 @@ export const FRENCH_NOTES = [
   ]),
 
   section('Technology and media', [
+    brief([
+      'Je passe trop de temps sur mon portable.',
+      'Un avantage, c\'est que... Un inconvénient, c\'est que...',
+      'Give one good side and one risk in every answer.',
+    ]),
     table(
       ['French', 'English'],
       [
@@ -249,6 +336,16 @@ export const FRENCH_NOTES = [
   ]),
 
   section('Global issues and environment', [
+    brief([
+      'Il faut que nous protégions la planète.',
+      'On devrait recycler plus: we should recycle more.',
+      'Name a problem, a cause and a solution.',
+    ]),
+    tree('Talking about the environment', 'L\'environnement', [
+      ['Les problèmes', ['le réchauffement climatique', 'la pollution', 'les déchets']],
+      ['Les causes', ['les voitures', 'les usines', 'le plastique']],
+      ['Les solutions', ['recycler', 'prendre le bus', 'économiser l\'eau']],
+    ]),
     table(
       ['French', 'English'],
       [
@@ -267,6 +364,11 @@ export const FRENCH_NOTES = [
   ]),
 
   section('Travel and culture', [
+    brief([
+      'L\'année dernière, je suis allé(e) à...',
+      'C\'était génial parce que...',
+      'L\'été prochain, je voudrais visiter...',
+    ]),
     table(
       ['French', 'English'],
       [
@@ -284,6 +386,11 @@ export const FRENCH_NOTES = [
   ]),
 
   section('False friends', [
+    brief([
+      'Some French words look English but mean something else.',
+      'Rester is to stay. Une librairie sells books.',
+      'If a sentence sounds odd, suspect a false friend.',
+    ]),
     table(
       ['French', 'Means', 'Not'],
       [

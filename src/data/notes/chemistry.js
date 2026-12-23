@@ -1,8 +1,15 @@
-import { section, p, list, terms, formulas, example, table, watch, tip } from './blocks'
+import { section, p, list, terms, formulas, example, table, watch, brief, flow, tree, timeline, chart, fig } from './blocks'
 import { scienceSkills } from './scienceSkills'
 
 export const CHEMISTRY_NOTES = [
   section('Particles and separation', [
+    brief([
+      'Solids, liquids and gases differ in spacing, movement and energy.',
+      'Compounds are bonded. Mixtures are not, so they can be separated.',
+      'Choose a method by asking what dissolves and what boils.',
+      'Rf = distance moved by spot ÷ distance moved by solvent.',
+    ]),
+    fig('states', 'How the particles are arranged'),
     p('Everything is made of particles. How they are arranged and how much energy they have decides whether something is a solid, liquid or gas.'),
     table(
       ['', 'Solid', 'Liquid', 'Gas'],
@@ -21,6 +28,13 @@ export const CHEMISTRY_NOTES = [
       ['Solution', 'A solute dissolved in a solvent (salt in water).'],
       ['Soluble / insoluble', 'Dissolves / does not dissolve.'],
     ]),
+    tree('Which method should I use?', 'What is in the mixture?', [
+      ['Solid that does not dissolve', ['Filtration', 'Sand and water']],
+      ['Dissolved solid', ['Want the solid: crystallisation', 'Want the water: simple distillation']],
+      ['Liquids mixed together', ['Fractional distillation', 'Ethanol and water, crude oil']],
+      ['Several dissolved colours', ['Chromatography', 'Inks, food colouring']],
+    ]),
+    fig('distil', 'Simple distillation'),
     table(
       ['Method', 'Separates', 'Example'],
       [
@@ -31,6 +45,7 @@ export const CHEMISTRY_NOTES = [
         ['Chromatography', 'Dissolved substances, e.g. dyes', 'Inks, food colourings'],
       ],
     ),
+    fig('chromatography', 'Reading a chromatogram'),
     list('Chromatography', [
       'Draw the start line in pencil (ink would run), above the solvent level.',
       'Each substance travels a different distance depending on how soluble it is and how strongly it sticks to the paper.',
@@ -41,6 +56,12 @@ export const CHEMISTRY_NOTES = [
   ]),
 
   section('Atoms and the periodic table', [
+    brief([
+      'Protons positive, neutrons neutral, electrons negative.',
+      'Atomic number = protons. Mass number = protons + neutrons.',
+      'Shells fill 2, 8, 8.',
+      'Group number = electrons in the outer shell, and that decides how it reacts.',
+    ]),
     p('Atoms have a tiny nucleus of protons and neutrons, surrounded by electrons in shells.'),
     table(
       ['Particle', 'Relative mass', 'Charge', 'Where'],
@@ -50,6 +71,7 @@ export const CHEMISTRY_NOTES = [
         ['Electron', 'Almost 0 (1/1840)', '−1', 'Shells'],
       ],
     ),
+    fig('atom', 'Inside a sodium atom'),
     list('Reading the periodic table', [
       'Atomic number = number of protons (and electrons in a neutral atom).',
       'Mass number = protons + neutrons. So neutrons = mass number − atomic number.',
@@ -66,6 +88,11 @@ export const CHEMISTRY_NOTES = [
         ['0', 'Noble gases', 'Unreactive', 'Full outer shell'],
       ],
     ),
+    tree('Three groups to know', 'Periodic table', [
+      ['Group 1', ['Alkali metals', '1 outer electron, easily lost', 'More reactive going down']],
+      ['Group 7', ['Halogens', '7 outer electrons, needs 1 more', 'Less reactive going down']],
+      ['Group 0', ['Noble gases', 'Full outer shell', 'Do not react']],
+    ]),
     list('Group 1 and Group 7 facts', [
       'Alkali metals react with water to make a metal hydroxide (alkaline) and hydrogen: 2Na + 2H₂O → 2NaOH + H₂.',
       'Halogens exist as pairs (Cl₂). Fluorine and chlorine are gases, bromine a liquid, iodine a solid.',
@@ -80,11 +107,25 @@ export const CHEMISTRY_NOTES = [
         ['Form positive ions', 'Form negative ions (or share electrons)'],
       ],
     ),
+    timeline('How the model of the atom changed', [
+      ['1803', 'Dalton: tiny solid balls that cannot be split'],
+      ['1897', 'Thomson finds the electron. Later he describes the plum pudding model'],
+      ['1911', 'Rutherford: a tiny positive nucleus, mostly empty space'],
+      ['1913', 'Bohr: electrons travel in shells'],
+      ['1932', 'Chadwick finds the neutron'],
+    ]),
     p('The model of the atom changed over time: Dalton\'s solid spheres, Thomson\'s "plum pudding", Rutherford\'s nucleus (from the gold foil experiment), Bohr\'s electron shells, and Chadwick\'s discovery of the neutron.'),
   ]),
 
   section('Bonding and structure', [
+    brief([
+      'Ionic: metal gives electrons to a non-metal.',
+      'Covalent: non-metals share electrons.',
+      'Metallic: positive ions in a sea of free electrons.',
+      'Structure explains melting point and whether it conducts.',
+    ]),
     p('Atoms bond to get a full outer shell. The type of bond explains almost every physical property you will be asked about.'),
+    fig('bonds', 'Three types of bond'),
     table(
       ['Bond', 'Between', 'How'],
       [
@@ -94,6 +135,12 @@ export const CHEMISTRY_NOTES = [
       ],
     ),
     example('Explain the bonding in sodium chloride.', ['Sodium (2,8,1) loses one electron to become Na⁺ (2,8)', 'Chlorine (2,8,7) gains that electron to become Cl⁻ (2,8,8)', 'The oppositely charged ions attract strongly in a giant lattice'], 'Ionic bonding'),
+    tree('What kind of structure is it?', 'Structure', [
+      ['Giant ionic', ['Salt', 'High melting point', 'Conducts when melted or dissolved']],
+      ['Simple molecular', ['Water, CO₂', 'Low melting point', 'Does not conduct']],
+      ['Giant covalent', ['Diamond, silica', 'Very high melting point', 'Does not conduct (graphite does)']],
+      ['Metallic', ['Copper, iron', 'High melting point', 'Conducts']],
+    ]),
     table(
       ['Structure', 'Example', 'Melting point', 'Conducts?'],
       [
@@ -103,6 +150,7 @@ export const CHEMISTRY_NOTES = [
         ['Metallic', 'Copper, iron', 'Usually high', 'Yes (delocalised electrons)'],
       ],
     ),
+    fig('carbon', 'Diamond and graphite'),
     list('Carbon structures', [
       'Diamond: each carbon makes 4 covalent bonds. Very hard, used in cutting tools. Does not conduct.',
       'Graphite: each carbon makes 3 bonds, in layers that slide. Soft and slippery. Conducts because each carbon has one free electron.',
@@ -116,6 +164,12 @@ export const CHEMISTRY_NOTES = [
   ]),
 
   section('Formulae and calculations', [
+    brief([
+      'Balance the charges to write a formula.',
+      'Balance equations with big numbers in front only.',
+      'Moles = mass ÷ Mr. Concentration = moles ÷ volume in dm³.',
+      'Mass is conserved: same total before and after.',
+    ]),
     p('This is the maths side of chemistry. Learn the three formula triangles and practise until they are automatic.'),
     table(
       ['Ion', 'Formula', 'Ion', 'Formula'],
@@ -142,6 +196,12 @@ export const CHEMISTRY_NOTES = [
       ['% by mass of an element = (Ar × number of atoms) ÷ Mr × 100', ''],
       ['% yield = actual yield ÷ theoretical yield × 100', ''],
     ]),
+    flow('How to do any reacting mass question', [
+      ['Write the balanced equation', 'and circle the two substances you care about.'],
+      ['Turn what you know into moles', 'moles = mass ÷ Mr.'],
+      ['Use the ratio', 'from the big numbers in the equation.'],
+      ['Turn back into mass', 'mass = moles × Mr.'],
+    ]),
     example('What mass of magnesium reacts with 0.1 mol of HCl? Mg + 2HCl → MgCl₂ + H₂ (Mg = 24)', ['Ratio Mg : HCl = 1 : 2', 'Moles of Mg = 0.1 ÷ 2 = 0.05 mol', 'Mass = 0.05 × 24'], '1.2 g'),
     example('A compound has 12 g of carbon and 32 g of oxygen. Find the empirical formula.', ['Moles C = 12 ÷ 12 = 1', 'Moles O = 32 ÷ 16 = 2', 'Simplest ratio 1 : 2'], 'CO₂'),
     example('2 mol of NaCl is dissolved to make 500 cm³ of solution. Find the concentration.', ['500 cm³ = 0.5 dm³', '2 ÷ 0.5'], '4 mol/dm³'),
@@ -154,25 +214,45 @@ export const CHEMISTRY_NOTES = [
   ]),
 
   section('Reactions, acids and electrolysis', [
+    brief([
+      'Acid + metal gives salt + hydrogen. Acid + base gives salt + water.',
+      'Acids release H⁺. Alkalis release OH⁻. pH 7 is neutral.',
+      'A more reactive metal pushes out a less reactive one.',
+      'OIL RIG: oxidation is loss, reduction is gain (of electrons).',
+    ]),
     p('Most reactions you need to know fall into a few families. If you learn the general word equations, you can work out almost any specific one.'),
+    tree('What do acids do?', 'Acid +', [
+      ['metal', ['salt + hydrogen', 'Test: squeaky pop']],
+      ['metal oxide or hydroxide', ['salt + water', 'Called neutralisation']],
+      ['metal carbonate', ['salt + water + carbon dioxide', 'Test: limewater goes cloudy']],
+    ], 'Hydrochloric acid makes chlorides, sulfuric acid makes sulfates, nitric acid makes nitrates.'),
     formulas([
       ['Acid + metal → salt + hydrogen', 'Mg + 2HCl → MgCl₂ + H₂'],
       ['Acid + base (metal oxide/hydroxide) → salt + water', 'HCl + NaOH → NaCl + H₂O (neutralisation)'],
       ['Acid + metal carbonate → salt + water + carbon dioxide', 'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂'],
       ['H⁺(aq) + OH⁻(aq) → H₂O(l)', 'The ionic equation for every neutralisation'],
     ]),
+    fig('ph', 'The pH scale', 'Each step down is 10 times more acidic.'),
     list('Acids and alkalis', [
       'Acids release H⁺ ions in water. Alkalis release OH⁻ ions.',
       'pH scale: 0 to 6 acidic, 7 neutral, 8 to 14 alkaline. Universal indicator goes red → green → purple.',
       'Strong acids (HCl, H₂SO₄, HNO₃) ionise completely. Weak acids (ethanoic, citric) only partly.',
       'Salt names: hydrochloric acid → chlorides, sulfuric → sulfates, nitric → nitrates.',
     ]),
+    flow('Reactivity series', [
+      ['Potassium, sodium, calcium', 'react with cold water. Extracted by electrolysis.'],
+      ['Magnesium, aluminium', 'react with acid. Extracted by electrolysis.'],
+      ['Carbon goes here', 'it can pull oxygen away from any metal below it.'],
+      ['Zinc, iron', 'react slowly with acid. Extracted by heating with carbon.'],
+      ['Copper, silver, gold', 'do not react with dilute acid. Silver and gold can be found pure.'],
+    ], 'Most reactive at the top.'),
     p('Reactivity series (most to least): potassium, sodium, calcium, magnesium, aluminium, (carbon), zinc, iron, (hydrogen), copper, silver, gold. A more reactive metal displaces a less reactive one from its compounds. Metals below carbon are extracted by heating with carbon; those above it need electrolysis.'),
     terms([
       ['Oxidation', 'Gain of oxygen, or loss of electrons.'],
       ['Reduction', 'Loss of oxygen, or gain of electrons.'],
       ['Redox', 'Both happen at the same time. Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain (of electrons).'],
     ]),
+    fig('electrolysis', 'Electrolysis'),
     list('Electrolysis', [
       'Passing electricity through a molten or dissolved ionic compound splits it up.',
       'Positive ions (metals, hydrogen) go to the negative electrode (cathode).',
@@ -193,6 +273,13 @@ export const CHEMISTRY_NOTES = [
   ]),
 
   section('Rates and energy', [
+    brief([
+      'Reactions need collisions with enough energy.',
+      'Heat, concentration, surface area and catalysts all speed them up.',
+      'Exothermic gives out heat. Endothermic takes it in.',
+      'Breaking bonds takes energy in. Making bonds gives it out.',
+    ]),
+    fig('collision', 'Why concentration matters'),
     p('Particles have to collide with enough energy to react. Anything that makes those successful collisions happen more often speeds up the reaction.'),
     table(
       ['Factor', 'Effect', 'Why'],
@@ -207,6 +294,7 @@ export const CHEMISTRY_NOTES = [
       ['Mean rate = amount of product formed ÷ time', 'e.g. cm³/s or g/s'],
       ['Rate ∝ 1 ÷ time', 'For "time for the cross to disappear" experiments'],
     ]),
+    chart('Amount of product over time', { x: 'time', y: 'product', lines: [{ p: [[0, 0], [8, 44], [18, 70], [30, 79], [44, 80], [98, 80]], smooth: true, c: 'red', label: ['faster', 16, 90] }, { p: [[0, 0], [16, 32], [36, 58], [58, 74], [78, 80], [98, 80]], smooth: true, c: 'blue', label: ['slower', 42, 50] }] }, 'Both end at the same height because they started with the same amounts.'),
     p('On a graph of product against time, the line is steepest at the start (most reactant), then levels off when a reactant runs out. A faster reaction has a steeper line but, with the same amounts, ends at the same height.'),
     list('Energy changes', [
       'Exothermic: gives out heat, temperature rises. Combustion, neutralisation, respiration, hand warmers.',
@@ -214,17 +302,26 @@ export const CHEMISTRY_NOTES = [
       'Breaking bonds takes in energy. Making bonds gives out energy.',
       'If more energy is released making bonds than used breaking them, the reaction is exothermic.',
     ]),
+    chart('Exothermic reaction', { x: 'progress of reaction', y: 'energy', lines: [{ p: [[0, 60], [18, 60], [32, 72], [46, 90], [60, 60], [74, 24], [98, 22]], smooth: true, c: 'red' }], notes: [['reactants', 11, 67], ['products', 88, 14], ['activation energy', 46, 97], ['energy given out', 84, 44]] }),
+    chart('Endothermic reaction', { x: 'progress of reaction', y: 'energy', lines: [{ p: [[0, 24], [18, 24], [34, 54], [48, 90], [62, 78], [76, 62], [98, 60]], smooth: true, c: 'blue' }], notes: [['reactants', 11, 15], ['products', 88, 52], ['activation energy', 48, 97], ['energy taken in', 80, 36]] }, 'A catalyst gives a route with a lower peak. It does not change where the line starts or ends.'),
     formulas([['Energy change = energy to break bonds − energy released making bonds', 'Negative answer = exothermic']]),
     p('Reversible reactions (⇌) can go both ways. In a closed system they reach dynamic equilibrium, where both directions happen at the same rate.'),
   ]),
 
   section('Organic chemistry', [
+    brief([
+      'Crude oil is a mix of hydrocarbons, split by boiling point.',
+      'Alkanes have single bonds. Alkenes have a double bond and turn bromine water colourless.',
+      'Cracking turns long chains into short, useful ones.',
+      'Many small monomers join to make a polymer.',
+    ]),
     p('Organic chemistry is the chemistry of carbon compounds, mainly hydrocarbons from crude oil.'),
     list('Crude oil', [
       'A mixture of hydrocarbons formed from ancient sea creatures over millions of years. Non-renewable.',
       'Separated by fractional distillation: heated, vapour rises up a column, fractions condense at different heights.',
       'Short chains: low boiling point, runny, very flammable (petrol, LPG). Long chains: high boiling point, thick (bitumen).',
     ]),
+    fig('column', 'Fractional distillation of crude oil'),
     table(
       ['', 'Alkanes', 'Alkenes'],
       [
@@ -247,11 +344,32 @@ export const CHEMISTRY_NOTES = [
       'Natural polymers: starch, cellulose, proteins, DNA. Synthetic: poly(ethene), PVC, nylon.',
       'Most plastics are not biodegradable, so they build up in landfill and oceans. Options: recycling, reusing, and biodegradable plastics.',
     ]),
+    fig('polymer', 'Addition polymerisation'),
+    tree('What happens to old plastic?', 'Plastic waste', [
+      ['Landfill', ['Cheap', 'Lasts for hundreds of years']],
+      ['Burn it', ['Gives energy', 'Gives off CO₂ and toxic gas']],
+      ['Recycle', ['Saves oil', 'Must be sorted first']],
+      ['Biodegradable', ['Breaks down', 'Needs the right conditions']],
+    ]),
     p('Ethanol can be made by fermentation (sugar + yeast, renewable but slow) or by reacting ethene with steam (fast but uses crude oil).'),
   ]),
 
   section('Earth and atmosphere', [
+    brief([
+      'Air is about 78% nitrogen and 21% oxygen.',
+      'Early air was mostly carbon dioxide. Plants and algae added the oxygen.',
+      'Greenhouse gases trap heat that the Earth gives off.',
+      'Drinking water is filtered, then sterilised.',
+    ]),
+    fig('air', 'What is in the air?'),
     p('The atmosphere has changed completely over 4.6 billion years, and humans are changing it again.'),
+    flow('How the atmosphere changed', [
+      ['Volcanoes', 'gave off carbon dioxide, water vapour and some nitrogen.'],
+      ['The Earth cooled', 'and water vapour condensed into oceans.'],
+      ['Oceans dissolved carbon dioxide', 'and some became rock.'],
+      ['Algae and plants', 'used carbon dioxide and made oxygen.'],
+      ['Animals evolved', 'once there was enough oxygen to breathe.'],
+    ]),
     list('How the atmosphere changed', [
       'Early atmosphere: mostly carbon dioxide and water vapour from volcanoes, with little or no oxygen.',
       'Water vapour condensed to form the oceans, and CO₂ dissolved in them.',
@@ -265,6 +383,7 @@ export const CHEMISTRY_NOTES = [
       'Burning fossil fuels, deforestation, cattle farming and landfill increase these gases.',
       'Effects: rising sea levels, more extreme weather, changes to rainfall, habitats and food production.',
     ]),
+    fig('greenhouse', 'The greenhouse effect'),
     table(
       ['Pollutant', 'Source', 'Effect'],
       [
@@ -274,6 +393,12 @@ export const CHEMISTRY_NOTES = [
         ['Particulates (soot)', 'Diesel engines, incomplete combustion', 'Lung damage, global dimming'],
       ],
     ),
+    flow('Making tap water safe', [
+      ['Screen', 'large objects are caught in a grid.'],
+      ['Settle', 'mud sinks to the bottom.'],
+      ['Filter', 'sand and gravel remove small bits.'],
+      ['Sterilise', 'chlorine, ozone or UV light kills microbes.'],
+    ]),
     list('Water and resources', [
       'Drinking water: filter to remove solids, then sterilise with chlorine, ozone or UV.',
       'Desalination removes salt from seawater by distillation or reverse osmosis. It needs a lot of energy, but it is how most UAE drinking water is made.',
