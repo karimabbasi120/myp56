@@ -7,6 +7,23 @@ export default defineConfig({
   // Relative base so built assets load from the file:// scheme inside the
   // Capacitor native shell (and from any subpath when hosted on the web).
   base: './',
+  build: {
+    rolldownOptions: {
+      output: {
+        // Questions, papers, notes and libraries as separate files: they load side
+        // by side, stay under the offline cache's 2 MB limit per file, and
+        // returning visitors only fetch the ones that changed.
+        codeSplitting: {
+          groups: [
+            { name: 'libraries', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler|dexie|dexie-react-hooks)[\\/]/ },
+            { name: 'notes', test: /src[\\/]data[\\/]notes[\\/]/ },
+            { name: 'papers', test: /src[\\/]data[\\/]mock/ },
+            { name: 'questions', test: /src[\\/]data[\\/](bank[\\/]|questions|langQuiz)/ },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),

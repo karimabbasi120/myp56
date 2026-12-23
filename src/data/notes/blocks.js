@@ -43,6 +43,18 @@ export const cycle = (title, items, centre, caption) => ({ type: 'cycle', title,
 export const chart = (title, graph, caption) => ({ type: 'chart', title, caption, ...graph })
 export const fig = (name, title, caption) => ({ type: 'figure', name, title, caption })
 
+// Things to do. ask() is a question with its answer behind a tap, sort() puts
+// items into groups ([text, group number, why]), and explore() is a live model
+// from components/notes/explorers.
+export const ask = (question, answer) => ({ type: 'ask', question, answer })
+export const sort = (title, groups, items) => ({ type: 'sort', title, groups, items })
+// spot() is a passage with phrases to tap: parts are plain text or
+// [phrase, 1 if it fits or 0 if not, why]. ladder() improves one answer step by
+// step: [[version with the *new part* starred, what changed], ...].
+export const spot = (title, task, parts) => ({ type: 'spot', title, task, parts })
+export const ladder = (title, task, steps) => ({ type: 'ladder', title, task, steps })
+export const explore = (name, title, caption) => ({ type: 'explore', name, title, caption })
+
 // Pull every bit of text out of a block, for search.
 export function blockText(b) {
   switch (b.type) {
@@ -60,7 +72,16 @@ export function blockText(b) {
       return [b.title, ...b.items.flat(), b.caption ?? ''].join(' ').replaceAll('\n', ' ')
     case 'tree':
       return [b.title, b.root, ...b.items.flat(2), b.caption ?? ''].join(' ')
+    case 'ask':
+      return `${b.question} ${b.answer}`
+    case 'sort':
+      return [b.title, ...b.items.map((i) => i[0])].join(' ')
+    case 'spot':
+      return [b.title, ...b.parts.map((x) => (Array.isArray(x) ? x[0] : x))].join(' ')
+    case 'ladder':
+      return [b.title, ...b.steps.flat()].join(' ').replaceAll('*', '')
     case 'chart':
+    case 'explore':
     case 'figure':
       return [b.title, b.caption ?? ''].join(' ')
     case 'terms':

@@ -116,6 +116,88 @@ h1, h2, h3 {
   from { opacity: 0.35; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
+@keyframes shake {
+  25% { transform: translateX(-4px); }
+  60% { transform: translateX(3px); }
+}
+@keyframes pop {
+  40% { transform: scale(1.02); }
+}
+.shake { animation: shake 220ms ease-out; }
+.pop { animation: pop 240ms ease-out; }
+
+/* Something you can move. The drawing sits on squared paper, edge to edge. */
+.live > :not(svg) {
+  margin-inline: 1rem;
+}
+.live > svg {
+  max-width: none;
+  max-height: 25rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--color-indigo-100);
+  background:
+    linear-gradient(var(--color-indigo-50) 1px, transparent 1px) 0 -1px / 18px 18px,
+    linear-gradient(90deg, var(--color-indigo-50) 1px, transparent 1px) 50% 0 / 18px 18px,
+    var(--color-white);
+}
+.live rect, .live circle, .live ellipse {
+  transition: fill 200ms ease-out;
+}
+
+.range {
+  appearance: none;
+  height: 2rem;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+  --track: linear-gradient(90deg, var(--color-indigo-600) calc(13px + (100% - 26px) * var(--at)), var(--color-indigo-100) 0);
+}
+.range:active { cursor: grabbing; }
+.range::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--track); }
+.range::-moz-range-track { height: 8px; border-radius: 4px; background: var(--track); }
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -9px;
+  border: 7px solid var(--color-indigo-600);
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: border-width 120ms ease-out;
+}
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  border: 7px solid var(--color-indigo-600);
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: border-width 120ms ease-out;
+}
+.range:hover::-webkit-slider-thumb, .range:active::-webkit-slider-thumb { border-width: 5px; }
+.range:hover::-moz-range-thumb, .range:active::-moz-range-thumb { border-width: 5px; }
+
+/* How far down a topic you are. Browsers without scroll timelines show nothing. */
+.read-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+  background: var(--color-indigo-600);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .read-bar {
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes read {
+  to { transform: scaleX(1); }
+}
+
 @keyframes fade {
   from { opacity: 0.35; }
   to { opacity: 1; }

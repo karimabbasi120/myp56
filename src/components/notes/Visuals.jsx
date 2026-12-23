@@ -1,10 +1,12 @@
-import { C, T, A, L, Frame, Svg } from './kit'
+import { Children, useState } from 'react'
+import { C, T, A, L, Tag, Frame, Svg, LabelsHidden } from './kit'
+import { Cover, Mini, Orderable } from './Interactive'
 import FIGURES from './figures'
 
 export function Summary({ b }) {
   return (
-    <div className="rounded-lg bg-indigo-600 px-5 py-4 text-white">
-      <h2 className="font-serif text-lg font-semibold">In 60 seconds</h2>
+    <div className="rounded-xl bg-indigo-600 px-5 py-5 text-white sm:px-6">
+      <h2 className="font-serif text-xl font-semibold">In 60 seconds</h2>
       <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed marker:text-white/60">
         {b.items.map((it) => <li key={it}>{it}</li>)}
       </ul>
@@ -12,9 +14,14 @@ export function Summary({ b }) {
   )
 }
 
+// Steps headed by dates would give the order away, so the game shows only what happened.
+const dated = (items) => items.every(([head]) => /\d/.test(head))
+
 export function Flow({ b }) {
+  const pairs = b.items.map((it) => (Array.isArray(it) ? it : [it, '']))
+  const plain = pairs.map(([head, text]) => (dated(pairs) && text ? text : head))
   return (
-    <Frame title={b.title} caption={b.caption}>
+    <Orderable b={b} items={plain}>
       <ol>
         {b.items.map((it, i) => {
           const [head, text] = Array.isArray(it) ? it : [it]
@@ -30,7 +37,7 @@ export function Flow({ b }) {
           )
         })}
       </ol>
-    </Frame>
+    </Orderable>
   )
 }
 
@@ -38,8 +45,9 @@ const WIDTH = { 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-2 lg:
 
 // Branches run down the side on a phone and across on a wider screen.
 export function Tree({ b }) {
+  const [testing, setTesting] = useState(false)
   return (
-    <Frame title={b.title} caption={b.caption}>
+    <Frame title={b.title} caption={b.caption} action={<Mini aria-pressed={testing} onClick={() => setTesting(!testing)}>{testing ? 'Show everything' : 'Cover and test me'}</Mini>}>
       <div className="inline-block rounded-md bg-indigo-600 px-3.5 py-2 text-[15px] font-semibold text-white">{b.root}</div>
       <div className="ml-4 hidden h-4 w-0.5 bg-indigo-300 sm:block" aria-hidden />
       <ul className={`ml-4 grid gap-y-3 border-l-2 border-indigo-300 pt-4 sm:ml-0 sm:gap-y-5 sm:border-l-0 sm:pt-0 ${WIDTH[b.items.length] ?? 'sm:grid-cols-3'}`}>
@@ -48,7 +56,7 @@ export function Tree({ b }) {
             <span className="absolute left-0 top-4 h-0.5 w-4 bg-indigo-300 sm:left-4 sm:top-0 sm:h-3 sm:w-0.5" aria-hidden />
             <div className="rounded-md bg-indigo-100 px-3 py-1.5 text-sm font-semibold text-indigo-900">{head}</div>
             <ul className="mt-1.5 space-y-1 border-l-2 border-indigo-100 pl-3 text-sm leading-snug text-slate-700">
-              {leaves.map((x) => <li key={x}>{x}</li>)}
+              {leaves.map((x) => <li key={x}><Cover key={testing} on={testing}>{x}</Cover></li>)}
             </ul>
           </li>
         ))}
@@ -59,7 +67,7 @@ export function Tree({ b }) {
 
 export function Timeline({ b }) {
   return (
-    <Frame title={b.title} caption={b.caption}>
+    <Orderable b={b} items={b.items.map(([, what]) => what)}>
       <ol>
         {b.items.map(([when, what]) => (
           <li key={when + what} className="grid grid-cols-[4.75rem_1rem_1fr] gap-x-2 sm:grid-cols-[6.5rem_1rem_1fr]">
@@ -72,7 +80,7 @@ export function Timeline({ b }) {
           </li>
         ))}
       </ol>
-    </Frame>
+    </Orderable>
   )
 }
 
@@ -159,13 +167,28 @@ export function Chart({ b }) {
   )
 }
 
+const countTags = (node) =>
+  Children.toArray(node).reduce((n, c) => n + (c.type === Tag ? 1 : 0) + (c.props?.children ? countTags(c.props.children) : 0), 0)
+
+// Drawings whose plain labels are worth testing as well as their pointer lines.
+const LABELLED = new Set([
+  'heart', 'reflex', 'plant', 'vessels', 'lockkey', 'alveolus', 'carbonCycle', 'energyPyramid', 'states', 'electrolysis',
+  'column', 'refraction', 'trig', 'solar', 'spectrum', 'stack', 'storm', 'glacier', 'relief',
+  'rainforest', 'greenhouse',
+])
+
 export function Figure({ b }) {
+  const [testing, setTesting] = useState(false)
   const fig = FIGURES[b.name]
   if (!fig) return null
   const [h, art] = fig
+  const quiz = LABELLED.has(b.name) ? 'all' : countTags(art) >= 3 && 'tags'
   return (
-    <Frame title={b.title} caption={b.caption}>
-      <Svg h={h} label={`${b.title}. ${b.caption ?? ''}`}>{art}</Svg>
+    <Frame title={b.title} caption={testing ? 'Say each label out loud, then tap the question mark.' : b.caption}
+      action={quiz && <Mini aria-pressed={testing} onClick={() => setTesting(!testing)}>{testing ? 'Show labels' : 'Hide labels'}</Mini>}>
+      <LabelsHidden.Provider value={testing && quiz}>
+        <Svg key={testing} h={h} role={testing ? 'group' : 'img'} label={testing ? `${b.title}, labels hidden` : `${b.title}. ${b.caption ?? ''}`}>{art}</Svg>
+      </LabelsHidden.Provider>
     </Frame>
   )
 }

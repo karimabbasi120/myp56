@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { NOTES, blockText } from '../data/notes'
@@ -9,6 +9,9 @@ import { subjectDisplayName, levelLabel } from '../data/subjects'
 import { db, getSetting } from '../db'
 import { loadDraft, draftSummary, okToReplace } from '../mockDraft'
 import SubjectIcon from '../components/SubjectIcon'
+import { Ask, Cover, Example, Ladder, MatchGame, Mini, QuickCheck, Sort, Spot } from '../components/notes/Interactive'
+import { anchor } from '../components/notes/anchor'
+import Explorer from '../components/notes/explorers'
 import { Summary, Flow, Tree, Timeline, Cycle, Chart, Figure } from '../components/notes/Visuals'
 import { Button, EmptyState, formatDate, inputClass, PaperSplit } from '../components/ui'
 
@@ -18,13 +21,27 @@ function Lead({ text }) {
   return m ? <><strong className="font-semibold text-slate-900">{m[1]}:</strong> {m[2]}</> : text
 }
 
+// Two short columns with no repeats can be played as a matching game.
+const canMatch = (rows) =>
+  rows.length >= 4 && rows.every((r) => r.length === 2 && r[0].length < 60 && r[1].length < 110) &&
+  [0, 1].every((c) => new Set(rows.map((r) => r[c])).size === rows.length)
+
 // Wide tables would run off a phone, so there each row becomes a small card.
 function Table({ b }) {
+  const [testing, setTesting] = useState(false)
+  const [matching, setMatching] = useState(false)
   const cells = b.rows.flat()
   const wordy = cells.reduce((n, c) => n + c.length, 0) / cells.length > 11
   const cards = b.head.length > 2 && wordy
+  if (matching) return <div className="rounded-xl border-2 border-indigo-200 bg-white p-4"><MatchGame pairs={b.rows} onDone={() => setMatching(false)} /></div>
   return (
-    <>
+    <div>
+      {b.rows.length > 2 && (
+        <div className="mb-2 flex flex-wrap justify-end gap-2">
+          {canMatch(b.rows) && !matching && <Mini onClick={() => setMatching(true)}>Match the pairs</Mini>}
+          <Mini aria-pressed={testing} onClick={() => setTesting(!testing)}>{testing ? 'Show everything' : 'Cover and test me'}</Mini>
+        </div>
+      )}
       {cards && (
         <div className="space-y-2.5 sm:hidden">
           {b.rows.map((r, i) => (
@@ -34,7 +51,7 @@ function Table({ b }) {
                 {r.slice(1).map((c, j) => c && (
                   <div key={j}>
                     <dt className="text-[13px] text-slate-500">{b.head[j + 1]}</dt>
-                    <dd className="text-slate-800">{c}</dd>
+                    <dd className="text-slate-800"><Cover key={testing} on={testing}>{c}</Cover></dd>
                   </div>
                 ))}
               </dl>
@@ -49,12 +66,57 @@ function Table({ b }) {
           </thead>
           <tbody className="divide-y divide-slate-200 text-slate-700">
             {b.rows.map((r, i) => (
-              <tr key={i}>{r.map((c, j) => <td key={j} className={`px-1.5 py-2 first:pl-2.5 align-top sm:px-4 ${j ? '' : 'font-medium text-slate-900'}`}>{c}</td>)}</tr>
+              <tr key={i}>{r.map((c, j) => <td key={j} className={`px-1.5 py-2 first:pl-2.5 align-top sm:px-4 ${j ? '' : 'font-medium text-slate-900'}`}><Cover key={testing} on={testing && j > 0}>{c}</Cover></td>)}</tr>
             ))}
           </tbody>
         </table>
       </div>
-    </>
+    </div>
+  )
+}
+
+function Terms({ b }) {
+  const [testing, setTesting] = useState(false)
+  const [matching, setMatching] = useState(false)
+  return (
+    <div className="rounded-lg border border-slate-200 bg-white">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-200 py-2 pl-4 pr-2">
+        <h3 className="font-serif text-lg font-semibold text-indigo-700">Key words</h3>
+        {!matching && (
+          <div className="flex flex-wrap gap-2">
+            {canMatch(b.items) && <Mini onClick={() => setMatching(true)}>Match the pairs</Mini>}
+            <Mini aria-pressed={testing} onClick={() => setTesting(!testing)}>{testing ? 'Show everything' : 'Cover and test me'}</Mini>
+          </div>
+        )}
+      </div>
+      {matching ? <div className="p-4"><MatchGame pairs={b.items} onDone={() => setMatching(false)} /></div> : <dl className="divide-y divide-slate-200">
+        {b.items.map(([t, d]) => (
+          <div key={t} className="grid gap-0.5 px-4 py-2.5 sm:grid-cols-[11rem_1fr] sm:gap-3">
+            <dt className="text-[15px] font-semibold text-indigo-700">{t}</dt>
+            <dd className="text-[15px] leading-relaxed text-slate-700"><Cover key={testing} on={testing}>{d}</Cover></dd>
+          </div>
+        ))}
+      </dl>}
+    </div>
+  )
+}
+
+const DOING = new Set(['explore', 'sort', 'spot', 'ladder'])
+
+// Links from the top of a topic to the things you can do in it.
+function HandsOn({ blocks }) {
+  const items = blocks.filter((b) => DOING.has(b.type))
+  if (!items.length) return null
+  return (
+    <nav aria-label="Things to try in this topic" className="flex flex-wrap items-center gap-2">
+      <span className="mr-1 text-sm text-slate-500">Try it yourself</span>
+      {items.map((b) => (
+        <Mini key={b.title} onClick={() => {
+          const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          document.getElementById(anchor(b.title))?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' })
+        }}>{b.title}</Mini>
+      ))}
+    </nav>
   )
 }
 
@@ -74,16 +136,17 @@ function Block({ b }) {
       )
 
     case 'terms':
-      return (
-        <dl className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
-          {b.items.map(([t, d]) => (
-            <div key={t} className="grid gap-0.5 px-4 py-2.5 sm:grid-cols-[11rem_1fr] sm:gap-3">
-              <dt className="text-[15px] font-semibold text-indigo-700">{t}</dt>
-              <dd className="text-[15px] leading-relaxed text-slate-700">{d}</dd>
-            </div>
-          ))}
-        </dl>
-      )
+      return <Terms b={b} />
+    case 'ask':
+      return <Ask b={b} />
+    case 'sort':
+      return <Sort b={b} />
+    case 'spot':
+      return <Spot b={b} />
+    case 'ladder':
+      return <Ladder b={b} />
+    case 'explore':
+      return <Explorer b={b} />
 
     case 'formulas':
       return (
@@ -101,16 +164,7 @@ function Block({ b }) {
       )
 
     case 'example':
-      return (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-[15px]">
-          <div className="font-semibold text-indigo-700">Worked example</div>
-          <p className="mt-0.5 text-slate-900">{b.question}</p>
-          <ol className="mt-1.5 list-decimal space-y-0.5 pl-5 text-slate-700">
-            {b.steps.map((s, i) => <li key={i}>{s}</li>)}
-          </ol>
-          {b.answer && <p className="mt-2 font-semibold text-slate-900">Answer: {b.answer}</p>}
-        </div>
-      )
+      return <Example b={b} />
 
     case 'table':
       return <Table b={b} />
@@ -226,7 +280,7 @@ export default function Subject() {
         </nav>
       </header>
 
-      {section && <Topic key={topic} languagePhase={languagePhase} subject={subject} section={section} />}
+      {section && <Topic key={`${subject}/${topic}`} mathsLevel={mathsLevel} languagePhase={languagePhase} subject={subject} section={section} />}
       {tab === 'notes' && !section && <NotesTab subject={subject} />}
       {tab === 'quizzes' && <QuizzesTab subject={subject} mathsLevel={mathsLevel} languagePhase={languagePhase} level={level} />}
       {tab === 'mocks' && <MocksTab subject={subject} level={level} />}
@@ -350,22 +404,35 @@ function NotesTab({ subject }) {
 }
 
 // One topic's notes on a page of their own.
-function Topic({ subject, section, languagePhase }) {
+function Topic({ subject, section, mathsLevel, languagePhase }) {
   const all = NOTES[subject]
   const next = all[all.indexOf(section) + 1]
   const hasQuiz = topicsFor({ subjects: [subject], mathsLevel: 'extended', languagePhase }).some((t) => t.name === section.title)
 
   return (
     <article>
+      <div className="read-bar" aria-hidden />
       <Link to={`/subject/${subject}?tab=notes`} className="text-sm text-slate-500 hover:text-slate-900">
         All topics
       </Link>
       <h1 className="mb-6 mt-1.5 font-serif text-[2.1rem] font-semibold leading-tight tracking-tight text-slate-900">
         {section.title}
       </h1>
-      <div className="space-y-7">
-        {section.blocks.map((b, i) => <Block key={i} b={b} />)}
+      <div className="space-y-8">
+        {section.blocks.map((b, i) => (
+          <Fragment key={i}>
+            <Block b={b} />
+            {i === 0 && <HandsOn blocks={section.blocks} />}
+          </Fragment>
+        ))}
       </div>
+      <QuickCheck
+        key={`${mathsLevel}/${languagePhase}`}
+        subject={subject}
+        topic={section.title}
+        mathsLevel={section.level === 'extended' ? 'extended' : mathsLevel}
+        languagePhase={languagePhase}
+      />
       <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">
         {hasQuiz ? (
           <Link to={`/subject/${subject}/quiz?topic=${encodeURIComponent(section.title)}`} className={primary}>
